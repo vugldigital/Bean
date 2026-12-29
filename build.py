@@ -3,6 +3,7 @@ import random, json, pathlib, shutil, re
 DOMEIN = "https://jessievanvugt.nl"   # voorlopig, nog niet bevestigd
 LINKEDIN = "https://www.linkedin.com/in/jessie-van-vugt-82183b34a"  # volledige profiel-URL
 EMAIL = ""
+LIJST = "https://open.spotify.com/playlist/37i9dQZF1EJtDeMCbfdfZa"
 # -------------------------------------------
 R = pathlib.Path(__file__).parent
 
@@ -21,6 +22,7 @@ def kwast(seed):
 
 SEO_TITLE = "Jessie van Vugt | Marketing, communicatie en events regio Breda"
 DESC = "Jessie van Vugt is vanaf 1 februari 2027 beschikbaar voor marketing, communicatie, projecten en events in de regio Breda, Oosterhout en Waalwijk."
+DEEL = "Marketing, communicatie, projecten en events. Beschikbaar vanaf 1 februari 2027, regio Breda. Klei met mij."   # tekst bij delen op LinkedIn en WhatsApp
 person_ld = {"@type": "Person", "@id": DOMEIN + "/#jessie", "name": "Jessie van Vugt", "givenName": "Jessie", "familyName": "van Vugt", "url": DOMEIN + "/",
   "description": DESC, "knowsLanguage": "nl",
   "image": DOMEIN + "/jessie-van-vugt.jpg", "jobTitle": "Marketing, communicatie, projecten en events",
@@ -37,24 +39,24 @@ HEAD = f'''<meta name="description" content="{DESC}">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0f0d0d">
 <meta property="og:type" content="profile"><meta property="og:locale" content="nl_NL">
-<meta property="og:title" content="Jessie van Vugt: alles komt goed"><meta property="og:description" content="{DESC}">
-<meta property="og:url" content="{DOMEIN}/"><meta property="og:image" content="{DOMEIN}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Jessie van Vugt: alles komt goed"><meta property="og:description" content="{DEEL}"><meta property="og:site_name" content="Jessie van Vugt">
+<meta property="og:url" content="{DOMEIN}/"><meta property="og:image" content="{DOMEIN}/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Jessie van Vugt, met een getatoeëerde keramieken octopus die een bord met Alles komt goed vasthoudt">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Jessie van Vugt: alles komt goed"><meta name="twitter:description" content="{DEEL}"><meta name="twitter:image" content="{DOMEIN}/og.jpg">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'''
-PRE = '<meta name="claude:search" content="Persoonlijk online visitekaartje in het Nederlands van Jessie van Vugt. Zwarte pagina met een getatoeëerde keramieken octopus die een bord, kopjes en een lamp vasthoudt, met het thema Alles komt goed, een bord dat bezoekers zelf beschilderen, werk met links, beschikbaarheid en contact. Ook wel: portfolio, online cv, sollicitatiepagina.">'
+PRE = '<meta name="claude:search" content="Persoonlijk online visitekaartje in het Nederlands van Jessie van Vugt. Zwarte pagina met een getatoeëerde keramieken octopus die een bord, kopjes en een lamp vasthoudt, met het thema Alles komt goed, een bord dat bezoekers zelf kleien en beschilderen, werk met links, beschikbaarheid en contact. Ook wel: portfolio, online cv, sollicitatiepagina.">'
 li = LINKEDIN or "https://www.linkedin.com/search/results/people/?keywords=Jessie%20van%20Vugt"
 contact = (f'<a class="btn" href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else '') + f'<a class="btn" href="{li}" rel="me">Stuur me een bericht op LinkedIn</a>'
 
-def make(out, title, head, end):
+def make(out, title, head, end, speler='true'):
     h = (R / "template.html").read_text()
-    for k, v in dict(TITLE=title, HEAD=head, SCENE=(R / 'scene.js').read_text(), BORD=(R / 'bord.js').read_text(), LINKEDIN=li, K1=kwast(3), SYMBOLS=(R / 'symbols.svg.txt').read_text(), K2=kwast(11), K3=kwast(8), CONTACT=contact, END=end).items():
+    for k, v in dict(TITLE=title, HEAD=head, SCENE=(R / 'scene.js').read_text(), BORD=(R / 'bord.js').read_text(), LINKEDIN=li, LIJST=LIJST, SPELER=speler, K1=kwast(3), SYMBOLS=(R / 'symbols.svg.txt').read_text(), K2=kwast(11), K3=kwast(8), CONTACT=contact, END=end).items():
         h = h.replace(f'%%{k}%%', v)
     assert '%%' not in h
     out.write_text(h)
 
 S = R / "site"
 make(S / "index.html", SEO_TITLE, HEAD, '')
-make(R / "preview.html", "Jessie van Vugt", PRE, '')
+make(R / "preview.html", "Jessie van Vugt", PRE, '', 'false')   # de voorvertoning laat geen Spotify-speler toe, daar is het een gewone link
 BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Claude-SearchBot", "Claude-User", "ClaudeBot", "Google-Extended"]
 (S / "robots.txt").write_text("User-agent: *\nAllow: /\n\n# AI-zoekmachines zijn welkom\n" + "".join(f"User-agent: {x}\n" for x in BOTS) + f"Allow: /\n\nSitemap: {DOMEIN}/sitemap.xml\n")
 (S / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOMEIN}/</loc><lastmod>2026-12-29</lastmod></url></urlset>\n')

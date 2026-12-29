@@ -70,7 +70,7 @@ vec3 D=vec3(1.24,1.56,.1)-O;float r2=dot(D,D);c+=k*vec3(1.,.72,.4)*max(dot(norma
 gl_FragColor=vec4(c*mix(.55,1.,smoothstep(-1.35,-.7,O.y)),1.);}`);
 gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
 /* textuur: boven de kop, linksonder het bord, rechtsonder kopjes en armen */
-await document.fonts.load('60px "Alles Komt Goed"').catch(()=>{});
+await document.fonts.load('60px "Zacht Tattoo"').catch(()=>{});
 const tx=document.createElement('canvas');tx.width=tx.height=2048;const c=tx.getContext('2d',{willReadFrequently:true}),cache={};
 /* zonder tekst in het hart: de spreuk staat al groot op het bord */
 const teken1=async(id,x,y,w,hh)=>{
@@ -94,7 +94,7 @@ c.lineWidth=11;c.beginPath();c.ellipse(1024,758,40,28,0,.1*Math.PI,.9*Math.PI);c
 /* bord */
 c.save();c.translate(512,1536);c.lineWidth=16;c.beginPath();c.arc(0,0,492,0,TAU);c.stroke();c.lineWidth=7;c.beginPath();c.arc(0,0,452,0,TAU);c.stroke();
 for(let i=0;i<48;i++){const a=i*TAU/48;c.beginPath();c.arc(472*Math.cos(a),472*Math.sin(a),7,0,TAU);c.fill()}
-c.font='112px "Alles Komt Goed",serif';c.textAlign='center';{const T='ALLES KOMT GOED',b=[...T].map(x=>c.measureText(x).width+4),tot=b.reduce((x,y)=>x+y);let g=-tot/2;[...T].forEach((x,i)=>{const a=(g+b[i]/2)/352;c.save();c.rotate(a);c.fillText(x,0,-318);c.restore();g+=b[i]})}
+c.font='112px "Zacht Tattoo",sans-serif';c.textAlign='center';{const T='ALLES KOMT GOED',b=[...T].map(x=>c.measureText(x).width+9),tot=b.reduce((x,y)=>x+y);let g=-tot/2;[...T].forEach((x,i)=>{const a=(g+b[i]/2)/352;c.save();c.rotate(a);c.fillText(x,0,-318);c.restore();g+=b[i]})}
 c.restore();
 /* randen op de kopjes, zuignappen op de armen */
 c.fillRect(1024,1036,1024,14);c.fillRect(1024,1060,1024,6);c.fillRect(1024,1494,1024,30);

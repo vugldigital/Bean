@@ -73,12 +73,12 @@ const lus=t=>{const dt=tussen(0,50,t-vorig),d=doel();vorig=t;let bezet=false;
 const ga=()=>{if(!loopt){loopt=true;vorig=performance.now();requestAnimationFrame(lus)}};
 
 /* knoppen en tekst per stap */
-const TIP=['Wrijf over de klei tot hij plat is.','Trek aan de rand of duw hem in.','Kies een tattoo en tik op je bord.'];
-const toon=()=>{[...$('stappen').children].forEach((x,i)=>{x.classList.toggle('af',i<b.stap);i==b.stap?x.setAttribute('aria-current','step'):x.removeAttribute('aria-current')});
+const TIP=['Wrijf de klei plat.','Trek aan de rand voor je eigen vorm.','Tik op een tattoo en versleep hem.'];
+const toon=()=>{[...$('stappen').children].forEach((x,i)=>{x.classList.toggle('af',i<b.stap);i==b.stap?x.firstChild.setAttribute('aria-current','step'):x.firstChild.removeAttribute('aria-current')});
  if($('tip').textContent!=TIP[b.stap])$('tip').textContent=TIP[b.stap];
- $('leeg').hidden=b.stap>0||b.plat>0;$('verder').hidden=b.stap==2;$('verder').textContent=b.stap?'Bak mijn bord':'Druk plat';$('kleuren').hidden=b.stap<2;
- $('terug').disabled=!b.werk.length;$('stuur').hidden=!b.werk.length;cv.classList.toggle('kneden',b.stap<2&&b.plat>0);cv.classList.toggle('stempel',b.stap==2);cv.classList.toggle('kwasten',b.stap==2&&keuze=='kwast');
- cv.setAttribute('aria-label',['Een klomp klei. Druk op Enter om te kneden','Jouw bord van klei. Druk op Enter om de rand te vormen','Jouw bord. Kies een tattoo en tik op het bord'][b.stap])};
+ $('leeg').hidden=b.stap>0||b.plat>0;$('verder').hidden=b.stap==2;$('verder').textContent=b.stap?'Klaar, nu de beelden':'Maak hem plat';$('kleuren').hidden=b.stap<2;
+ $('terug').disabled=!b.werk.length;$('stuur').hidden=!b.werk.length;cv.classList.toggle('stempel',b.stap==2);cv.classList.toggle('kwasten',b.stap==2&&keuze=='kwast');
+ cv.setAttribute('aria-label',['Een klomp klei. Druk op Enter om te kneden','Jouw bord van klei. Druk op Enter om de rand te vormen','Jouw bord. Druk op Enter om de gekozen tattoo erop te zetten'][b.stap])};
 const bewaar=()=>{toon();ga();try{sessionStorage.setItem(KEY,JSON.stringify(b))}catch{}
  $('status').textContent='';$('open').hidden=true;
  /* de octopus houdt het bord van de bezoeker vast */
@@ -89,33 +89,48 @@ const plek=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.wi
 const opklei=e=>{const [x,y]=plek(e);return[x/H,(y/H+(b.stap?.06:.1))/Math.cos(KANTEL[b.stap])]};
 const trek=(h,d,breed)=>{for(let i=0;i<N;i++){let v=Math.abs(i*TAU/N-((h%TAU)+TAU)%TAU);v=Math.min(v,TAU-v);b.rand[i]=+tussen(.62,1.13,b.rand[i]+d*Math.exp(-v*v/breed)).toFixed(4)}};
 const duw=(x,y,kracht)=>{const s=basis(b.plat);b.deuk.push([+(x/s).toFixed(3),+(y/s).toFixed(3),kracht]);if(b.deuk.length>18)b.deuk.shift()};
-const platter=d=>{b.plat=Math.min(1,b.plat+d);if(b.plat>=1&&b.stap==0){b.stap=1;greep=null}};
+const platter=d=>{b.plat=b.plat+d>.92?1:b.plat+d;if(b.plat>=1&&b.stap==0){b.stap=1;greep=null}};
+/* een vinger op de klei kneedt, een vinger ernaast scrolt de pagina */
+cv.addEventListener('touchstart',e=>{const t=e.touches[0],[x,y]=opklei(t);if(e.touches.length==1&&Math.hypot(x,y)<straal(Math.atan2(y,x))*(b.stap==2?1:1.25))e.preventDefault()},{passive:false});
 cv.addEventListener('pointerdown',e=>{if(b.stap==2||e.button)return;cv.setPointerCapture(e.pointerId);const [x,y]=opklei(e),r=Math.hypot(x,y),R=straal(Math.atan2(y,x));greep={x,y,x0:x,y0:y,rand:b.stap==1&&r>R*.68,weg:0};if(r>R*1.45)greep=null});
 cv.addEventListener('pointermove',e=>{if(!greep||b.stap==2)return;const [x,y]=opklei(e),dx=x-greep.x,dy=y-greep.y,w=Math.hypot(dx,dy);if(w<.012)return;
  const h=Math.atan2(y,x),uit=dx*Math.cos(h)+dy*Math.sin(h);greep.weg+=w;
  if(greep.rand)trek(h,uit/basis(1),.1);
  else{trek(h,uit*(b.stap?.22:.3),.3);if(greep.weg>.16){greep.weg=0;duw(x,y,.05)}}
- greep.x=x;greep.y=y;if(!b.stap)platter(w*.2);toon();ga()});
-for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{if(greep){if(n=='pointerup'&&greep.x==greep.x0&&greep.y==greep.y0&&!greep.rand){duw(greep.x,greep.y,.07);if(!b.stap)platter(.08)}greep=null;bewaar()}
+ greep.x=x;greep.y=y;if(!b.stap)platter(w*.5);toon();ga()});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{if(greep){if(n=='pointerup'&&greep.x==greep.x0&&greep.y==greep.y0&&!greep.rand){duw(greep.x,greep.y,.07);if(!b.stap)platter(.28)}greep=null;bewaar()}
  else if(b.stap<2)bewaar()});
-$('verder').addEventListener('click',()=>{if(b.stap==0){b.plat=1;b.stap=1}else b.stap=2;bewaar()});
+const naar=s=>{b.stap=s;b.plat=s?1:0;greep=null;bewaar()};
+$('verder').addEventListener('click',()=>naar(b.stap+1));
+[...$('stappen').children].forEach((x,i)=>x.firstChild.addEventListener('click',()=>naar(i)));
 
 /* tattoos en kwast */
 const maat=()=>+$('maat').value,rond=p=>p.map(Math.round);
 const stempel=(x,y)=>{if(Math.hypot(x,y)>straal(Math.atan2(y,x))*H-30)return;b.werk.push({id:keuze,x,y,r:+(Math.random()*.5-.25).toFixed(2),s:maat()*3.6});bewaar()};
-cv.addEventListener('click',e=>{if(b.stap==2&&keuze!='kwast')stempel(...rond(plek(e)))});
+/* tikken zet een tattoo neer, slepen verplaatst hem */
+let pak=null;
+cv.addEventListener('pointerdown',e=>{if(b.stap<2||keuze=='kwast'||e.button)return;cv.setPointerCapture(e.pointerId);const [x,y]=plek(e);pak={x,y,w:b.werk.findLast(w=>w.id&&Math.hypot(w.x-x,w.y-y)<Math.max(60,w.s*.45)),los:false};if(pak.w){pak.dx=pak.w.x-x;pak.dy=pak.w.y-y}});
+cv.addEventListener('pointermove',e=>{if(!pak)return;const [x,y]=plek(e);if(Math.hypot(x-pak.x,y-pak.y)>14)pak.los=true;if(pak.los&&pak.w){const X=x+pak.dx,Y=y+pak.dy,h=Math.atan2(Y,X),r=Math.min(Math.hypot(X,Y),straal(h)*H-40);pak.w.x=Math.round(r*Math.cos(h));pak.w.y=Math.round(r*Math.sin(h));ga()}});
+cv.addEventListener('pointerup',()=>{if(!pak)return;const p=pak;pak=null;if(p.los){if(p.w)bewaar()}else stempel(Math.round(p.x),Math.round(p.y))});
+cv.addEventListener('pointercancel',()=>{if(pak?.los)bewaar();pak=null});
+$('maat').addEventListener('input',()=>{const w=b.werk[b.werk.length-1];if(w){if(w.p)w.d=Math.round(maat()*.22);else w.s=maat()*3.6;ga()}});
+$('maat').addEventListener('change',()=>{if(b.werk.length)bewaar()});
+/* een gekozen tattoo komt meteen op een vrije plek */
+const PLEK=[[0,0],[-250,-40],[250,-40],[0,-270],[0,270],[-190,200],[190,200],[-190,-220],[190,-220]];
+const zetNeer=()=>{let v=null;for(const [x,y] of PLEK){const h=Math.atan2(y,x),k=Math.min(1,straal(h)/.86);if(!b.werk.some(w=>w.id&&Math.hypot(w.x-x*k,w.y-y*k)<150)){v=[x*k,y*k];break}}
+ v??=[Math.random()*400-200,Math.random()*400-200];stempel(...rond(v))};
 cv.addEventListener('keydown',e=>{if(e.key!='Enter'&&e.key!=' ')return;e.preventDefault();const a=Math.random()*TAU,q=Math.random()*250;
- if(b.stap==0){duw(.2*Math.cos(a),.2*Math.sin(a),.06);trek(a,.05,.3);platter(.17);bewaar()}else if(b.stap==1){trek(a,Math.random()<.6?.09:-.1,.12);bewaar()}else if(keuze!='kwast')stempel(Math.round(q*Math.cos(a)),Math.round(q*Math.sin(a)))});
+ if(b.stap==0){duw(.2*Math.cos(a),.2*Math.sin(a),.06);trek(a,.05,.3);platter(.3);bewaar()}else if(b.stap==1){trek(a,Math.random()<.6?.09:-.1,.12);bewaar()}else if(keuze!='kwast')stempel(Math.round(q*Math.cos(a)),Math.round(q*Math.sin(a)))});
 cv.addEventListener('pointerdown',e=>{if(b.stap<2||keuze!='kwast'||e.button)return;cv.setPointerCapture(e.pointerId);bezig={p:[rond(plek(e))],d:Math.round(maat()*.22)};b.werk.push(bezig);ga()});
 cv.addEventListener('pointermove',e=>{if(!bezig)return;const q=rond(plek(e)),l=bezig.p[bezig.p.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>5){bezig.p.push(q);ga()}});
 for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{if(bezig){bezig=null;bewaar()}});
-$('doos').addEventListener('click',e=>{const k=e.target.closest('button');if(!k)return;keuze=k.dataset.id;for(const x of $('doos').children)x.setAttribute('aria-pressed',x==k);toon()});
+$('doos').addEventListener('click',e=>{const k=e.target.closest('button');if(!k)return;keuze=k.dataset.id;for(const x of $('doos').children)x.setAttribute('aria-pressed',x==k);toon();if(keuze!='kwast')zetNeer()});
 $('terug').addEventListener('click',()=>{b.werk.pop();bewaar()});
 $('nieuw').addEventListener('click',()=>{b=vers();bewaar();cv.focus({preventScroll:true})});
 
 /* de afbeelding: het bord op zwart, met een bijschrift */
 const plaatje=()=>new Promise((ok,nee)=>{Object.assign(nu,doel());const o=document.createElement('canvas');o.width=1080;o.height=1350;const k=o.getContext('2d');k.fillStyle='#0f0d0d';k.fillRect(0,0,1080,1350);k.save();k.translate(540,560);k.scale(1.04,1.04);bord(k);k.restore();
- k.fillStyle='#f4efe6';k.textAlign='center';k.font='100px "Alles Komt Goed",serif';k.fillText('ALLES KOMT GOED',540,1220);k.font='600 32px Archivo,sans-serif';k.fillText('Voor Jessie van Vugt',540,1286);o.toBlob(x=>x?ok(x):nee(new Error('leeg')),'image/png')});
+ k.fillStyle='#f4efe6';k.textAlign='center';k.font='96px "Zacht Tattoo",sans-serif';k.fillText('ALLES KOMT GOED',540,1220);k.font='600 32px Archivo,sans-serif';k.fillText('Voor Jessie van Vugt',540,1286);o.toBlob(x=>x?ok(x):nee(new Error('leeg')),'image/png')});
 $('stuur').addEventListener('click',async()=>{const st=$('status');st.textContent='';
  /* de ClipboardItem krijgt een belofte, zodat het ook in Safari nog bij de klik hoort */
  const belofte=plaatje(),mobiel=matchMedia('(pointer:coarse)').matches;let tekst='';
