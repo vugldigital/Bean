@@ -98,7 +98,12 @@ figure::after{bottom:-10px;right:-9%;transform:rotate(-28deg)}
 .stappen .af button{border-color:#8a837b}
 .stappen [aria-current]{color:var(--zwart);border-color:var(--zwart)}
 .tip{font-size:20px;margin-bottom:22px}
-.opslaan{margin-top:26px;padding-top:22px;border-top:4px solid var(--zwart)}
+.klein{display:flex;gap:22px}
+.klein button{min-height:44px;padding:0;border:0;background:none;color:#5f5852;font:500 16px/1.2 Archivo,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.klein button:hover{color:var(--zwart)}
+.klein button:disabled{opacity:.45;pointer-events:none}
+.opslaan .btn{width:100%;min-height:60px;justify-content:center;font-size:20px}
+.opslaan{margin-top:14px;padding-top:22px;border-top:4px solid var(--zwart)}
 .vraag{font:400 clamp(22px,2.5vw,31px)/1.2 Marker,cursive;margin-bottom:16px}
 #status:not(:empty){margin:14px 0;font-weight:600}
 
@@ -192,9 +197,9 @@ figure{max-width:430px;margin:14px auto}
 <div class="doen"><button class="btn vol" id="verder" type="button">Maak hem plat</button>
 <div id="kleuren" hidden><div class="doos" id="doos" role="group" aria-label="Kies een tattoo of de kwast"><button type="button" data-id="pioen" aria-pressed="true" aria-label="Pioenroos"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#pioen"/></svg></button><button type="button" data-id="lotus" aria-pressed="false" aria-label="Lotus"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#lotus"/></svg></button><button type="button" data-id="vogel" aria-pressed="false" aria-label="Vogelschedel"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#vogel"/></svg></button><button type="button" data-id="veer" aria-pressed="false" aria-label="Bladeren"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#veer"/></svg></button><button type="button" data-id="schedel" aria-pressed="false" aria-label="Schedel"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#schedel"/></svg></button><button type="button" data-id="boom" aria-pressed="false" aria-label="Boom"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#boom"/></svg></button><button type="button" data-id="vaasje" aria-pressed="false" aria-label="Vaasje"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#vaasje"/></svg></button><button type="button" data-id="kwast" aria-pressed="false" aria-label="Kwast"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M150 12c16-8 30 6 22 22l-62 100-30-22z" fill="#111"/><path d="M74 118l32 24-8 14-36-26z" fill="#fff" stroke="#111" stroke-width="7"/><path d="M58 136l36 26c-4 34-34 60-74 62 14-22 10-66 38-88z" fill="#111"/></svg></button></div>
 <label class="maat" for="maat">Grootte<input type="range" id="maat" min="30" max="130" value="80"></label>
-<div class="rij"><button class="btn" id="terug" type="button" disabled>Stap terug</button><button class="btn" id="nieuw" type="button">Opnieuw</button></div>
+<div class="klein"><button id="terug" type="button" disabled>Stap terug</button><button id="nieuw" type="button">Opnieuw</button></div>
 <div class="opslaan"><p class="vraag">Jouw kunstwerk opslaan? Stuur me een DM.</p>
-<button class="btn vol" id="stuur" type="button" hidden>Neem mijn bord mee</button><p id="status" role="status"></p><a class="btn vol" id="open" href="%%LINKEDIN%%" target="_blank" rel="noopener" hidden>Open LinkedIn</a></div></div></div>
+<button class="btn vol" id="stuur" type="button" hidden>Stuur mijn bord naar Jessie</button><p id="status" role="status"></p><a class="btn vol" id="open" href="%%LINKEDIN%%" target="_blank" rel="noopener" hidden>Open LinkedIn</a></div></div></div>
 </div></section>
 </main>
 
