@@ -1,7 +1,7 @@
 {
 /* Maak een bord: klei platdrukken, vormen, bakken en er dan tattoos op zetten. Alles blijft in de browser.
    Een klein WebGL-canvas buiten beeld tekent de klei; het zichtbare canvas zet daar de inkt overheen. */
-const $=i=>document.getElementById(i),cv=$('bord'),c=cv.getContext('2d'),S=1080,H=S/2,TAU=Math.PI*2,KEY='bord-v2',N=96,M=44;
+const $=i=>document.getElementById(i),cv=$('bord'),c=cv.getContext('2d'),S=1080,H=S/2,TAU=Math.PI*2,STUUR=$('stuur').textContent,KEY='bord-v2',N=96,M=44;
 const stil=matchMedia('(prefers-reduced-motion:reduce)').matches,mix=(a,b,t)=>a+(b-a)*t,tussen=(a,b,x)=>Math.max(a,Math.min(b,x));
 const ids=['pioen','lotus','vogel','veer','schedel','boom','vaasje'],beeld={},klaar={};
 const vers=()=>({stap:0,plat:0,rand:Array.from({length:N},(_,i)=>1+.035*Math.sin(2*i*TAU/N+1)+.025*Math.sin(3*i*TAU/N)),deuk:[[-.3,-.25,.05],[.35,.1,-.05],[-.1,.45,.04]],werk:[]});
@@ -80,7 +80,7 @@ const toon=()=>{[...$('stappen').children].forEach((x,i)=>{x.classList.toggle('a
  $('terug').disabled=!b.werk.length;$('stuur').hidden=!b.werk.length;cv.classList.toggle('stempel',b.stap==2);cv.classList.toggle('kwasten',b.stap==2&&keuze=='kwast');
  cv.setAttribute('aria-label',['Een klomp klei. Druk op Enter om te kneden','Jouw bord van klei. Druk op Enter om de rand te vormen','Jouw bord. Druk op Enter om de gekozen tattoo erop te zetten'][b.stap])};
 const bewaar=()=>{toon();ga();try{sessionStorage.setItem(KEY,JSON.stringify(b))}catch{}
- $('status').textContent='';$('open').hidden=true;
+ $('status').textContent='';$('dm').hidden=true;$('stuur').textContent=STUUR;
  /* de octopus houdt het bord van de bezoeker vast */
  if(b.werk.length){const o=document.createElement('canvas');o.width=o.height=1024;const k=o.getContext('2d');k.translate(512,512);k.scale(512/H,512/H);inkt(k);self.octopusBord?.(o,h=>straal(h))}};
 
@@ -131,6 +131,7 @@ $('nieuw').addEventListener('click',()=>{b=vers();bewaar();cv.focus({preventScro
 /* de afbeelding: het bord op zwart, met een bijschrift */
 const plaatje=()=>new Promise((ok,nee)=>{Object.assign(nu,doel());const o=document.createElement('canvas');o.width=1080;o.height=1350;const k=o.getContext('2d');k.fillStyle='#0f0d0d';k.fillRect(0,0,1080,1350);k.save();k.translate(540,560);k.scale(1.04,1.04);bord(k);k.restore();
  k.fillStyle='#f4efe6';k.textAlign='center';k.font='96px "Zacht Tattoo",sans-serif';k.fillText('ALLES KOMT GOED',540,1220);k.font='700 34px Averia,serif';k.fillText('Voor Jessie van Vugt',540,1286);o.toBlob(x=>x?ok(x):nee(new Error('leeg')),'image/png')});
+$('later').addEventListener('click',()=>{$('dm').hidden=true});
 $('stuur').addEventListener('click',async()=>{const st=$('status');st.textContent='';
  /* de ClipboardItem krijgt een belofte, zodat het ook in Safari nog bij de klik hoort */
  const belofte=plaatje(),mobiel=matchMedia('(pointer:coarse)').matches;let tekst='';
@@ -139,7 +140,7 @@ $('stuur').addEventListener('click',async()=>{const st=$('status');st.textConten
   if(!tekst&&self.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({'image/png':belofte})]);tekst='Je bord is gekopieerd. Plak het in je DM.'}
  }catch(e){if(e.name=='AbortError')return}
  if(!tekst){try{const u=URL.createObjectURL(await belofte),a=document.createElement('a');a.href=u;a.download='mijn-bord.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),9e3);tekst='Je bord staat bij je downloads. Lukt dat niet? Maak dan een screenshot.'}catch{tekst='Maak een screenshot van je bord en stuur die mee.'}}
- st.textContent=tekst;$('open').hidden=false});
+ st.textContent=tekst;$('dm').hidden=false;$('stuur').textContent='Nog een keer opslaan';$('open').focus({preventScroll:true})});
 toon();
 /* pas opbouwen als dit deel bijna in beeld komt */
 const kijk=new IntersectionObserver(async e=>{if(!e.some(x=>x.isIntersecting))return;kijk.disconnect();start();ga();await Promise.all(ids.map(async i=>{klaar[i]=await laad(i)}));b.werk.length?bewaar():ga()},{rootMargin:'600px'});kijk.observe(cv);

@@ -1,7 +1,7 @@
 {
 /* Keramieken octopus met bord, kopjes en lampenhouder: handgemaakte meshes in kale WebGL, tattoos als textuur.
    Het beeld staat stil. Slepen draait het een stukje, daarna veert het terug. */
-const box=document.getElementById('klei'),cv=document.getElementById('beeld'),knop=document.getElementById('licht'),stil=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const box=document.getElementById('klei'),cv=document.getElementById('beeld'),stil=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const gl=cv.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:/[?&]foto/.test(location.search)});
 if(gl){const s=()=>self.requestIdleCallback?requestIdleCallback(start,{timeout:1500}):setTimeout(start,200);document.readyState=='complete'?s():addEventListener('load',s)}
 async function start(){
@@ -108,15 +108,15 @@ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,n
 gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);
 [['p',0],['n',12],['t',24]].forEach(([n,o])=>{const l=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,36,o)});
 const ua=gl.getUniformLocation(pr,'a'),ul=gl.getUniformLocation(pr,'aan');
-let hoek=0,naar=0,licht=1,wil=1,sleept=false,px=0,vorig=0,loopt=false;
+let hoek=0,naar=0,sleept=false,px=0,vorig=0,loopt=false;
 const teken=()=>{const w=cv.clientWidth,h=cv.clientHeight,D=Math.min(2,devicePixelRatio||1);if(!w||!h)return;
  if(cv.width!==Math.round(w*D)||cv.height!==Math.round(h*D)){cv.width=Math.round(w*D);cv.height=Math.round(h*D)}
  const S=Math.min(cv.width,cv.height);gl.viewport((cv.width-S)/2,(cv.height-S)/2,S,S);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
- gl.uniform1f(ua,hoek);gl.uniform1f(ul,licht);gl.drawElements(gl.TRIANGLES,idx.length,gl.UNSIGNED_SHORT,0);box.classList.add('live')};
+ gl.uniform1f(ua,hoek);gl.uniform1f(ul,1);gl.drawElements(gl.TRIANGLES,idx.length,gl.UNSIGNED_SHORT,0);box.classList.add('live')};
 /* er wordt alleen getekend als er iets verandert */
 const lus=t=>{const dt=Math.max(0,Math.min(50,t-vorig));vorig=t;const naartoe=(x,y,ms)=>stil||Math.abs(y-x)<.002?y:x+(y-x)*(1-Math.exp(-dt/ms));
- hoek=naartoe(hoek,naar,sleept?50:320);licht=naartoe(licht,wil,120);teken();
- if(hoek!==naar||licht!==wil)requestAnimationFrame(lus);else loopt=false};
+ hoek=naartoe(hoek,naar,sleept?50:320);teken();
+ if(hoek!==naar)requestAnimationFrame(lus);else loopt=false};
 const ga=()=>{if(!loopt){loopt=true;vorig=performance.now();requestAnimationFrame(lus)}};
 const maat=new ResizeObserver(ga);maat.observe(cv);
 cv.addEventListener('pointerdown',e=>{sleept=true;px=e.clientX;cv.setPointerCapture(e.pointerId)});
@@ -126,7 +126,6 @@ for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{sleept=fa
 self.octopusBord=(o,w)=>{const n=data.length,m=idx.length;bordOp(w);gl.bufferSubData(gl.ARRAY_BUFFER,bordBegin*4,new Float32Array(data.slice(n)));data.length=n;idx.length=m;
  c.clearRect(0,1024,1024,1024);c.drawImage(o,0,1024,1024,1024);const d=c.getImageData(0,1024,1024,1024),a=d.data;for(let i=0;i<a.length;i+=4)a[i+3]*=1-a[i]/255;c.putImageData(d,0,1024);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tx);gl.generateMipmap(gl.TEXTURE_2D);ga()};
-knop.addEventListener('click',()=>{wil=1-wil;box.classList.toggle('uit',!wil);knop.textContent=wil?'Licht uit':'Licht aan';ga()});
 ga();
 }
 }
