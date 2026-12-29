@@ -13,17 +13,18 @@
 <meta property="og:url" content="https://jessievanvugt.nl/"><meta property="og:image" content="https://jessievanvugt.nl/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://jessievanvugt.nl/", "name": "Jessie van Vugt | Marketing, communicatie en events regio Breda", "inLanguage": "nl", "dateCreated": "2026-12-29T18:00:00+01:00", "dateModified": "2026-12-29T18:00:00+01:00", "mainEntity": {"@type": "Person", "@id": "https://jessievanvugt.nl/#jessie", "name": "Jessie van Vugt", "givenName": "Jessie", "familyName": "van Vugt", "url": "https://jessievanvugt.nl/", "description": "Jessie van Vugt is vanaf 1 februari 2027 beschikbaar voor marketing, communicatie, projecten en events in de regio Breda, Oosterhout en Waalwijk.", "knowsLanguage": "nl", "image": "https://jessievanvugt.nl/jessie-van-vugt.jpg", "jobTitle": "Marketing, communicatie, projecten en events", "knowsAbout": ["Marketing", "Communicatie", "Projectcoördinatie", "Evenementen organiseren", "Maatschappelijke impact", "Keramiek", "Schilderen"], "seeks": {"@type": "Demand", "name": "Baan in marketing, communicatie, projecten of events met maatschappelijke impact", "availabilityStarts": "2027-02-01", "areaServed": [{"@type": "City", "name": "Breda"}, {"@type": "City", "name": "Oosterhout"}, {"@type": "City", "name": "Waalwijk"}]}, "homeLocation": {"@type": "Place", "name": "Geertruidenberg, Noord-Brabant"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Fontys Academy for the Creative Economy"}, "sameAs": ["https://www.linkedin.com/in/jessie-van-vugt-82183b34a"]}}</script>
-<link rel="preload" href="fonts/grenze.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alleskomtgoed.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Grenze;src:url(fonts/grenze.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Alles Komt Goed";src:url(fonts/alleskomtgoed.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Marker;src:url(fonts/marker.woff2) format("woff2");font-display:swap}
 :root{--zwart:#0f0d0d;--bot:#f4efe6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;color-scheme:light;background:var(--zwart);color:var(--zwart);font:18px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Grenze,Georgia,serif;font-weight:800;line-height:.86;margin:0;letter-spacing:-.01em;text-wrap:balance}
-h2{font-size:clamp(52px,8.5vw,116px)}
+h1,h2,h3{font-family:"Alles Komt Goed",Rockwell,Georgia,serif;font-weight:400;margin:0;letter-spacing:.012em}
+h1,h2{line-height:1;text-transform:uppercase;text-wrap:balance}
+h2{font-size:clamp(42px,6vw,84px)}
 p{margin:0;max-width:56ch}
 a{color:inherit;text-underline-offset:4px}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
@@ -37,7 +38,9 @@ a{color:inherit;text-underline-offset:4px}
 /* kaartje */
 .kaartje{position:relative;min-height:min(100svh,960px);background:var(--zwart);color:var(--bot);overflow:clip;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:0 max(5vw,20px)}
 .tekst{position:relative;z-index:3;padding:40px 0 calc(6vw + 40px)}
-h1{font-size:clamp(84px,12.2vw,190px);line-height:.74;margin:.12em 0 .26em -.03em}
+h1{font-size:clamp(84px,13.4vw,206px);line-height:.86;margin:.14em 0 .2em -.02em}
+h1 span{display:block;white-space:nowrap}
+h1 span+span{font-size:.604em;line-height:.95}
 .wanneer{font-weight:800;font-size:clamp(18px,2vw,23px)}
 .bij{font:400 clamp(24px,3.2vw,42px)/1.1 Marker,cursive;transform:rotate(-3deg);transform-origin:left;margin:-.3em 0 .7em;overflow-wrap:anywhere}
 .bij:empty{display:none}
@@ -54,9 +57,9 @@ h1{font-size:clamp(84px,12.2vw,190px);line-height:.74;margin:.12em 0 .26em -.03e
 .klei:not(.live)~.draai{visibility:hidden}
 .draai{position:absolute;z-index:4;right:max(5vw,20px);bottom:calc(6vw + 14px)}
 
-.over{z-index:3;overflow-x:clip;background:overflow-x:clip;background:var(--bot)}
+.over{z-index:3;overflow-x:clip;background:var(--bot)}
 .over .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px clamp(36px,6vw,88px);align-items:center}
-.over h2{font-size:clamp(58px,8.4vw,120px);margin-bottom:.4em}
+.over h2{font-size:clamp(50px,7.2vw,104px);margin-bottom:.36em}
 figure{position:relative;margin:0;transform:rotate(-2deg)}
 figure img{display:block;width:100%;height:auto}
 figure::before,figure::after{content:"";position:absolute;z-index:1;width:34%;height:36px;background:var(--zwart)}
@@ -74,9 +77,12 @@ figure::after{bottom:-10px;right:-9%;transform:rotate(-28deg)}
 .maak .btn:disabled{opacity:.35;pointer-events:none}
 [hidden]{display:none!important}
 .plank{position:relative}
-.plank canvas{display:block;width:100%;height:auto;aspect-ratio:1;cursor:copy;touch-action:pan-y;border-radius:50%}
+.plank canvas{display:block;width:100%;height:auto;aspect-ratio:1;cursor:grab;touch-action:pan-y;border-radius:50%}
+.plank canvas:active{cursor:grabbing}
+.plank canvas.kneden{touch-action:none}
+.plank canvas.stempel{cursor:copy}
 .plank canvas.kwasten{touch-action:none;cursor:crosshair}
-#leeg{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(24px,3vw,36px)/1.1 Marker,cursive;pointer-events:none;transform:rotate(-4deg);max-width:none}
+#leeg{position:absolute;inset:6% 0 auto;text-align:center;font:400 clamp(24px,3vw,36px)/1.1 Marker,cursive;pointer-events:none;transform:rotate(-4deg);max-width:none}
 .doos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .doos button{padding:8px;border:2px solid transparent;background:#fff;cursor:pointer}
 .doos button:hover{border-color:#8a837b}
@@ -84,6 +90,12 @@ figure::after{bottom:-10px;right:-9%;transform:rotate(-28deg)}
 .doos svg{display:block;width:100%;height:clamp(64px,7vw,92px)}
 .maat{display:flex;align-items:center;gap:16px;margin:18px 0;font-weight:700}
 .maat input{flex:1;height:44px;accent-color:var(--zwart)}
+.stappen{display:flex;flex-wrap:wrap;gap:6px 26px;list-style:none;counter-reset:s;margin:0 0 18px;padding:0;font-weight:700;color:#6b645d}
+.stappen li{counter-increment:s;padding-bottom:4px;border-bottom:4px solid transparent}
+.stappen li::before{content:counter(s) " "}
+.stappen .af{text-decoration:line-through}
+.stappen [aria-current]{color:var(--zwart);border-color:var(--zwart)}
+.tip{font-size:20px;margin-bottom:22px}
 .opslaan{margin-top:26px;padding-top:22px;border-top:4px solid var(--zwart)}
 .vraag{font:400 clamp(22px,2.5vw,31px)/1.2 Marker,cursive;margin-bottom:16px}
 #status:not(:empty){margin:14px 0;font-weight:600}
@@ -94,35 +106,39 @@ figure::after{bottom:-10px;right:-9%;transform:rotate(-28deg)}
 .blad::before,.blad::after{content:"";position:absolute;width:clamp(96px,15vw,170px);height:38px;background:#4b4642}
 .blad::before{top:-14px;left:-26px;transform:rotate(-24deg)}
 .blad::after{top:-12px;right:-26px;transform:rotate(21deg)}
-.blad h2{font-size:clamp(48px,7.4vw,96px);margin-bottom:.18em}
+.blad h2{font-size:clamp(38px,6vw,78px);margin-bottom:.2em}
 .onder{margin-bottom:26px}
 .blad ul{list-style:none;margin:0;padding:0}
 .blad li{display:grid;grid-template-columns:clamp(76px,11vw,124px) minmax(0,1fr);gap:0 clamp(16px,3vw,36px);align-items:center;padding:10px 0}
 .blad svg{width:100%;height:auto;display:block}
 .blad h3 a{text-decoration-thickness:2px}
-.blad h3{font:400 clamp(23px,4vw,43px)/1.08 Marker,cursive;margin:0 0 4px}
+.blad h3{font-size:clamp(23px,3.5vw,38px);line-height:1.15;margin:0 0 4px}
 .eerder{margin-top:26px;padding-top:24px;border-top:4px solid var(--zwart);display:grid;gap:4px}
 .blad .eerder h3{margin-bottom:6px;font-size:clamp(21px,2.6vw,29px)}
 
 .kort{font-size:clamp(20px,2.2vw,26px);line-height:1.4}
 footer{background:var(--zwart);color:var(--bot)}
 footer.band{z-index:6}
-footer .in{position:relative}
-.slot{position:absolute;right:0;bottom:0;width:clamp(150px,18vw,240px);height:auto;padding:14px;background:var(--bot);transform:rotate(4deg)}
+footer .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px clamp(32px,5vw,72px);align-items:center}
+.slot{transform:rotate(2.5deg)}
+.slot::before,.slot::after{background:#4b4642}
+.slot figcaption{position:absolute;left:8%;top:12%;color:var(--zwart);font:400 clamp(40px,5vw,74px)/1.02 Marker,cursive;transform:rotate(-6deg);transform-origin:left top}
 footer .datum{font-size:16px;font-weight:600;margin:34px 0 0}
-footer h2{font-size:clamp(64px,13vw,190px);line-height:.78;margin-bottom:.3em}
+footer h2{font-size:clamp(40px,6.2vw,90px);line-height:.98;margin-bottom:.36em}
 footer p{font-size:20px;margin-bottom:26px}
 footer .btn{margin:0 12px 12px 0}
 
 @media(max-width:820px){
 .kaartje{display:block;min-height:0}
 .tekst{padding:30px 0 0}
-h1{font-size:clamp(76px,25.5vw,190px)}
+h1{font-size:clamp(76px,29.4vw,216px)}
 .klei{position:relative;width:auto;margin:-6px -20px 0;height:min(104vw,620px)}
 .draai{position:relative;right:auto;bottom:auto;display:flex;margin:0 auto calc(6vw + 44px)}
 .over .in,.maak .in{grid-template-columns:minmax(0,1fr)}
 .plank{order:0;margin:0 -6px}
-.slot{position:static;display:block;width:190px;margin:34px 0 0}
+footer .in{grid-template-columns:minmax(0,1fr)}
+footer h2{font-size:clamp(38px,11vw,90px)}
+.slot figcaption{font-size:clamp(40px,14vw,76px)}
 figure{max-width:430px;margin:14px auto}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -144,10 +160,10 @@ figure{max-width:430px;margin:14px auto}
 <header class="kaartje">
 <div class="tekst">
 <p class="wanneer">Vanaf maandag 1 februari 2027</p>
-<h1>Jessie van&nbsp;Vugt</h1>
+<h1><span>Jessie</span> <span>van Vugt</span></h1>
 <p class="bij" id="bij"></p>
 <p class="rol">Marketing, communicatie, projecten en events met maatschappelijke impact.</p>
-<div class="rij"><a class="btn" href="#contact">Kennismaken</a><a class="btn lijn" href="#maak">Maak een bord</a></div>
+<div class="rij"><a class="btn" href="#contact">Kennismaken</a><a class="btn lijn" href="#maak">Klei met mij</a></div>
 </div>
 <div class="klei" id="klei"><i class="gloed"></i><img src="octopus.webp" width="1000" height="1000" alt="Witte keramieken octopus met zwarte tattoos en dichte ogen. De armen houden een bord met de tekst Alles komt goed, twee kopjes en een brandende lamp vast" fetchpriority="high"><canvas id="beeld" aria-hidden="true"></canvas></div>
 <button class="btn lijn draai" id="licht" type="button">Licht uit</button>
@@ -173,22 +189,25 @@ figure{max-width:430px;margin:14px auto}
 </div></section>
 
 <section class="band maak" id="maak"><svg class="kwast" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true"><path fill="#f4efe6" d="M0 84L0.0 30.5L3.9 29.1L3.9 36.3L6.6 36.2L6.6 31.6L10.3 31.6L10.3 62.6L14.8 62.9L14.8 34.5L16.4 35.2L16.4 29.1L19.7 30.5L19.7 33.1L21.6 33.5L21.6 33.1L25.4 33.4L25.4 28.2L31.0 28.7L31.0 24.4L36.4 24.6L36.4 33.0L38.8 34.1L38.8 27.2L40.7 26.2L40.7 19.0L45.7 18.5L45.7 30.0L51.6 29.4L51.6 32.7L55.8 31.6L55.8 32.9L58.7 32.5L58.7 31.5L62.5 32.8L62.5 32.3L66.0 31.7L66.0 36.5L69.8 35.0L69.8 65.1L74.2 65.0L74.2 52.5L77.3 53.1L77.3 34.9L79.9 34.4L79.9 37.8L82.8 38.6L82.8 43.1L87.6 44.0L87.6 34.7L89.9 34.2L89.9 40.5L93.4 40.0L93.4 35.8L98.9 34.9L98.9 38.2L104.2 39.1L104.2 36.1L109.3 35.4L109.3 38.1L112.7 39.4L112.7 42.5L114.2 43.9L114.2 33.8L116.7 34.3L116.7 61.9L119.5 61.3L119.5 37.5L121.2 38.8L121.2 34.9L126.7 34.3L126.7 35.0L130.6 35.3L130.6 37.4L133.2 36.5L133.2 32.1L138.4 33.4L138.4 26.6L143.6 25.9L143.6 34.9L147.0 33.4L147.0 35.4L149.1 34.2L149.1 35.4L152.0 35.8L152.0 35.5L155.1 36.1L155.1 37.0L157.0 37.4L157.0 35.7L160.2 35.7L160.2 30.0L163.6 29.3L163.6 37.3L168.2 38.6L168.2 35.7L173.8 35.5L173.8 30.7L178.9 31.4L178.9 27.0L180.9 27.8L180.9 63.9L182.8 62.8L182.8 28.2L187.4 28.4L187.4 28.1L189.0 28.8L189.0 22.2L190.8 23.2L190.8 24.6L193.1 24.2L193.1 27.7L196.2 27.7L196.2 22.1L199.6 22.6L199.6 19.3L203.2 18.2L203.2 23.6L208.1 22.7L208.1 17.6L210.5 16.8L210.5 17.4L216.3 17.7L216.3 41.7L218.8 41.4L218.8 15.3L221.9 15.2L221.9 22.2L225.5 22.4L225.5 18.8L230.2 18.7L230.2 13.9L232.8 15.3L232.8 17.1L235.4 18.2L235.4 18.2L238.0 18.0L238.0 20.7L239.9 20.9L239.9 18.8L241.4 18.7L241.4 18.3L245.6 17.6L245.6 14.2L247.6 13.0L247.6 15.7L250.8 16.1L250.8 9.5L253.5 10.0L253.5 11.7L255.5 11.9L255.5 14.7L259.9 15.9L259.9 16.1L261.9 16.4L261.9 13.7L266.4 12.7L266.4 14.5L271.1 13.8L271.1 38.4L276.5 37.6L276.5 12.6L279.6 12.2L279.6 17.0L281.6 15.9L281.6 15.0L286.4 15.9L286.4 16.0L290.5 15.1L290.5 1.7L294.6 2.8L294.6 16.4L297.8 16.8L297.8 12.1L302.4 12.8L302.4 23.5L306.9 23.4L306.9 24.1L310.8 24.3L310.8 23.9L316.3 24.3L316.3 25.5L319.4 25.0L319.4 28.7L324.0 29.0L324.0 29.0L328.7 30.1L328.7 27.9L333.7 26.5L333.7 34.2L336.1 33.9L336.1 36.6L338.9 36.3L338.9 33.9L344.5 34.2L344.5 32.4L346.0 31.3L346.0 36.7L348.4 35.3L348.4 38.9L350.6 37.4L350.6 37.3L354.0 35.9L354.0 61.6L356.4 60.6L356.4 39.4L359.5 40.3L359.5 39.9L365.2 39.2L365.2 38.7L369.5 39.0L369.5 29.7L371.4 30.2L371.4 36.7L373.8 38.1L373.8 31.3L378.1 30.7L378.1 28.6L380.1 27.6L380.1 31.7L384.9 33.0L384.9 29.7L388.3 28.7L388.3 33.8L392.5 33.7L392.5 31.2L397.2 29.9L397.2 27.5L402.5 28.7L402.5 26.2L408.0 25.9L408.0 23.2L410.0 21.9L410.0 27.4L412.6 26.0L412.6 25.9L418.4 25.7L418.4 26.0L422.6 24.7L422.6 60.0L424.6 59.1L424.6 22.3L426.5 22.7L426.5 24.8L432.0 24.6L432.0 19.3L437.2 19.2L437.2 20.7L439.1 19.4L439.1 19.7L443.9 19.3L443.9 25.9L446.9 25.0L446.9 22.6L452.6 23.9L452.6 17.1L456.0 18.4L456.0 14.2L460.9 15.5L460.9 29.4L462.9 29.5L462.9 23.2L464.5 23.9L464.5 20.7L467.3 20.4L467.3 23.6L469.5 24.7L469.5 18.2L471.8 18.3L471.8 24.7L474.9 25.6L474.9 16.0L477.5 16.1L477.5 25.1L479.7 26.5L479.7 39.4L485.6 38.0L485.6 42.5L488.6 41.7L488.6 13.5L492.0 13.9L492.0 23.8L497.6 24.7L497.6 20.7L502.9 19.7L502.9 27.6L508.4 28.5L508.4 24.1L511.8 23.1L511.8 24.3L517.7 25.2L517.7 27.6L523.6 27.7L523.6 19.0L528.9 19.1L528.9 23.9L531.6 22.7L531.6 24.5L534.8 23.6L534.8 31.3L537.1 30.8L537.1 35.2L542.9 34.1L542.9 50.6L548.8 49.7L548.8 33.3L552.7 31.8L552.7 52.4L558.5 52.3L558.5 36.6L562.5 37.8L562.5 35.3L568.4 34.3L568.4 35.9L573.3 34.5L573.3 37.0L577.3 36.7L577.3 36.6L580.0 37.9L580.0 36.9L582.4 38.4L582.4 39.3L585.5 37.8L585.5 34.8L590.3 34.7L590.3 30.1L593.8 31.4L593.8 34.9L596.1 33.9L596.1 44.6L598.6 43.5L598.6 40.4L603.6 40.5L603.6 35.2L605.5 34.7L605.5 38.7L608.7 39.0L608.7 44.3L614.4 43.6L614.4 36.5L618.2 36.9L618.2 38.3L624.0 39.7L624.0 43.4L627.5 43.2L627.5 48.7L632.5 48.3L632.5 45.6L636.5 46.7L636.5 42.5L639.6 42.9L639.6 47.6L643.8 47.2L643.8 34.0L645.9 35.3L645.9 46.0L650.7 47.2L650.7 49.6L655.3 50.8L655.3 49.6L657.6 48.3L657.6 43.6L659.2 43.6L659.2 38.7L663.5 37.5L663.5 41.6L668.1 40.3L668.1 39.3L671.5 38.8L671.5 38.3L675.6 38.7L675.6 36.8L679.5 35.9L679.5 37.0L684.8 37.1L684.8 40.0L687.7 40.1L687.7 42.5L690.8 41.6L690.8 35.6L694.2 36.8L694.2 44.9L699.4 44.0L699.4 43.5L701.1 44.6L701.1 42.2L702.8 41.4L702.8 47.1L705.9 47.0L705.9 45.1L708.5 44.1L708.5 44.1L711.8 44.4L711.8 48.0L713.5 47.3L713.5 40.7L718.1 42.2L718.1 45.2L724.1 45.9L724.1 47.6L726.1 47.6L726.1 44.1L731.4 43.2L731.4 49.1L736.4 50.2L736.4 54.1L740.3 52.6L740.3 47.7L745.1 47.9L745.1 45.4L749.8 44.8L749.8 47.2L752.0 46.9L752.0 52.0L754.0 51.0L754.0 49.8L757.9 49.9L757.9 48.2L759.7 49.6L759.7 51.5L763.2 50.6L763.2 49.5L767.0 50.2L767.0 51.0L768.9 50.2L768.9 46.4L774.8 45.7L774.8 53.8L778.0 53.8L778.0 49.8L781.4 49.5L781.4 42.8L785.8 42.9L785.8 67.2L791.1 67.9L791.1 35.8L793.5 36.5L793.5 38.6L798.3 37.6L798.3 37.2L802.7 35.7L802.7 29.2L807.7 28.5L807.7 32.4L809.2 31.4L809.2 31.8L812.2 32.7L812.2 30.3L816.7 30.1L816.7 50.2L819.7 50.5L819.7 24.6L823.9 24.1L823.9 30.4L828.0 31.1L828.0 36.4L831.4 37.3L831.4 34.9L833.3 33.8L833.3 29.3L835.6 28.2L835.6 21.5L839.3 20.0L839.3 19.9L844.7 19.3L844.7 30.8L847.5 32.2L847.5 63.5L849.9 63.6L849.9 34.8L853.7 36.2L853.7 32.0L858.2 32.6L858.2 49.9L861.5 50.6L861.5 29.4L865.1 29.8L865.1 24.4L870.9 23.6L870.9 25.2L875.2 24.0L875.2 23.2L878.9 23.0L878.9 32.2L883.8 31.5L883.8 28.8L886.3 27.6L886.3 33.1L890.0 32.9L890.0 27.3L893.3 28.5L893.3 27.6L898.0 28.4L898.0 26.3L900.0 27.5L900.0 29.4L902.2 29.1L902.2 69.3L905.7 68.8L905.7 34.2L911.5 35.4L911.5 38.1L914.0 37.5L914.0 35.7L918.0 35.7L918.0 41.9L923.3 41.2L923.3 35.3L925.5 36.6L925.5 36.9L927.5 36.3L927.5 38.7L929.9 39.2L929.9 36.2L935.4 35.4L935.4 71.7L939.5 71.3L939.5 41.2L942.5 40.7L942.5 41.1L946.2 41.9L946.2 42.4L948.2 42.5L948.2 45.0L951.4 43.6L951.4 36.2L955.1 35.3L955.1 40.0L957.1 40.8L957.1 34.1L958.9 35.5L958.9 38.5L962.1 38.4L962.1 45.0L967.2 43.7L967.2 72.2L969.1 71.5L969.1 64.6L970.8 65.9L970.8 45.3L975.4 46.1L975.4 41.8L977.0 42.1L977.0 44.2L982.3 44.7L982.3 42.4L987.1 41.4L987.1 34.5L990.6 35.1L990.6 41.1L993.6 42.4L993.6 35.1L997.7 34.9L997.7 38.0L999.7 38.5L999.7 44.1L1004.2 44.1L1004.2 41.7L1007.9 42.7L1007.9 38.8L1011.6 37.9L1011.6 56.9L1013.7 56.0L1013.7 39.1L1017.2 39.6L1017.2 28.4L1021.7 27.8L1021.7 40.7L1026.0 41.8L1026.0 44.5L1029.1 44.0L1029.1 69.7L1031.3 69.9L1031.3 33.4L1036.0 34.9L1036.0 30.6L1038.8 31.5L1038.8 63.2L1040.9 64.2L1040.9 29.1L1045.6 28.4L1045.6 55.0L1047.6 54.7L1047.6 28.7L1052.6 27.3L1052.6 17.8L1055.7 19.0L1055.7 22.9L1058.8 23.8L1058.8 8.5L1061.9 8.5L1061.9 17.2L1066.0 18.4L1066.0 19.3L1071.4 20.8L1071.4 15.8L1074.7 15.0L1074.7 17.8L1078.8 18.3L1078.8 13.2L1082.8 13.2L1082.8 19.4L1088.7 20.1L1088.7 11.3L1093.1 11.4L1093.1 10.1L1097.3 8.9L1097.3 15.6L1103.0 16.7L1103.0 15.3L1107.3 15.3L1107.3 19.3L1113.0 20.1L1113.0 26.8L1116.9 25.5L1116.9 31.2L1118.4 29.9L1118.4 25.9L1123.9 27.1L1123.9 27.8L1125.8 27.1L1125.8 25.3L1127.8 26.1L1127.8 31.1L1131.9 30.8L1131.9 36.2L1137.8 35.3L1137.8 35.2L1142.7 35.1L1142.7 37.6L1147.9 36.3L1147.9 42.4L1151.9 41.5L1151.9 33.8L1153.8 33.0L1153.8 43.8L1156.6 44.9L1156.6 38.3L1161.8 36.9L1161.8 40.5L1166.8 41.5L1166.8 33.3L1172.2 32.5L1172.2 36.5L1174.3 37.2L1174.3 46.8L1176.8 47.7L1176.8 35.7L1181.9 34.6L1181.9 27.5L1185.3 26.8L1185.3 40.2L1190.5 40.8L1190.5 46.9L1195.7 48.2L1195.7 33.7L1197.5 34.3L1197.5 45.7L1201.9 45.0L1201.9 37.5L1205.8 37.0L1205.8 41.1L1209.8 40.2L1209.8 41.1L1215.6 41.5L1215.6 42.7L1219.5 42.9L1219.5 37.8L1224.0 38.8L1224.0 58.9L1228.6 60.3L1228.6 37.4L1233.3 37.2L1233.3 37.3L1239.2 37.6L1239.2 78.0L1244.7 78.3L1244.7 44.9L1248.3 46.0L1248.3 44.3L1250.3 45.0L1250.3 40.8L1255.1 41.0L1255.1 41.7L1256.8 42.1L1256.8 78.0L1262.5 77.7L1262.5 41.3L1264.8 40.9L1264.8 38.7L1267.8 39.1L1267.8 36.8L1272.2 36.7L1272.2 61.2L1274.6 62.7L1274.6 34.6L1279.8 34.9L1279.8 49.6L1282.7 48.5L1282.7 58.5L1284.6 59.6L1284.6 40.2L1287.6 39.7L1287.6 45.5L1292.9 46.5L1292.9 45.7L1298.5 46.8L1298.5 41.7L1301.5 42.9L1301.5 41.9L1305.5 41.0L1305.5 42.0L1311.0 43.3L1311.0 40.6L1313.3 42.1L1313.3 40.7L1316.3 41.5L1316.3 44.7L1321.7 43.3L1321.7 45.4L1327.2 46.2L1327.2 49.1L1333.2 49.7L1333.2 40.3L1336.9 39.4L1336.9 52.2L1340.1 51.7L1340.1 50.8L1343.0 52.0L1343.0 46.9L1348.6 47.0L1348.6 48.5L1352.5 48.0L1352.5 40.0L1354.4 41.5L1354.4 68.0L1356.5 69.1L1356.5 73.4L1359.3 72.2L1359.3 44.3L1361.4 44.2L1361.4 45.2L1365.7 45.2L1365.7 44.5L1370.2 44.1L1370.2 47.1L1372.0 47.0L1372.0 47.2L1377.9 46.7L1377.9 44.3L1380.6 44.6L1380.6 47.4L1384.2 46.0L1384.2 41.2L1387.8 39.8L1387.8 52.4L1391.2 52.6L1391.2 43.0L1396.2 41.8L1396.2 45.2L1397.9 46.5L1397.9 45.8L1400.1 44.3L1400.1 47.8L1403.5 47.5L1403.5 70.0L1406.2 70.0L1406.2 46.9L1408.9 46.0L1408.9 43.3L1412.7 43.3L1412.7 47.4L1414.6 48.9L1414.6 44.7L1416.7 45.9L1416.7 42.9L1421.1 43.4L1421.1 47.3L1426.4 47.6L1426.4 43.5L1431.8 43.6L1431.8 46.3L1434.2 45.6L1434.2 44.1L1438.4 42.9L1438.4 40.8L1440.0 40.2L1440 84z"/></svg><div class="in">
-<div class="plank"><canvas id="bord" width="1080" height="1080" tabindex="0" role="img" aria-label="Jouw bord. Kies een tattoo en tik op het bord"></canvas><p id="leeg">Tik op het bord</p></div>
+<div class="plank"><canvas id="bord" width="1080" height="1080" tabindex="0" role="img" aria-label="Een klomp klei. Druk op Enter om te kneden"></canvas><p id="leeg">Raak de klei aan</p></div>
 <div><h2>Maak een bord</h2>
-<div class="doos" id="doos" role="group" aria-label="Kies een tattoo of de kwast"><button type="button" data-id="pioen" aria-pressed="true" aria-label="Pioenroos"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#pioen"/></svg></button><button type="button" data-id="lotus" aria-pressed="false" aria-label="Lotus"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#lotus"/></svg></button><button type="button" data-id="vogel" aria-pressed="false" aria-label="Vogelschedel"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#vogel"/></svg></button><button type="button" data-id="veer" aria-pressed="false" aria-label="Bladeren"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#veer"/></svg></button><button type="button" data-id="schedel" aria-pressed="false" aria-label="Schedel"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#schedel"/></svg></button><button type="button" data-id="boom" aria-pressed="false" aria-label="Boom"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#boom"/></svg></button><button type="button" data-id="vaasje" aria-pressed="false" aria-label="Vaasje"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#vaasje"/></svg></button><button type="button" data-id="kwast" aria-pressed="false" aria-label="Kwast"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M150 12c16-8 30 6 22 22l-62 100-30-22z" fill="#111"/><path d="M74 118l32 24-8 14-36-26z" fill="#fff" stroke="#111" stroke-width="7"/><path d="M58 136l36 26c-4 34-34 60-74 62 14-22 10-66 38-88z" fill="#111"/></svg></button></div>
+<ol class="stappen" id="stappen"><li aria-current="step">Klei</li><li>Vorm</li><li>Beelden</li></ol>
+<p class="tip" id="tip" role="status">Wrijf over de klei tot hij plat is.</p>
+<button class="btn vol" id="verder" type="button">Druk plat</button>
+<div id="kleuren" hidden><div class="doos" id="doos" role="group" aria-label="Kies een tattoo of de kwast"><button type="button" data-id="pioen" aria-pressed="true" aria-label="Pioenroos"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#pioen"/></svg></button><button type="button" data-id="lotus" aria-pressed="false" aria-label="Lotus"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#lotus"/></svg></button><button type="button" data-id="vogel" aria-pressed="false" aria-label="Vogelschedel"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#vogel"/></svg></button><button type="button" data-id="veer" aria-pressed="false" aria-label="Bladeren"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#veer"/></svg></button><button type="button" data-id="schedel" aria-pressed="false" aria-label="Schedel"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#schedel"/></svg></button><button type="button" data-id="boom" aria-pressed="false" aria-label="Boom"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#boom"/></svg></button><button type="button" data-id="vaasje" aria-pressed="false" aria-label="Vaasje"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#vaasje"/></svg></button><button type="button" data-id="kwast" aria-pressed="false" aria-label="Kwast"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M150 12c16-8 30 6 22 22l-62 100-30-22z" fill="#111"/><path d="M74 118l32 24-8 14-36-26z" fill="#fff" stroke="#111" stroke-width="7"/><path d="M58 136l36 26c-4 34-34 60-74 62 14-22 10-66 38-88z" fill="#111"/></svg></button></div>
 <label class="maat" for="maat">Grootte<input type="range" id="maat" min="30" max="130" value="80"></label>
-<div class="rij"><button class="btn" id="terug" type="button" disabled>Stap terug</button><button class="btn" id="nieuw" type="button" disabled>Opnieuw</button></div>
+<div class="rij"><button class="btn" id="terug" type="button" disabled>Stap terug</button><button class="btn" id="nieuw" type="button">Opnieuw</button></div>
 <div class="opslaan"><p class="vraag">Jouw kunstwerk opslaan? Stuur me een DM.</p>
-<button class="btn vol" id="stuur" type="button" hidden>Neem mijn bord mee</button><p id="status" role="status"></p><a class="btn vol" id="open" href="https://www.linkedin.com/in/jessie-van-vugt-82183b34a" target="_blank" rel="noopener" hidden>Open LinkedIn</a></div></div>
+<button class="btn vol" id="stuur" type="button" hidden>Neem mijn bord mee</button><p id="status" role="status"></p><a class="btn vol" id="open" href="https://www.linkedin.com/in/jessie-van-vugt-82183b34a" target="_blank" rel="noopener" hidden>Open LinkedIn</a></div></div></div>
 </div></section>
 </main>
 
 <footer class="band" id="contact"><svg class="kwast" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true"><path fill="#0f0d0d" d="M0 84L0.0 51.5L5.8 53.0L5.8 36.7L10.2 36.6L10.2 51.1L15.5 50.9L15.5 33.6L18.7 35.1L18.7 28.7L23.0 28.7L23.0 35.1L28.5 33.8L28.5 34.3L32.2 35.4L32.2 38.7L35.3 39.5L35.3 28.9L39.9 28.0L39.9 23.6L43.8 24.8L43.8 51.2L48.5 50.5L48.5 33.2L51.7 32.2L51.7 26.3L53.9 25.7L53.9 24.7L56.9 23.9L56.9 29.6L60.4 28.4L60.4 36.5L64.3 36.5L64.3 35.8L70.2 36.1L70.2 23.4L73.3 22.6L73.3 42.1L74.9 41.1L74.9 64.0L78.4 64.0L78.4 41.1L80.6 40.9L80.6 41.4L85.3 41.0L85.3 37.5L87.7 37.8L87.7 72.5L91.2 73.3L91.2 36.6L95.8 37.0L95.8 38.0L101.4 39.5L101.4 27.4L104.3 28.5L104.3 33.3L108.6 32.6L108.6 30.3L111.0 29.7L111.0 41.7L116.2 42.4L116.2 33.6L120.5 34.6L120.5 38.4L122.3 38.1L122.3 35.4L127.5 34.7L127.5 38.4L130.9 39.3L130.9 37.5L133.5 38.3L133.5 31.8L136.7 33.3L136.7 38.6L141.8 38.5L141.8 39.1L147.3 39.4L147.3 35.4L151.8 35.8L151.8 36.6L157.0 36.9L157.0 34.0L159.8 34.7L159.8 38.0L162.1 37.8L162.1 36.2L164.0 35.0L164.0 38.4L168.0 38.6L168.0 35.4L173.5 36.9L173.5 32.1L175.6 31.1L175.6 39.0L177.4 40.3L177.4 33.0L182.9 34.4L182.9 37.9L186.0 37.9L186.0 32.5L191.3 32.6L191.3 36.6L194.1 37.0L194.1 56.7L197.4 58.0L197.4 34.5L202.0 33.5L202.0 34.5L204.1 34.9L204.1 36.7L206.1 38.1L206.1 35.7L211.8 34.8L211.8 34.0L215.0 34.4L215.0 35.9L219.7 34.5L219.7 28.5L222.8 29.4L222.8 32.5L227.6 33.5L227.6 23.5L233.0 23.1L233.0 27.9L237.8 27.7L237.8 20.3L241.1 21.3L241.1 22.6L246.1 23.0L246.1 52.3L251.6 51.4L251.6 23.7L257.5 23.9L257.5 22.5L259.0 23.8L259.0 22.4L261.0 23.8L261.0 30.9L266.9 31.6L266.9 29.0L271.4 29.5L271.4 57.1L276.0 57.6L276.0 36.2L279.3 36.3L279.3 38.6L282.6 39.6L282.6 43.8L288.0 44.4L288.0 43.0L292.5 43.6L292.5 43.2L297.9 43.6L297.9 44.2L300.4 43.3L300.4 39.7L304.6 39.9L304.6 46.5L308.1 47.5L308.1 45.5L311.3 45.1L311.3 42.1L315.8 43.3L315.8 48.2L318.2 48.6L318.2 43.1L321.4 44.6L321.4 48.2L325.4 46.9L325.4 46.8L328.6 47.7L328.6 52.0L334.5 51.9L334.5 44.3L339.9 44.3L339.9 47.9L343.5 46.9L343.5 44.5L349.1 44.7L349.1 49.3L353.4 48.3L353.4 47.3L359.0 46.7L359.0 53.0L362.9 52.8L362.9 45.7L365.3 44.7L365.3 48.9L367.4 49.1L367.4 50.4L370.8 50.5L370.8 49.7L374.9 49.2L374.9 46.4L377.3 45.0L377.3 51.0L380.8 51.5L380.8 46.0L385.9 44.7L385.9 51.6L389.4 52.1L389.4 50.9L391.5 50.5L391.5 50.8L395.3 52.1L395.3 54.6L397.8 55.6L397.8 48.8L400.0 48.4L400.0 54.0L402.8 54.7L402.8 52.5L408.7 51.3L408.7 49.0L413.0 49.6L413.0 46.5L417.3 45.2L417.3 52.0L419.2 52.9L419.2 78.0L422.3 79.1L422.3 45.5L426.1 44.4L426.1 50.1L428.3 51.4L428.3 45.2L432.1 46.1L432.1 36.3L436.4 37.3L436.4 44.8L440.7 45.1L440.7 40.9L445.5 40.2L445.5 38.1L450.0 37.0L450.0 49.4L456.0 50.6L456.0 43.9L459.9 42.4L459.9 31.1L465.4 31.7L465.4 38.0L471.2 38.6L471.2 61.2L475.5 60.7L475.5 38.0L478.0 37.4L478.0 43.6L483.1 43.6L483.1 38.4L485.0 38.1L485.0 42.3L490.8 42.8L490.8 38.1L494.9 38.1L494.9 42.0L497.4 41.9L497.4 44.5L501.7 45.2L501.7 68.0L504.1 67.7L504.1 28.4L508.1 27.1L508.1 38.7L512.4 39.8L512.4 54.4L516.5 53.8L516.5 35.6L518.6 35.8L518.6 62.1L522.9 63.6L522.9 42.3L527.4 41.8L527.4 59.5L530.8 60.2L530.8 42.9L534.3 44.0L534.3 33.6L535.8 32.4L535.8 42.3L537.7 41.4L537.7 57.7L543.0 56.3L543.0 39.4L544.9 39.3L544.9 39.8L546.7 40.0L546.7 42.1L550.0 42.7L550.0 38.8L553.4 38.8L553.4 36.4L556.7 35.8L556.7 40.5L561.5 41.4L561.5 36.4L565.7 35.8L565.7 31.3L569.8 32.4L569.8 33.5L572.1 34.2L572.1 28.4L576.8 27.3L576.8 28.9L578.8 30.0L578.8 22.7L582.9 22.5L582.9 22.8L587.9 22.3L587.9 27.5L591.4 26.6L591.4 21.5L594.3 21.8L594.3 31.8L598.7 32.5L598.7 32.8L601.6 31.4L601.6 53.4L604.9 53.7L604.9 33.4L608.4 32.4L608.4 29.7L611.7 30.3L611.7 36.8L615.5 36.6L615.5 33.7L620.5 32.8L620.5 32.6L622.7 33.4L622.7 34.6L626.0 34.4L626.0 31.4L629.2 32.7L629.2 27.9L635.1 26.8L635.1 30.1L639.8 28.6L639.8 64.9L643.4 63.9L643.4 29.6L645.4 30.2L645.4 26.3L647.5 26.5L647.5 34.6L651.3 35.2L651.3 28.4L656.9 29.8L656.9 31.5L659.9 32.0L659.9 29.8L663.9 30.4L663.9 26.6L666.2 25.1L666.2 30.4L671.8 30.6L671.8 31.5L675.4 31.0L675.4 59.7L678.7 59.6L678.7 35.7L684.5 34.7L684.5 40.8L689.7 40.9L689.7 37.9L691.8 37.3L691.8 42.6L693.6 42.7L693.6 38.3L696.2 38.3L696.2 41.9L699.3 43.2L699.3 65.6L702.6 64.3L702.6 49.5L707.1 48.4L707.1 43.8L709.1 43.1L709.1 49.3L712.3 48.3L712.3 37.7L717.7 36.3L717.7 51.6L721.3 50.5L721.3 39.8L725.4 38.8L725.4 39.1L730.5 39.1L730.5 43.5L733.7 43.6L733.7 51.9L736.9 52.6L736.9 46.2L741.8 46.8L741.8 78.0L744.6 77.1L744.6 52.5L749.6 51.3L749.6 47.2L753.8 48.3L753.8 50.1L756.5 50.9L756.5 78.0L759.2 77.3L759.2 40.8L765.0 41.4L765.0 55.6L768.0 56.2L768.0 48.6L772.7 48.7L772.7 52.1L777.3 51.6L777.3 53.8L778.8 53.6L778.8 52.6L784.2 54.0L784.2 47.8L789.8 47.1L789.8 46.9L794.7 47.3L794.7 49.5L798.1 48.4L798.1 43.9L800.3 42.5L800.3 40.1L803.9 41.1L803.9 43.8L807.8 43.4L807.8 35.0L812.4 33.7L812.4 37.7L816.2 36.8L816.2 40.0L819.4 41.3L819.4 39.6L821.2 39.8L821.2 45.9L824.0 45.4L824.0 36.9L828.7 37.0L828.7 41.6L834.4 40.4L834.4 35.2L839.8 36.6L839.8 57.5L844.0 59.0L844.0 41.2L849.7 40.6L849.7 45.8L852.7 44.6L852.7 39.6L856.0 38.4L856.0 42.9L859.0 41.5L859.0 31.5L862.6 31.1L862.6 33.6L865.4 34.4L865.4 39.8L868.6 41.1L868.6 39.5L873.4 39.9L873.4 33.2L879.2 31.7L879.2 26.1L883.9 24.9L883.9 39.6L889.8 38.6L889.8 36.5L894.9 36.4L894.9 58.3L899.5 58.9L899.5 38.8L902.4 39.9L902.4 41.2L906.7 40.4L906.7 35.7L912.6 35.3L912.6 34.2L916.4 32.8L916.4 44.4L922.4 44.5L922.4 37.9L926.4 37.0L926.4 44.8L929.6 43.5L929.6 43.3L934.9 44.5L934.9 42.3L939.0 41.7L939.0 44.6L942.8 45.9L942.8 42.1L946.8 42.3L946.8 44.7L952.7 44.7L952.7 40.1L956.1 39.0L956.1 34.2L961.8 34.5L961.8 40.7L964.0 42.1L964.0 38.2L965.7 37.0L965.7 35.9L969.8 37.0L969.8 55.9L971.9 56.0L971.9 68.0L974.7 69.2L974.7 33.0L980.1 31.6L980.1 64.8L981.8 64.2L981.8 25.9L985.6 26.1L985.6 27.3L990.9 27.7L990.9 39.7L995.0 39.4L995.0 37.8L1000.7 36.5L1000.7 43.3L1004.6 43.8L1004.6 38.7L1006.4 38.8L1006.4 39.3L1009.7 38.3L1009.7 38.0L1012.3 37.4L1012.3 32.5L1017.9 33.7L1017.9 28.2L1023.2 27.5L1023.2 31.6L1028.6 31.2L1028.6 43.1L1033.5 42.2L1033.5 39.9L1035.1 39.2L1035.1 59.1L1038.7 59.4L1038.7 34.6L1044.2 35.8L1044.2 39.5L1045.9 38.1L1045.9 34.7L1050.9 34.7L1050.9 34.5L1053.3 34.7L1053.3 31.7L1056.9 32.2L1056.9 37.3L1060.8 37.3L1060.8 35.2L1066.0 34.1L1066.0 34.8L1071.2 33.7L1071.2 31.0L1073.9 31.3L1073.9 31.8L1077.1 31.5L1077.1 31.6L1080.2 30.2L1080.2 32.2L1083.3 33.4L1083.3 29.1L1087.1 30.5L1087.1 57.7L1092.3 59.2L1092.3 21.9L1097.9 21.7L1097.9 17.6L1099.5 16.3L1099.5 22.7L1103.6 23.9L1103.6 13.9L1107.6 13.4L1107.6 21.1L1113.1 22.5L1113.1 18.9L1117.3 18.7L1117.3 19.0L1122.6 20.4L1122.6 15.8L1126.8 17.0L1126.8 19.1L1129.4 19.8L1129.4 17.2L1132.8 15.7L1132.8 15.9L1137.2 15.1L1137.2 17.6L1140.4 17.9L1140.4 16.1L1145.8 16.5L1145.8 22.4L1148.1 22.9L1148.1 18.2L1151.1 19.2L1151.1 27.3L1155.1 25.9L1155.1 34.2L1157.0 35.3L1157.0 30.4L1160.7 29.4L1160.7 33.1L1165.5 33.3L1165.5 34.5L1168.1 35.6L1168.1 35.5L1170.8 35.8L1170.8 33.7L1175.1 32.6L1175.1 39.5L1180.9 40.2L1180.9 40.3L1184.0 40.1L1184.0 34.5L1189.6 35.0L1189.6 43.3L1193.3 42.8L1193.3 42.1L1198.9 43.5L1198.9 43.4L1204.5 43.4L1204.5 44.4L1209.1 43.4L1209.1 63.7L1211.5 64.6L1211.5 77.2L1213.8 77.9L1213.8 36.9L1216.4 36.7L1216.4 44.2L1219.6 45.7L1219.6 38.5L1222.5 38.4L1222.5 45.8L1227.7 44.4L1227.7 45.7L1229.5 44.5L1229.5 42.0L1233.4 41.6L1233.4 75.5L1238.0 74.8L1238.0 45.9L1239.7 45.6L1239.7 43.5L1242.6 43.2L1242.6 46.7L1244.1 46.7L1244.1 65.9L1246.4 67.1L1246.4 43.9L1248.7 45.2L1248.7 37.2L1253.5 38.4L1253.5 34.7L1257.7 33.7L1257.7 37.1L1260.6 36.8L1260.6 36.8L1263.7 36.6L1263.7 26.9L1266.5 27.6L1266.5 23.2L1271.6 23.5L1271.6 29.4L1275.2 29.5L1275.2 28.1L1279.2 28.3L1279.2 28.8L1281.4 27.5L1281.4 27.3L1285.6 27.9L1285.6 24.4L1290.0 24.0L1290.0 24.2L1292.2 23.9L1292.2 26.1L1298.1 26.4L1298.1 16.9L1300.6 17.2L1300.6 23.5L1303.1 24.6L1303.1 22.6L1308.1 22.8L1308.1 15.6L1313.6 15.2L1313.6 11.1L1318.5 9.8L1318.5 19.5L1320.7 20.2L1320.7 44.6L1323.0 44.5L1323.0 23.1L1325.2 24.5L1325.2 29.7L1328.8 29.0L1328.8 28.1L1331.1 27.2L1331.1 28.0L1334.7 26.7L1334.7 33.2L1339.7 34.4L1339.7 22.3L1342.6 23.0L1342.6 37.6L1347.9 39.0L1347.9 39.6L1353.5 39.6L1353.5 41.1L1356.1 40.9L1356.1 41.1L1359.6 41.7L1359.6 42.3L1362.0 41.7L1362.0 41.1L1366.9 42.6L1366.9 43.3L1371.1 43.2L1371.1 41.7L1375.0 43.1L1375.0 39.7L1379.0 38.8L1379.0 44.7L1382.1 43.7L1382.1 45.3L1387.1 45.5L1387.1 51.6L1392.3 51.1L1392.3 58.3L1394.7 59.0L1394.7 41.1L1396.8 42.0L1396.8 50.8L1398.4 50.8L1398.4 42.5L1401.6 43.7L1401.6 48.0L1406.0 47.7L1406.0 69.3L1409.7 69.2L1409.7 36.3L1411.6 37.0L1411.6 49.3L1413.3 50.2L1413.3 39.0L1416.8 39.3L1416.8 47.3L1418.8 46.9L1418.8 51.1L1420.4 52.3L1420.4 53.2L1423.6 54.2L1423.6 48.6L1428.2 48.1L1428.2 44.2L1433.1 43.3L1433.1 43.1L1435.7 42.2L1435.7 36.9L1439.2 38.3L1439.2 34.5L1440.0 35.6L1440 84z"/></svg><div class="in">
-<h2>Zullen we kennis&shy;maken?</h2>
+<div><h2>Zullen we kennismaken?</h2>
 <p class="kort">Jessie van Vugt uit Geertruidenberg heeft ruim vijf jaar ervaring in marketing, communicatie, projecten en events, en studeerde aan Fontys Academy for the Creative Economy. Beschikbaar vanaf 1 februari 2027 in de regio Breda, Oosterhout en Waalwijk.</p>
 <div><a class="btn" href="https://www.linkedin.com/in/jessie-van-vugt-82183b34a" rel="me">Stuur me een bericht op LinkedIn</a></div>
-<svg class="slot" viewBox="0 0 200 240" role="img" aria-label="Tattoo: een vaasje bloemen met een hart waarin Alles komt goed staat"><use href="#vaasje"/></svg>
-<p class="datum">Bijgewerkt op <time datetime="2026-12-29">29 december 2026</time></p>
+<p class="datum">Bijgewerkt op <time datetime="2026-12-29">29 december 2026</time></p></div>
+<figure class="slot"><img src="jessie-op-de-brug.webp" width="960" height="1200" loading="lazy" alt="Jessie van Vugt lacht op een brug aan het water, met muts en zwarte winterjas"><figcaption>Alles<br>komt goed</figcaption></figure>
 </div></footer>
 
 <script>
@@ -238,8 +257,11 @@ arm([[.16,-.55,.34],[.24,-1,.74],[.44,-1.16,1.02],[.8,-1.14,1.16],[1.02,-1.08,.9
 arm([[-.28,-.52,-.2],[-.85,-1,-.4],[-1.5,-1.12,-.35],[-1.95,-1,-.15],[-1.98,-.74,-.08],[-1.8,-.68,-.05]]);
 arm([[.28,-.52,-.2],[.9,-1,-.4],[1.5,-1.14,-.3],[1.98,-1.05,-.1],[2.02,-.8,0],[1.84,-.72,.02]]);
 /* bord: de bovenkant kijkt naar voren */
-{const P=[[0,-.05],[.3,-.05],[.36,-.09],[.42,-.04],[.62,.03],[.72,.09],[.71,.13],[.6,.08],[.42,.03],[.2,.015],[0,.015]],R=.74;
-draai(P,64,50,zet(-1.34,1.02,.46,Math.PI/2-.12,.06),(u,s)=>{const [r]=lijn(P,s),t=(u-.5)*TAU;return s>.6?[.25+.25*r/R*Math.sin(t),.25-.25*r/R*Math.cos(t),0]:[0,0,1]},.018)}
+let bordOp;{const P=[[0,-.05],[.3,-.05],[.36,-.09],[.42,-.04],[.62,.03],[.72,.09],[.71,.13],[.6,.08],[.42,.03],[.2,.015],[0,.015]],R=.74,M=zet(-1.34,1.02,.46,Math.PI/2-.12,.06);
+/* w geeft de straal per hoek, zodat het bord van een bezoeker zijn eigen vorm houdt */
+bordOp=w=>{const maat=u=>w?w(Math.PI/2-(u-.5)*TAU)/.95:1;raster((u,s)=>{const [r,y]=lijn(P,s),t=(u-.5)*TAU,q=Math.max(0,r)*maat(u)*(1+(w?0:.018*Math.sin(2*t+y*3+M.z)));return M([q*Math.sin(t),y,q*Math.cos(t)])},64,50,
+ (u,s)=>{const r=lijn(P,s)[0]/(w?.72:R)*(w?maat(u)*.95:1)*.25,t=(u-.5)*TAU;return s>.6?[.25+r*Math.sin(t),.25-r*Math.cos(t),0]:[0,0,1]})}}
+const bordBegin=data.length;bordOp();const bordEind=data.length;
 /* kopjes */
 const kop=(x,y,z,kz,draaiing,oor)=>{const M=zet(x,y,z,.05,kz),P=[[0,0],[.2,0],[.25,.03],[.3,.16],[.33,.34],[.335,.52],[.31,.55],[.285,.5],[.27,.3],[.2,.08],[0,.06]];
  draai(P,44,44,M,(u,s)=>{const h=lijn(P,s)[1];return s<.56?[.5+.5*((u*.998+draaiing)%1),.25+.25*Math.min(.99,h/.55),0]:[0,0,1]},.035);
@@ -266,7 +288,7 @@ vec3 D=vec3(1.24,1.56,.1)-O;float r2=dot(D,D);c+=k*vec3(1.,.72,.4)*max(dot(norma
 gl_FragColor=vec4(c*mix(.55,1.,smoothstep(-1.35,-.7,O.y)),1.);}`);
 gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
 /* textuur: boven de kop, linksonder het bord, rechtsonder kopjes en armen */
-await document.fonts.load('800 60px Grenze').catch(()=>{});
+await document.fonts.load('60px "Alles Komt Goed"').catch(()=>{});
 const tx=document.createElement('canvas');tx.width=tx.height=2048;const c=tx.getContext('2d',{willReadFrequently:true}),cache={};
 /* zonder tekst in het hart: de spreuk staat al groot op het bord */
 const teken1=async(id,x,y,w,hh)=>{
@@ -290,7 +312,7 @@ c.lineWidth=11;c.beginPath();c.ellipse(1024,758,40,28,0,.1*Math.PI,.9*Math.PI);c
 /* bord */
 c.save();c.translate(512,1536);c.lineWidth=16;c.beginPath();c.arc(0,0,492,0,TAU);c.stroke();c.lineWidth=7;c.beginPath();c.arc(0,0,452,0,TAU);c.stroke();
 for(let i=0;i<48;i++){const a=i*TAU/48;c.beginPath();c.arc(472*Math.cos(a),472*Math.sin(a),7,0,TAU);c.fill()}
-c.font='800 168px Grenze,serif';c.textAlign='center';{const T='Alles komt goed',b=[...T].map(x=>c.measureText(x).width),tot=b.reduce((x,y)=>x+y);let g=-tot/2;[...T].forEach((x,i)=>{const a=(g+b[i]/2)/352;c.save();c.rotate(a);c.fillText(x,0,-306);c.restore();g+=b[i]})}
+c.font='112px "Alles Komt Goed",serif';c.textAlign='center';{const T='ALLES KOMT GOED',b=[...T].map(x=>c.measureText(x).width+4),tot=b.reduce((x,y)=>x+y);let g=-tot/2;[...T].forEach((x,i)=>{const a=(g+b[i]/2)/352;c.save();c.rotate(a);c.fillText(x,0,-318);c.restore();g+=b[i]})}
 c.restore();
 /* randen op de kopjes, zuignappen op de armen */
 c.fillRect(1024,1036,1024,14);c.fillRect(1024,1060,1024,6);c.fillRect(1024,1494,1024,30);
@@ -319,7 +341,8 @@ cv.addEventListener('pointerdown',e=>{sleept=true;px=e.clientX;cv.setPointerCapt
 cv.addEventListener('pointermove',e=>{if(!sleept)return;naar=.62*Math.tanh((e.clientX-px)/Math.min(cv.clientWidth,cv.clientHeight)*3);ga()});
 for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{sleept=false;naar=0;ga()});
 /* bord.js geeft hier het bord van de bezoeker door */
-self.octopusBord=o=>{c.clearRect(0,1024,1024,1024);c.drawImage(o,0,1024,1024,1024);const d=c.getImageData(0,1024,1024,1024),a=d.data;for(let i=0;i<a.length;i+=4)a[i+3]*=1-a[i]/255;c.putImageData(d,0,1024);
+self.octopusBord=(o,w)=>{const n=data.length,m=idx.length;bordOp(w);gl.bufferSubData(gl.ARRAY_BUFFER,bordBegin*4,new Float32Array(data.slice(n)));data.length=n;idx.length=m;
+ c.clearRect(0,1024,1024,1024);c.drawImage(o,0,1024,1024,1024);const d=c.getImageData(0,1024,1024,1024),a=d.data;for(let i=0;i<a.length;i+=4)a[i+3]*=1-a[i]/255;c.putImageData(d,0,1024);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tx);gl.generateMipmap(gl.TEXTURE_2D);ga()};
 knop.addEventListener('click',()=>{wil=1-wil;box.classList.toggle('uit',!wil);knop.textContent=wil?'Licht uit':'Licht aan';ga()});
 ga();
@@ -327,43 +350,123 @@ ga();
 }
 
 {
-/* Maak een bord: tattoos stempelen en met de kwast tekenen. Alles blijft in de browser. */
-const $=i=>document.getElementById(i),cv=$('bord'),c=cv.getContext('2d'),S=1080,R=500,TAU=Math.PI*2,KEY='bord-v1';
-const ids=['pioen','lotus','vogel','veer','schedel','boom','vaasje'],beeld={};
-let werk=[],keuze='pioen',bezig=null;
-try{const w=JSON.parse(sessionStorage.getItem(KEY)||'[]');if(Array.isArray(w))werk=w.filter(x=>x&&(x.p||ids.includes(x.id)))}catch{}
+/* Maak een bord: klei platdrukken, vormen, bakken en er dan tattoos op zetten. Alles blijft in de browser.
+   Een klein WebGL-canvas buiten beeld tekent de klei; het zichtbare canvas zet daar de inkt overheen. */
+const $=i=>document.getElementById(i),cv=$('bord'),c=cv.getContext('2d'),S=1080,H=S/2,TAU=Math.PI*2,KEY='bord-v2',N=96,M=44;
+const stil=matchMedia('(prefers-reduced-motion:reduce)').matches,mix=(a,b,t)=>a+(b-a)*t,tussen=(a,b,x)=>Math.max(a,Math.min(b,x));
+const ids=['pioen','lotus','vogel','veer','schedel','boom','vaasje'],beeld={},klaar={};
+const vers=()=>({stap:0,plat:0,rand:Array.from({length:N},(_,i)=>1+.035*Math.sin(2*i*TAU/N+1)+.025*Math.sin(3*i*TAU/N)),deuk:[[-.3,-.25,.05],[.35,.1,-.05],[-.1,.45,.04]],werk:[]});
+let b=vers(),keuze='pioen',bezig=null,greep=null;
+try{const w=JSON.parse(sessionStorage.getItem(KEY));if(w&&w.rand?.length==N&&w.rand.every(Number.isFinite)&&Array.isArray(w.werk)&&Array.isArray(w.deuk)&&[0,1,2].includes(w.stap)&&Number.isFinite(w.plat)){b=w;b.werk=b.werk.filter(x=>x&&(x.p||ids.includes(x.id)))}}catch{}
+/* wat er te zien is loopt soepel achter de echte stand aan */
+const KANTEL=[.92,.62,0],doel=()=>({plat:b.plat,kantel:KANTEL[b.stap],glazuur:b.stap==2?1:0}),nu=doel();
+
+/* vorm: straal per hoek en een doorsnede van klomp naar bord, als [straal,hoogte] */
+const KLOMP=[[0,.6],[.25,.59],[.5,.55],[.72,.45],[.88,.3],[.97,.13],[1,.07],[.97,.02],[.88,0],[.7,0]],
+ BORD=[[0,.045],[.3,.045],[.62,.055],[.76,.1],[.9,.165],[.975,.18],[1,.15],[.98,.11],[.9,.04],[.7,0]];
+const lijn=(P,s)=>{const x=Math.min(.99999,s)*(P.length-1),k=x|0,t=x-k,g=i=>P[tussen(0,P.length-1,i)],[p,q,r,o]=[g(k-1),g(k),g(k+1),g(k+2)];return q.map((_,i)=>q[i]+.5*t*(r[i]-p[i]+t*(2*p[i]-5*q[i]+4*r[i]-o[i]+t*(3*(q[i]-r[i])+o[i]-p[i]))))};
+const basis=f=>mix(.5,.84,f),straal=(h,f=b.plat)=>{const x=((h/TAU%1)+1)%1*N,i=x|0;return Math.min(.95,basis(f)*mix(b.rand[i%N],b.rand[(i+1)%N],x-i))};
+const omtrek=(k,in_)=>{k.beginPath();for(let i=0;i<=N*2;i++){const h=i*TAU/N/2,r=straal(h)*H-in_;k.lineTo(r*Math.cos(h),r*Math.sin(h))}k.closePath()};
+
+/* de klei zelf */
+const gc=document.createElement('canvas');let gl=null,ug,uz;
+const start=()=>{gc.width=gc.height=S;const g=gc.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});if(!g)return;
+ const pr=g.createProgram(),sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);g.attachShader(pr,x)};
+ sh(g.VERTEX_SHADER,`attribute vec3 p,n,o;uniform vec2 k;varying vec3 N,O;void main(){N=n;O=o;gl_Position=vec4(p.x,p.y,-p.z*.4,1.);}`);
+ sh(g.FRAGMENT_SHADER,`precision highp float;varying vec3 N,O;uniform float g;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}
+float r(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){vec3 n=normalize(N+vec3(r(O.xy*26.)-.5,r(O.yx*26.+9.)-.5,0.)*.2*(1.-g)),l=normalize(vec3(-.55,.6,.7)),v=vec3(0,0,1);
+float w=smoothstep(-.35,1.,dot(n,l)),s=max(dot(n,normalize(l+v)),0.),f=pow(1.-max(n.z,0.),3.);
+vec3 klei=mix(vec3(.6,.54,.48),vec3(.69,.63,.565),r(O.xy*9.)*.7+r(O.xy*60.)*.3)*mix(.42,1.12,w)+pow(s,18.)*.09;
+float cel=h(floor(O.xy*22.)),sp=step(.972,cel)*(1.-smoothstep(.1,.24,length(fract(O.xy*22.)-.5)));
+vec3 wit=mix(vec3(.985,.965,.925),vec3(.42,.33,.27),sp*.5)*mix(.5,1.05,w)+pow(s,70.)*.45+f*.06;
+gl_FragColor=vec4(mix(klei,wit,smoothstep(.35,1.,g))+vec3(1.,.5,.12)*g*(1.-g)*2.2*(.35+.65*w),1.);}`);
+ g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return;g.useProgram(pr);
+ const ix=[];for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i;ix.push(a,a+1,a+N+1,a+1,a+N+2,a+N+1)}
+ g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),g.STATIC_DRAW);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());
+ [['p',0],['n',12],['o',24]].forEach(([n,o])=>{const q=g.getAttribLocation(pr,n);if(q<0)return;g.enableVertexAttribArray(q);g.vertexAttribPointer(q,3,g.FLOAT,false,36,o)});
+ g.enable(g.DEPTH_TEST);ug=g.getUniformLocation(pr,'g');gl=g;uz=ix.length};
+gc.addEventListener('webglcontextlost',()=>{gl=null});
+const buf=new Float32Array((N+1)*(M+1)*9),pt=new Float32Array((N+1)*(M+1)*3);
+const klei=()=>{const f=nu.plat,co=Math.cos(nu.kantel),si=Math.sin(nu.kantel),W=N+1,zak=.24*(1-f)*si;
+ for(let j=0;j<=M;j++){const s=Math.max(.0004,j/M),A=lijn(KLOMP,s),B=lijn(BORD,s),q=mix(A[0],B[0],f),z=mix(A[1],B[1],f);
+  for(let i=0;i<=N;i++){const h=i*TAU/N,r=q*straal(h,f),ux=q*Math.cos(h),uy=q*Math.sin(h);let d=0;
+   if(s<.62)for(const [x,y,a] of b.deuk){const e=((ux-x)**2+(uy-y)**2)*16;if(e<6)d+=a*Math.exp(-e)}
+   const k=(j*W+i)*3,Z=Math.max(.012,z-d*mix(1,.3,f)*Math.min(1,(.62-s)*8));pt[k]=r*Math.cos(h);pt[k+1]=-r*Math.sin(h);pt[k+2]=s<.62?Z:z}}
+ for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){const at=(i,j)=>(tussen(0,M,j)*W+(i+N)%N)*3,a=at(i-1,j),e=at(i+1,j),u=at(i,j-1),v=at(i,j+1),k=(j*W+i)*3,o=(j*W+i)*9;
+  const x1=pt[e]-pt[a],y1=pt[e+1]-pt[a+1],z1=pt[e+2]-pt[a+2],x2=pt[v]-pt[u],y2=pt[v+1]-pt[u+1],z2=pt[v+2]-pt[u+2];
+  let nx=y1*z2-z1*y2,ny=z1*x2-x1*z2,nz=x1*y2-y1*x2;const l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;
+  const x=pt[k],y=pt[k+1],z=pt[k+2];
+  buf[o]=x;buf[o+1]=y*co+z*si-zak;buf[o+2]=z*co-y*si;buf[o+3]=nx;buf[o+4]=ny*co+nz*si;buf[o+5]=nz*co-ny*si;buf[o+6]=x/basis(f);buf[o+7]=y/basis(f);buf[o+8]=z}
+ gl.viewport(0,0,S,S);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.bufferData(gl.ARRAY_BUFFER,buf,gl.DYNAMIC_DRAW);gl.uniform1f(ug,nu.glazuur);gl.drawElements(gl.TRIANGLES,uz,gl.UNSIGNED_SHORT,0)};
+
+/* inkt: tattoos, kwast en een rand die de vorm volgt */
 const laad=id=>beeld[id]??=new Promise(ok=>{const s=$(id),v=s.getAttribute('viewBox'),im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);
  im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="720" viewBox="${v}">${s.innerHTML}</svg>`)});
-const klaar={};
-const inkt=k=>{k.save();k.beginPath();k.arc(0,0,R-30,0,TAU);k.clip();k.lineCap=k.lineJoin='round';
- for(const w of werk){if(w.p){k.strokeStyle=k.fillStyle='#111';k.lineWidth=w.d;k.beginPath();if(w.p.length<2){k.arc(w.p[0][0],w.p[0][1],w.d/2,0,TAU);k.fill();continue}
-   k.moveTo(...w.p[0]);for(let i=1;i<w.p.length-1;i++){const a=w.p[i],b=w.p[i+1];k.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2)}k.lineTo(...w.p[w.p.length-1]);k.stroke()}
+const inkt=k=>{k.save();omtrek(k,30);k.clip();k.lineCap=k.lineJoin='round';
+ for(const w of b.werk){if(w.p){k.strokeStyle=k.fillStyle='#111';k.lineWidth=w.d;k.beginPath();if(w.p.length<2){k.arc(w.p[0][0],w.p[0][1],w.d/2,0,TAU);k.fill();continue}
+   k.moveTo(...w.p[0]);for(let i=1;i<w.p.length-1;i++){const a=w.p[i],e=w.p[i+1];k.quadraticCurveTo(a[0],a[1],(a[0]+e[0])/2,(a[1]+e[1])/2)}k.lineTo(...w.p[w.p.length-1]);k.stroke()}
   else if(klaar[w.id]){k.save();k.translate(w.x,w.y);k.rotate(w.r);k.drawImage(klaar[w.id],-w.s/2,-w.s*.6,w.s,w.s*1.2);k.restore()}}
  k.restore();
- k.strokeStyle=k.fillStyle='#111';k.lineWidth=15;k.beginPath();k.arc(0,0,R-10,0,TAU);k.stroke();k.lineWidth=6;k.beginPath();k.arc(0,0,R-48,0,TAU);k.stroke();
- for(let i=0;i<48;i++){const a=i*TAU/48;k.beginPath();k.arc((R-29)*Math.cos(a),(R-29)*Math.sin(a),6.5,0,TAU);k.fill()}};
-const bord=k=>{const g=k.createRadialGradient(-150,-190,40,0,0,R);g.addColorStop(0,'#fff');g.addColorStop(.72,'#f1ebe0');g.addColorStop(.8,'#d9d2c6');g.addColorStop(.86,'#f7f2e9');g.addColorStop(1,'#cdc5b8');
- k.fillStyle=g;k.beginPath();k.arc(0,0,R,0,TAU);k.fill();inkt(k)};
-const teken=()=>{c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,S,S);c.translate(S/2,S/2);c.save();c.shadowColor='#0007';c.shadowBlur=30;c.shadowOffsetY=14;c.fillStyle='#ccc';c.beginPath();c.arc(0,0,R-2,0,TAU);c.fill();c.restore();bord(c);
- $('leeg').hidden=werk.length>0;$('terug').disabled=$('nieuw').disabled=!werk.length;$('stuur').hidden=!werk.length};
-const bewaar=()=>{teken();try{sessionStorage.setItem(KEY,JSON.stringify(werk))}catch{}
+ k.strokeStyle=k.fillStyle='#111';k.lineJoin='round';k.lineWidth=13;omtrek(k,13);k.stroke();k.lineWidth=5;omtrek(k,46);k.stroke();
+ for(let i=0;i<48;i++){const a=i*TAU/48,r=straal(a)*H-30;k.beginPath();k.arc(r*Math.cos(a),r*Math.sin(a),6,0,TAU);k.fill()}};
+const bord=k=>{k.save();k.shadowColor='#0008';k.shadowBlur=34;k.shadowOffsetY=16;
+ if(gl){klei();k.drawImage(gc,-H,-H)}
+ else{const g=k.createRadialGradient(-150,-190,40,0,0,500);g.addColorStop(0,nu.glazuur>.5?'#fff':'#b5a798');g.addColorStop(1,nu.glazuur>.5?'#d5cdc0':'#7d7166');k.fillStyle=g;omtrek(k,0);k.fill()}
+ k.restore();
+ if(b.stap==2&&nu.kantel<.02){k.save();k.globalAlpha=tussen(0,1,nu.glazuur*4-3);inkt(k);k.restore()}};
+const teken=()=>{c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,S,S);c.translate(H,H);bord(c)};
+let loopt=false,vorig=0;
+const lus=t=>{const dt=tussen(0,50,t-vorig),d=doel();vorig=t;let bezet=false;
+ for(const [k,ms] of[['plat',90],['kantel',260],['glazuur',420]]){const v=d[k]-nu[k];if(stil||Math.abs(v)<.004)nu[k]=d[k];else{nu[k]+=v*(1-Math.exp(-dt/ms));bezet=true}}
+ teken();if(bezet)requestAnimationFrame(lus);else loopt=false};
+const ga=()=>{if(!loopt){loopt=true;vorig=performance.now();requestAnimationFrame(lus)}};
+
+/* knoppen en tekst per stap */
+const TIP=['Wrijf over de klei tot hij plat is.','Trek aan de rand of duw hem in.','Kies een tattoo en tik op je bord.'];
+const toon=()=>{[...$('stappen').children].forEach((x,i)=>{x.classList.toggle('af',i<b.stap);i==b.stap?x.setAttribute('aria-current','step'):x.removeAttribute('aria-current')});
+ if($('tip').textContent!=TIP[b.stap])$('tip').textContent=TIP[b.stap];
+ $('leeg').hidden=b.stap>0||b.plat>0;$('verder').hidden=b.stap==2;$('verder').textContent=b.stap?'Bak mijn bord':'Druk plat';$('kleuren').hidden=b.stap<2;
+ $('terug').disabled=!b.werk.length;$('stuur').hidden=!b.werk.length;cv.classList.toggle('kneden',b.stap<2&&b.plat>0);cv.classList.toggle('stempel',b.stap==2);cv.classList.toggle('kwasten',b.stap==2&&keuze=='kwast');
+ cv.setAttribute('aria-label',['Een klomp klei. Druk op Enter om te kneden','Jouw bord van klei. Druk op Enter om de rand te vormen','Jouw bord. Kies een tattoo en tik op het bord'][b.stap])};
+const bewaar=()=>{toon();ga();try{sessionStorage.setItem(KEY,JSON.stringify(b))}catch{}
  $('status').textContent='';$('open').hidden=true;
  /* de octopus houdt het bord van de bezoeker vast */
- if(werk.length){const o=document.createElement('canvas');o.width=o.height=1024;const k=o.getContext('2d');k.translate(512,512);k.scale(1.02,1.02);inkt(k);self.octopusBord?.(o)}};
-const plek=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*S-S/2),Math.round((e.clientY-r.top)/r.height*S-S/2)]};
-const maat=()=>+$('maat').value;
-const stempel=(x,y)=>{if(Math.hypot(x,y)>R-40)return;werk.push({id:keuze,x,y,r:+(Math.random()*.5-.25).toFixed(2),s:maat()*3.6});bewaar()};
-cv.addEventListener('click',e=>{if(keuze!='kwast')stempel(...plek(e))});
-cv.addEventListener('keydown',e=>{if(e.key!='Enter'&&e.key!=' ')return;e.preventDefault();const a=Math.random()*TAU,q=Math.random()*270;if(keuze!='kwast')stempel(q*Math.cos(a),q*Math.sin(a))});
-cv.addEventListener('pointerdown',e=>{if(keuze!='kwast'||e.button)return;cv.setPointerCapture(e.pointerId);bezig={p:[plek(e)],d:Math.round(maat()*.22)};werk.push(bezig);teken()});
-cv.addEventListener('pointermove',e=>{if(!bezig)return;const q=plek(e),l=bezig.p[bezig.p.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>5){bezig.p.push(q);teken()}});
+ if(b.werk.length){const o=document.createElement('canvas');o.width=o.height=1024;const k=o.getContext('2d');k.translate(512,512);k.scale(512/H,512/H);inkt(k);self.octopusBord?.(o,h=>straal(h))}};
+
+/* kneden */
+const plek=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*S-H,(e.clientY-r.top)/r.height*S-H]};
+const opklei=e=>{const [x,y]=plek(e);return[x/H,(y/H+(b.stap?.06:.1))/Math.cos(KANTEL[b.stap])]};
+const trek=(h,d,breed)=>{for(let i=0;i<N;i++){let v=Math.abs(i*TAU/N-((h%TAU)+TAU)%TAU);v=Math.min(v,TAU-v);b.rand[i]=+tussen(.62,1.13,b.rand[i]+d*Math.exp(-v*v/breed)).toFixed(4)}};
+const duw=(x,y,kracht)=>{const s=basis(b.plat);b.deuk.push([+(x/s).toFixed(3),+(y/s).toFixed(3),kracht]);if(b.deuk.length>18)b.deuk.shift()};
+const platter=d=>{b.plat=Math.min(1,b.plat+d);if(b.plat>=1&&b.stap==0){b.stap=1;greep=null}};
+cv.addEventListener('pointerdown',e=>{if(b.stap==2||e.button)return;cv.setPointerCapture(e.pointerId);const [x,y]=opklei(e),r=Math.hypot(x,y),R=straal(Math.atan2(y,x));greep={x,y,x0:x,y0:y,rand:b.stap==1&&r>R*.68,weg:0};if(r>R*1.45)greep=null});
+cv.addEventListener('pointermove',e=>{if(!greep||b.stap==2)return;const [x,y]=opklei(e),dx=x-greep.x,dy=y-greep.y,w=Math.hypot(dx,dy);if(w<.012)return;
+ const h=Math.atan2(y,x),uit=dx*Math.cos(h)+dy*Math.sin(h);greep.weg+=w;
+ if(greep.rand)trek(h,uit/basis(1),.1);
+ else{trek(h,uit*(b.stap?.22:.3),.3);if(greep.weg>.16){greep.weg=0;duw(x,y,.05)}}
+ greep.x=x;greep.y=y;if(!b.stap)platter(w*.2);toon();ga()});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{if(greep){if(n=='pointerup'&&greep.x==greep.x0&&greep.y==greep.y0&&!greep.rand){duw(greep.x,greep.y,.07);if(!b.stap)platter(.08)}greep=null;bewaar()}
+ else if(b.stap<2)bewaar()});
+$('verder').addEventListener('click',()=>{if(b.stap==0){b.plat=1;b.stap=1}else b.stap=2;bewaar()});
+
+/* tattoos en kwast */
+const maat=()=>+$('maat').value,rond=p=>p.map(Math.round);
+const stempel=(x,y)=>{if(Math.hypot(x,y)>straal(Math.atan2(y,x))*H-30)return;b.werk.push({id:keuze,x,y,r:+(Math.random()*.5-.25).toFixed(2),s:maat()*3.6});bewaar()};
+cv.addEventListener('click',e=>{if(b.stap==2&&keuze!='kwast')stempel(...rond(plek(e)))});
+cv.addEventListener('keydown',e=>{if(e.key!='Enter'&&e.key!=' ')return;e.preventDefault();const a=Math.random()*TAU,q=Math.random()*250;
+ if(b.stap==0){duw(.2*Math.cos(a),.2*Math.sin(a),.06);trek(a,.05,.3);platter(.17);bewaar()}else if(b.stap==1){trek(a,Math.random()<.6?.09:-.1,.12);bewaar()}else if(keuze!='kwast')stempel(Math.round(q*Math.cos(a)),Math.round(q*Math.sin(a)))});
+cv.addEventListener('pointerdown',e=>{if(b.stap<2||keuze!='kwast'||e.button)return;cv.setPointerCapture(e.pointerId);bezig={p:[rond(plek(e))],d:Math.round(maat()*.22)};b.werk.push(bezig);ga()});
+cv.addEventListener('pointermove',e=>{if(!bezig)return;const q=rond(plek(e)),l=bezig.p[bezig.p.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>5){bezig.p.push(q);ga()}});
 for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{if(bezig){bezig=null;bewaar()}});
-$('doos').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;keuze=b.dataset.id;cv.classList.toggle('kwasten',keuze=='kwast');for(const x of $('doos').children)x.setAttribute('aria-pressed',x==b)});
-$('terug').addEventListener('click',()=>{werk.pop();bewaar()});
-$('nieuw').addEventListener('click',()=>{werk=[];bewaar()});
+$('doos').addEventListener('click',e=>{const k=e.target.closest('button');if(!k)return;keuze=k.dataset.id;for(const x of $('doos').children)x.setAttribute('aria-pressed',x==k);toon()});
+$('terug').addEventListener('click',()=>{b.werk.pop();bewaar()});
+$('nieuw').addEventListener('click',()=>{b=vers();bewaar();cv.focus({preventScroll:true})});
+
 /* de afbeelding: het bord op zwart, met een bijschrift */
-const plaatje=()=>new Promise((ok,nee)=>{const o=document.createElement('canvas');o.width=1080;o.height=1350;const k=o.getContext('2d');k.fillStyle='#0f0d0d';k.fillRect(0,0,1080,1350);k.save();k.translate(540,570);k.scale(.96,.96);bord(k);k.restore();
- k.fillStyle='#f4efe6';k.textAlign='center';k.font='800 128px Grenze,serif';k.fillText('Alles komt goed',540,1220);k.font='600 32px Archivo,sans-serif';k.fillText('Voor Jessie van Vugt',540,1286);o.toBlob(b=>b?ok(b):nee(new Error('leeg')),'image/png')});
+const plaatje=()=>new Promise((ok,nee)=>{Object.assign(nu,doel());const o=document.createElement('canvas');o.width=1080;o.height=1350;const k=o.getContext('2d');k.fillStyle='#0f0d0d';k.fillRect(0,0,1080,1350);k.save();k.translate(540,560);k.scale(1.04,1.04);bord(k);k.restore();
+ k.fillStyle='#f4efe6';k.textAlign='center';k.font='100px "Alles Komt Goed",serif';k.fillText('ALLES KOMT GOED',540,1220);k.font='600 32px Archivo,sans-serif';k.fillText('Voor Jessie van Vugt',540,1286);o.toBlob(x=>x?ok(x):nee(new Error('leeg')),'image/png')});
 $('stuur').addEventListener('click',async()=>{const st=$('status');st.textContent='';
  /* de ClipboardItem krijgt een belofte, zodat het ook in Safari nog bij de klik hoort */
  const belofte=plaatje(),mobiel=matchMedia('(pointer:coarse)').matches;let tekst='';
@@ -373,10 +476,9 @@ $('stuur').addEventListener('click',async()=>{const st=$('status');st.textConten
  }catch(e){if(e.name=='AbortError')return}
  if(!tekst){try{const u=URL.createObjectURL(await belofte),a=document.createElement('a');a.href=u;a.download='mijn-bord.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),9e3);tekst='Je bord staat bij je downloads. Lukt dat niet? Maak dan een screenshot.'}catch{tekst='Maak een screenshot van je bord en stuur die mee.'}}
  st.textContent=tekst;$('open').hidden=false});
-document.fonts.load('800 60px Grenze').catch(()=>{});
-teken();
-/* tekeningen pas laden als dit deel in beeld komt */
-const kijk=new IntersectionObserver(async e=>{if(!e.some(x=>x.isIntersecting))return;kijk.disconnect();await Promise.all(ids.map(async i=>{klaar[i]=await laad(i)}));werk.length?bewaar():teken()},{rootMargin:'600px'});kijk.observe(cv);
+toon();
+/* pas opbouwen als dit deel bijna in beeld komt */
+const kijk=new IntersectionObserver(async e=>{if(!e.some(x=>x.isIntersecting))return;kijk.disconnect();start();ga();await Promise.all(ids.map(async i=>{klaar[i]=await laad(i)}));b.werk.length?bewaar():ga()},{rootMargin:'600px'});kijk.observe(cv);
 }
 </script>
 

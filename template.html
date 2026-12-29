@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>%%TITLE%%</title>
 %%HEAD%%
-<link rel="preload" href="fonts/grenze.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alleskomtgoed.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Grenze;src:url(fonts/grenze.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Alles Komt Goed";src:url(fonts/alleskomtgoed.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Marker;src:url(fonts/marker.woff2) format("woff2");font-display:swap}
 :root{--zwart:#0f0d0d;--bot:#f4efe6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;color-scheme:light;background:var(--zwart);color:var(--zwart);font:18px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Grenze,Georgia,serif;font-weight:800;line-height:.86;margin:0;letter-spacing:-.01em;text-wrap:balance}
-h2{font-size:clamp(52px,8.5vw,116px)}
+h1,h2,h3{font-family:"Alles Komt Goed",Rockwell,Georgia,serif;font-weight:400;margin:0;letter-spacing:.012em}
+h1,h2{line-height:1;text-transform:uppercase;text-wrap:balance}
+h2{font-size:clamp(42px,6vw,84px)}
 p{margin:0;max-width:56ch}
 a{color:inherit;text-underline-offset:4px}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
@@ -29,7 +30,9 @@ a{color:inherit;text-underline-offset:4px}
 /* kaartje */
 .kaartje{position:relative;min-height:min(100svh,960px);background:var(--zwart);color:var(--bot);overflow:clip;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:0 max(5vw,20px)}
 .tekst{position:relative;z-index:3;padding:40px 0 calc(6vw + 40px)}
-h1{font-size:clamp(84px,12.2vw,190px);line-height:.74;margin:.12em 0 .26em -.03em}
+h1{font-size:clamp(84px,13.4vw,206px);line-height:.86;margin:.14em 0 .2em -.02em}
+h1 span{display:block;white-space:nowrap}
+h1 span+span{font-size:.604em;line-height:.95}
 .wanneer{font-weight:800;font-size:clamp(18px,2vw,23px)}
 .bij{font:400 clamp(24px,3.2vw,42px)/1.1 Marker,cursive;transform:rotate(-3deg);transform-origin:left;margin:-.3em 0 .7em;overflow-wrap:anywhere}
 .bij:empty{display:none}
@@ -46,9 +49,9 @@ h1{font-size:clamp(84px,12.2vw,190px);line-height:.74;margin:.12em 0 .26em -.03e
 .klei:not(.live)~.draai{visibility:hidden}
 .draai{position:absolute;z-index:4;right:max(5vw,20px);bottom:calc(6vw + 14px)}
 
-.over{z-index:3;overflow-x:clip;background:overflow-x:clip;background:var(--bot)}
+.over{z-index:3;overflow-x:clip;background:var(--bot)}
 .over .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px clamp(36px,6vw,88px);align-items:center}
-.over h2{font-size:clamp(58px,8.4vw,120px);margin-bottom:.4em}
+.over h2{font-size:clamp(50px,7.2vw,104px);margin-bottom:.36em}
 figure{position:relative;margin:0;transform:rotate(-2deg)}
 figure img{display:block;width:100%;height:auto}
 figure::before,figure::after{content:"";position:absolute;z-index:1;width:34%;height:36px;background:var(--zwart)}
@@ -66,9 +69,12 @@ figure::after{bottom:-10px;right:-9%;transform:rotate(-28deg)}
 .maak .btn:disabled{opacity:.35;pointer-events:none}
 [hidden]{display:none!important}
 .plank{position:relative}
-.plank canvas{display:block;width:100%;height:auto;aspect-ratio:1;cursor:copy;touch-action:pan-y;border-radius:50%}
+.plank canvas{display:block;width:100%;height:auto;aspect-ratio:1;cursor:grab;touch-action:pan-y;border-radius:50%}
+.plank canvas:active{cursor:grabbing}
+.plank canvas.kneden{touch-action:none}
+.plank canvas.stempel{cursor:copy}
 .plank canvas.kwasten{touch-action:none;cursor:crosshair}
-#leeg{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(24px,3vw,36px)/1.1 Marker,cursive;pointer-events:none;transform:rotate(-4deg);max-width:none}
+#leeg{position:absolute;inset:6% 0 auto;text-align:center;font:400 clamp(24px,3vw,36px)/1.1 Marker,cursive;pointer-events:none;transform:rotate(-4deg);max-width:none}
 .doos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .doos button{padding:8px;border:2px solid transparent;background:#fff;cursor:pointer}
 .doos button:hover{border-color:#8a837b}
@@ -76,6 +82,12 @@ figure::after{bottom:-10px;right:-9%;transform:rotate(-28deg)}
 .doos svg{display:block;width:100%;height:clamp(64px,7vw,92px)}
 .maat{display:flex;align-items:center;gap:16px;margin:18px 0;font-weight:700}
 .maat input{flex:1;height:44px;accent-color:var(--zwart)}
+.stappen{display:flex;flex-wrap:wrap;gap:6px 26px;list-style:none;counter-reset:s;margin:0 0 18px;padding:0;font-weight:700;color:#6b645d}
+.stappen li{counter-increment:s;padding-bottom:4px;border-bottom:4px solid transparent}
+.stappen li::before{content:counter(s) " "}
+.stappen .af{text-decoration:line-through}
+.stappen [aria-current]{color:var(--zwart);border-color:var(--zwart)}
+.tip{font-size:20px;margin-bottom:22px}
 .opslaan{margin-top:26px;padding-top:22px;border-top:4px solid var(--zwart)}
 .vraag{font:400 clamp(22px,2.5vw,31px)/1.2 Marker,cursive;margin-bottom:16px}
 #status:not(:empty){margin:14px 0;font-weight:600}
@@ -86,35 +98,39 @@ figure::after{bottom:-10px;right:-9%;transform:rotate(-28deg)}
 .blad::before,.blad::after{content:"";position:absolute;width:clamp(96px,15vw,170px);height:38px;background:#4b4642}
 .blad::before{top:-14px;left:-26px;transform:rotate(-24deg)}
 .blad::after{top:-12px;right:-26px;transform:rotate(21deg)}
-.blad h2{font-size:clamp(48px,7.4vw,96px);margin-bottom:.18em}
+.blad h2{font-size:clamp(38px,6vw,78px);margin-bottom:.2em}
 .onder{margin-bottom:26px}
 .blad ul{list-style:none;margin:0;padding:0}
 .blad li{display:grid;grid-template-columns:clamp(76px,11vw,124px) minmax(0,1fr);gap:0 clamp(16px,3vw,36px);align-items:center;padding:10px 0}
 .blad svg{width:100%;height:auto;display:block}
 .blad h3 a{text-decoration-thickness:2px}
-.blad h3{font:400 clamp(23px,4vw,43px)/1.08 Marker,cursive;margin:0 0 4px}
+.blad h3{font-size:clamp(23px,3.5vw,38px);line-height:1.15;margin:0 0 4px}
 .eerder{margin-top:26px;padding-top:24px;border-top:4px solid var(--zwart);display:grid;gap:4px}
 .blad .eerder h3{margin-bottom:6px;font-size:clamp(21px,2.6vw,29px)}
 
 .kort{font-size:clamp(20px,2.2vw,26px);line-height:1.4}
 footer{background:var(--zwart);color:var(--bot)}
 footer.band{z-index:6}
-footer .in{position:relative}
-.slot{position:absolute;right:0;bottom:0;width:clamp(150px,18vw,240px);height:auto;padding:14px;background:var(--bot);transform:rotate(4deg)}
+footer .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px clamp(32px,5vw,72px);align-items:center}
+.slot{transform:rotate(2.5deg)}
+.slot::before,.slot::after{background:#4b4642}
+.slot figcaption{position:absolute;left:8%;top:12%;color:var(--zwart);font:400 clamp(40px,5vw,74px)/1.02 Marker,cursive;transform:rotate(-6deg);transform-origin:left top}
 footer .datum{font-size:16px;font-weight:600;margin:34px 0 0}
-footer h2{font-size:clamp(64px,13vw,190px);line-height:.78;margin-bottom:.3em}
+footer h2{font-size:clamp(40px,6.2vw,90px);line-height:.98;margin-bottom:.36em}
 footer p{font-size:20px;margin-bottom:26px}
 footer .btn{margin:0 12px 12px 0}
 
 @media(max-width:820px){
 .kaartje{display:block;min-height:0}
 .tekst{padding:30px 0 0}
-h1{font-size:clamp(76px,25.5vw,190px)}
+h1{font-size:clamp(76px,29.4vw,216px)}
 .klei{position:relative;width:auto;margin:-6px -20px 0;height:min(104vw,620px)}
 .draai{position:relative;right:auto;bottom:auto;display:flex;margin:0 auto calc(6vw + 44px)}
 .over .in,.maak .in{grid-template-columns:minmax(0,1fr)}
 .plank{order:0;margin:0 -6px}
-.slot{position:static;display:block;width:190px;margin:34px 0 0}
+footer .in{grid-template-columns:minmax(0,1fr)}
+footer h2{font-size:clamp(38px,11vw,90px)}
+.slot figcaption{font-size:clamp(40px,14vw,76px)}
 figure{max-width:430px;margin:14px auto}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -126,10 +142,10 @@ figure{max-width:430px;margin:14px auto}
 <header class="kaartje">
 <div class="tekst">
 <p class="wanneer">Vanaf maandag 1 februari 2027</p>
-<h1>Jessie van&nbsp;Vugt</h1>
+<h1><span>Jessie</span> <span>van Vugt</span></h1>
 <p class="bij" id="bij"></p>
 <p class="rol">Marketing, communicatie, projecten en events met maatschappelijke impact.</p>
-<div class="rij"><a class="btn" href="#contact">Kennismaken</a><a class="btn lijn" href="#maak">Maak een bord</a></div>
+<div class="rij"><a class="btn" href="#contact">Kennismaken</a><a class="btn lijn" href="#maak">Klei met mij</a></div>
 </div>
 <div class="klei" id="klei"><i class="gloed"></i><img src="octopus.webp" width="1000" height="1000" alt="Witte keramieken octopus met zwarte tattoos en dichte ogen. De armen houden een bord met de tekst Alles komt goed, twee kopjes en een brandende lamp vast" fetchpriority="high"><canvas id="beeld" aria-hidden="true"></canvas></div>
 <button class="btn lijn draai" id="licht" type="button">Licht uit</button>
@@ -155,22 +171,25 @@ figure{max-width:430px;margin:14px auto}
 </div></section>
 
 <section class="band maak" id="maak"><svg class="kwast" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true"><path fill="#f4efe6" d="%%K1%%"/></svg><div class="in">
-<div class="plank"><canvas id="bord" width="1080" height="1080" tabindex="0" role="img" aria-label="Jouw bord. Kies een tattoo en tik op het bord"></canvas><p id="leeg">Tik op het bord</p></div>
+<div class="plank"><canvas id="bord" width="1080" height="1080" tabindex="0" role="img" aria-label="Een klomp klei. Druk op Enter om te kneden"></canvas><p id="leeg">Raak de klei aan</p></div>
 <div><h2>Maak een bord</h2>
-<div class="doos" id="doos" role="group" aria-label="Kies een tattoo of de kwast"><button type="button" data-id="pioen" aria-pressed="true" aria-label="Pioenroos"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#pioen"/></svg></button><button type="button" data-id="lotus" aria-pressed="false" aria-label="Lotus"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#lotus"/></svg></button><button type="button" data-id="vogel" aria-pressed="false" aria-label="Vogelschedel"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#vogel"/></svg></button><button type="button" data-id="veer" aria-pressed="false" aria-label="Bladeren"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#veer"/></svg></button><button type="button" data-id="schedel" aria-pressed="false" aria-label="Schedel"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#schedel"/></svg></button><button type="button" data-id="boom" aria-pressed="false" aria-label="Boom"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#boom"/></svg></button><button type="button" data-id="vaasje" aria-pressed="false" aria-label="Vaasje"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#vaasje"/></svg></button><button type="button" data-id="kwast" aria-pressed="false" aria-label="Kwast"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M150 12c16-8 30 6 22 22l-62 100-30-22z" fill="#111"/><path d="M74 118l32 24-8 14-36-26z" fill="#fff" stroke="#111" stroke-width="7"/><path d="M58 136l36 26c-4 34-34 60-74 62 14-22 10-66 38-88z" fill="#111"/></svg></button></div>
+<ol class="stappen" id="stappen"><li aria-current="step">Klei</li><li>Vorm</li><li>Beelden</li></ol>
+<p class="tip" id="tip" role="status">Wrijf over de klei tot hij plat is.</p>
+<button class="btn vol" id="verder" type="button">Druk plat</button>
+<div id="kleuren" hidden><div class="doos" id="doos" role="group" aria-label="Kies een tattoo of de kwast"><button type="button" data-id="pioen" aria-pressed="true" aria-label="Pioenroos"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#pioen"/></svg></button><button type="button" data-id="lotus" aria-pressed="false" aria-label="Lotus"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#lotus"/></svg></button><button type="button" data-id="vogel" aria-pressed="false" aria-label="Vogelschedel"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#vogel"/></svg></button><button type="button" data-id="veer" aria-pressed="false" aria-label="Bladeren"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#veer"/></svg></button><button type="button" data-id="schedel" aria-pressed="false" aria-label="Schedel"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#schedel"/></svg></button><button type="button" data-id="boom" aria-pressed="false" aria-label="Boom"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#boom"/></svg></button><button type="button" data-id="vaasje" aria-pressed="false" aria-label="Vaasje"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#vaasje"/></svg></button><button type="button" data-id="kwast" aria-pressed="false" aria-label="Kwast"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M150 12c16-8 30 6 22 22l-62 100-30-22z" fill="#111"/><path d="M74 118l32 24-8 14-36-26z" fill="#fff" stroke="#111" stroke-width="7"/><path d="M58 136l36 26c-4 34-34 60-74 62 14-22 10-66 38-88z" fill="#111"/></svg></button></div>
 <label class="maat" for="maat">Grootte<input type="range" id="maat" min="30" max="130" value="80"></label>
-<div class="rij"><button class="btn" id="terug" type="button" disabled>Stap terug</button><button class="btn" id="nieuw" type="button" disabled>Opnieuw</button></div>
+<div class="rij"><button class="btn" id="terug" type="button" disabled>Stap terug</button><button class="btn" id="nieuw" type="button">Opnieuw</button></div>
 <div class="opslaan"><p class="vraag">Jouw kunstwerk opslaan? Stuur me een DM.</p>
-<button class="btn vol" id="stuur" type="button" hidden>Neem mijn bord mee</button><p id="status" role="status"></p><a class="btn vol" id="open" href="%%LINKEDIN%%" target="_blank" rel="noopener" hidden>Open LinkedIn</a></div></div>
+<button class="btn vol" id="stuur" type="button" hidden>Neem mijn bord mee</button><p id="status" role="status"></p><a class="btn vol" id="open" href="%%LINKEDIN%%" target="_blank" rel="noopener" hidden>Open LinkedIn</a></div></div></div>
 </div></section>
 </main>
 
 <footer class="band" id="contact"><svg class="kwast" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true"><path fill="#0f0d0d" d="%%K3%%"/></svg><div class="in">
-<h2>Zullen we kennis&shy;maken?</h2>
+<div><h2>Zullen we kennismaken?</h2>
 <p class="kort">Jessie van Vugt uit Geertruidenberg heeft ruim vijf jaar ervaring in marketing, communicatie, projecten en events, en studeerde aan Fontys Academy for the Creative Economy. Beschikbaar vanaf 1 februari 2027 in de regio Breda, Oosterhout en Waalwijk.</p>
 <div>%%CONTACT%%</div>
-<svg class="slot" viewBox="0 0 200 240" role="img" aria-label="Tattoo: een vaasje bloemen met een hart waarin Alles komt goed staat"><use href="#vaasje"/></svg>
-<p class="datum">Bijgewerkt op <time datetime="2026-12-29">29 december 2026</time></p>
+<p class="datum">Bijgewerkt op <time datetime="2026-12-29">29 december 2026</time></p></div>
+<figure class="slot"><img src="jessie-op-de-brug.webp" width="960" height="1200" loading="lazy" alt="Jessie van Vugt lacht op een brug aan het water, met muts en zwarte winterjas"><figcaption>Alles<br>komt goed</figcaption></figure>
 </div></footer>
 
 <script>

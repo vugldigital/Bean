@@ -39,8 +39,11 @@ arm([[.16,-.55,.34],[.24,-1,.74],[.44,-1.16,1.02],[.8,-1.14,1.16],[1.02,-1.08,.9
 arm([[-.28,-.52,-.2],[-.85,-1,-.4],[-1.5,-1.12,-.35],[-1.95,-1,-.15],[-1.98,-.74,-.08],[-1.8,-.68,-.05]]);
 arm([[.28,-.52,-.2],[.9,-1,-.4],[1.5,-1.14,-.3],[1.98,-1.05,-.1],[2.02,-.8,0],[1.84,-.72,.02]]);
 /* bord: de bovenkant kijkt naar voren */
-{const P=[[0,-.05],[.3,-.05],[.36,-.09],[.42,-.04],[.62,.03],[.72,.09],[.71,.13],[.6,.08],[.42,.03],[.2,.015],[0,.015]],R=.74;
-draai(P,64,50,zet(-1.34,1.02,.46,Math.PI/2-.12,.06),(u,s)=>{const [r]=lijn(P,s),t=(u-.5)*TAU;return s>.6?[.25+.25*r/R*Math.sin(t),.25-.25*r/R*Math.cos(t),0]:[0,0,1]},.018)}
+let bordOp;{const P=[[0,-.05],[.3,-.05],[.36,-.09],[.42,-.04],[.62,.03],[.72,.09],[.71,.13],[.6,.08],[.42,.03],[.2,.015],[0,.015]],R=.74,M=zet(-1.34,1.02,.46,Math.PI/2-.12,.06);
+/* w geeft de straal per hoek, zodat het bord van een bezoeker zijn eigen vorm houdt */
+bordOp=w=>{const maat=u=>w?w(Math.PI/2-(u-.5)*TAU)/.95:1;raster((u,s)=>{const [r,y]=lijn(P,s),t=(u-.5)*TAU,q=Math.max(0,r)*maat(u)*(1+(w?0:.018*Math.sin(2*t+y*3+M.z)));return M([q*Math.sin(t),y,q*Math.cos(t)])},64,50,
+ (u,s)=>{const r=lijn(P,s)[0]/(w?.72:R)*(w?maat(u)*.95:1)*.25,t=(u-.5)*TAU;return s>.6?[.25+r*Math.sin(t),.25-r*Math.cos(t),0]:[0,0,1]})}}
+const bordBegin=data.length;bordOp();const bordEind=data.length;
 /* kopjes */
 const kop=(x,y,z,kz,draaiing,oor)=>{const M=zet(x,y,z,.05,kz),P=[[0,0],[.2,0],[.25,.03],[.3,.16],[.33,.34],[.335,.52],[.31,.55],[.285,.5],[.27,.3],[.2,.08],[0,.06]];
  draai(P,44,44,M,(u,s)=>{const h=lijn(P,s)[1];return s<.56?[.5+.5*((u*.998+draaiing)%1),.25+.25*Math.min(.99,h/.55),0]:[0,0,1]},.035);
@@ -67,7 +70,7 @@ vec3 D=vec3(1.24,1.56,.1)-O;float r2=dot(D,D);c+=k*vec3(1.,.72,.4)*max(dot(norma
 gl_FragColor=vec4(c*mix(.55,1.,smoothstep(-1.35,-.7,O.y)),1.);}`);
 gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
 /* textuur: boven de kop, linksonder het bord, rechtsonder kopjes en armen */
-await document.fonts.load('800 60px Grenze').catch(()=>{});
+await document.fonts.load('60px "Alles Komt Goed"').catch(()=>{});
 const tx=document.createElement('canvas');tx.width=tx.height=2048;const c=tx.getContext('2d',{willReadFrequently:true}),cache={};
 /* zonder tekst in het hart: de spreuk staat al groot op het bord */
 const teken1=async(id,x,y,w,hh)=>{
@@ -91,7 +94,7 @@ c.lineWidth=11;c.beginPath();c.ellipse(1024,758,40,28,0,.1*Math.PI,.9*Math.PI);c
 /* bord */
 c.save();c.translate(512,1536);c.lineWidth=16;c.beginPath();c.arc(0,0,492,0,TAU);c.stroke();c.lineWidth=7;c.beginPath();c.arc(0,0,452,0,TAU);c.stroke();
 for(let i=0;i<48;i++){const a=i*TAU/48;c.beginPath();c.arc(472*Math.cos(a),472*Math.sin(a),7,0,TAU);c.fill()}
-c.font='800 168px Grenze,serif';c.textAlign='center';{const T='Alles komt goed',b=[...T].map(x=>c.measureText(x).width),tot=b.reduce((x,y)=>x+y);let g=-tot/2;[...T].forEach((x,i)=>{const a=(g+b[i]/2)/352;c.save();c.rotate(a);c.fillText(x,0,-306);c.restore();g+=b[i]})}
+c.font='112px "Alles Komt Goed",serif';c.textAlign='center';{const T='ALLES KOMT GOED',b=[...T].map(x=>c.measureText(x).width+4),tot=b.reduce((x,y)=>x+y);let g=-tot/2;[...T].forEach((x,i)=>{const a=(g+b[i]/2)/352;c.save();c.rotate(a);c.fillText(x,0,-318);c.restore();g+=b[i]})}
 c.restore();
 /* randen op de kopjes, zuignappen op de armen */
 c.fillRect(1024,1036,1024,14);c.fillRect(1024,1060,1024,6);c.fillRect(1024,1494,1024,30);
@@ -120,7 +123,8 @@ cv.addEventListener('pointerdown',e=>{sleept=true;px=e.clientX;cv.setPointerCapt
 cv.addEventListener('pointermove',e=>{if(!sleept)return;naar=.62*Math.tanh((e.clientX-px)/Math.min(cv.clientWidth,cv.clientHeight)*3);ga()});
 for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{sleept=false;naar=0;ga()});
 /* bord.js geeft hier het bord van de bezoeker door */
-self.octopusBord=o=>{c.clearRect(0,1024,1024,1024);c.drawImage(o,0,1024,1024,1024);const d=c.getImageData(0,1024,1024,1024),a=d.data;for(let i=0;i<a.length;i+=4)a[i+3]*=1-a[i]/255;c.putImageData(d,0,1024);
+self.octopusBord=(o,w)=>{const n=data.length,m=idx.length;bordOp(w);gl.bufferSubData(gl.ARRAY_BUFFER,bordBegin*4,new Float32Array(data.slice(n)));data.length=n;idx.length=m;
+ c.clearRect(0,1024,1024,1024);c.drawImage(o,0,1024,1024,1024);const d=c.getImageData(0,1024,1024,1024),a=d.data;for(let i=0;i<a.length;i+=4)a[i+3]*=1-a[i]/255;c.putImageData(d,0,1024);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tx);gl.generateMipmap(gl.TEXTURE_2D);ga()};
 knop.addEventListener('click',()=>{wil=1-wil;box.classList.toggle('uit',!wil);knop.textContent=wil?'Licht uit':'Licht aan';ga()});
 ga();
