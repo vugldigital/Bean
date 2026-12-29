@@ -48,6 +48,8 @@ h1 span+span{font-size:.614em;line-height:.95}
 /* Jessies keramiek: elk stuk hangt op een eigen plek en beweegt mee met het scrollen (scene.js) */
 .stuk{position:absolute;z-index:2;aspect-ratio:1;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .stuk:active{cursor:grabbing}
+/* alleen het stuk zelf is vast te pakken; de lege hoeken laten klikken en tikken door */
+.stuk{pointer-events:none}.stuk::after{content:"";position:absolute;inset:20%;border-radius:40%;pointer-events:auto}.octopus::after{inset:32% 16%}.bal::after{inset:0}.lamp:not(.live)::after{display:none}
 .stuk img,.stuk canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .stuk canvas,.live img{visibility:hidden}.live canvas{visibility:visible}
 .octopus{right:-13vw;top:calc(50% - 2vw);width:min(82vw,1330px);transform:translateY(-50%)}
@@ -81,7 +83,7 @@ figure::after{bottom:-10px;right:-9%;transform:rotate(-28deg)}
 
 
 .over .kern{font-size:clamp(25px,2.7vw,36px);line-height:1.26;max-width:25ch;text-wrap:balance}
-.luister{margin-top:28px}
+.luister{position:relative;z-index:3;width:fit-content;max-width:100%;margin-top:28px}.luister:has(iframe){width:min(100%,400px)}
 .luister .btn{gap:12px;--r:var(--rzv);color:var(--bot)}
 .luister .btn:hover{--r:var(--rz);color:var(--zwart)}
 .luister .nu{max-width:20ch;margin:0 0 14px;font:400 clamp(24px,2vw,29px)/1.15 Marker,cursive;text-wrap:balance}
