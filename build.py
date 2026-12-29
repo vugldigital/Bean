@@ -1,9 +1,9 @@
 import random, json, pathlib, shutil, re
 # ---- vul deze drie in en draai opnieuw ----
-DOMEIN = "https://jessievanvugt.nl"   # voorlopig, nog niet bevestigd
+DOMEIN = "https://bean.vugldigital.nl"
 LINKEDIN = "https://www.linkedin.com/in/jessie-van-vugt-82183b34a"  # volledige profiel-URL
 EMAIL = ""
-LIJST = ""   # openbare Spotify-playlist voor de knop Luister en lees; leeg = geen knop. De eigen mix 37i9dQZF1EJtDeMCbfdfZa geeft anderen een 404
+LIJST = ""   # openbare Spotify-playlist voor de knop Luister en lees; leeg = geen knop. Een eigen Spotify-mix geeft anderen een 404
 # -------------------------------------------
 R = pathlib.Path(__file__).parent
 

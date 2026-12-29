@@ -7,6 +7,7 @@ De kant-en-klare site staat in `site/`. Die map kun je op elke webhost zetten.
 - `site/octopus.webp` is een foto van de 3D-scene, voor browsers zonder WebGL.
 - `foto.py <foto>` maakt de zwart-witversie van het portret, `foto_brug.py <foto>` die bij het kennismaken.
 - `font/`: het kopletter Zacht Tattoo, nagetekend van de zachte hoofdletters onderaan Daans letterplaat (`maak_zacht.py`). Alleen hoofdletters.
-- Delen op LinkedIn en WhatsApp: titel en tekst staan in `build.py` (`DEEL`), de afbeelding is `site/og.jpg`. Werkt pas als `DOMEIN` klopt en de site live staat.
+- Delen op LinkedIn en WhatsApp: titel en tekst staan in `build.py` (`DEEL`), de afbeelding is `site/og.jpg`. Werkt pas als de site live staat.
 - De playlist achter Luister en lees staat als `LIJST` in `build.py`.
 - Persoonlijke link per sollicitatie: `https://<domein>/?bij=Naam van organisatie`.
+- Live zetten: de tak `live` bevat alleen de inhoud van `site/`, plus `CNAME` en `.nojekyll`. GitHub Pages publiceert die tak op bean.vugldigital.nl.
