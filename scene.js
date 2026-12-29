@@ -96,15 +96,13 @@ const teken=o=>{if(dood||gl.isContextLost())return;const D=Math.min(2,devicePixe
  for(const [b,n] of delen)gl.drawElements(gl.TRIANGLES,n,gl.UNSIGNED_SHORT,b*2);
  o.k.clearRect(0,0,S,S);o.k.drawImage(cv,0,0,S,S,0,0,S,S);o.el.classList.add('live')};
 let loopt=false,vorig=0,lampNr=0,dood=false;
-/* de bal begint precies waar de foto hem laat zien en is aan de overkant als de rand bovenin beeld komt */
-const s0=o=>o.el.offsetHeight*1.4;
 /* pakt het toestel de 3D-kaart af, bijvoorbeeld na wisselen van app, dan komen de foto's terug in plaats van lege plekken */
 cv.addEventListener('webglcontextlost',()=>{dood=true;for(const o of plekken)o.el.classList.remove('live')});
 /* er wordt alleen getekend wat in beeld is en verandert */
 const lus=t=>{const dt=Math.max(1,Math.min(50,t-vorig));vorig=t;let bezig=false;const H=innerHeight,W=innerWidth;
- for(const o of plekken){if(!o.ziet)continue;const h=o.el.parentElement.getBoundingClientRect(),m=h.top+o.el.offsetTop+o.el.offsetHeight/2,doel=stil?0:o.n=='octopus'||o.n=='lamp'?scrollY/H:o.n=='bal'?Math.max(0,Math.min(1,scrollY/Math.max(1,scrollY+h.top-s0(o)))):Math.max(-1.2,Math.min(1.2,(H/2-m)/H)),na=(v,w,ms)=>Math.abs(w-v)<.0015?w:v+(w-v)*(1-Math.exp(-dt/ms));
+ for(const o of plekken){if(!o.ziet)continue;const h=o.el.parentElement.getBoundingClientRect(),m=h.top+o.el.offsetTop+o.el.offsetHeight/2,doel=stil?0:o.n=='octopus'||o.n=='lamp'?scrollY/H:o.n=='bal'?0:Math.max(-1.2,Math.min(1.2,(H/2-m)/H)),na=(v,w,ms)=>Math.abs(w-v)<.0015?w:v+(w-v)*(1-Math.exp(-dt/ms));
   o.p=o.gezien?na(o.p,doel,90):doel;o.gezien=true;o.sleep=na(o.sleep,o.naar,o.vast?50:320);
-  if(o.n=='bal'){const s=o.el.offsetWidth,weg=o.p*(W-s*1.6);o.el.style.translate=`${weg.toFixed(1)}px`;o.rol=-weg/(s*.43)}
+  if(o.n=='bal')o.rol=self.balRol||0;
   /* wat dichterbij hangt, komt groter en sneller voorbij; op een telefoon blijft het bij de tekst vandaan */
   else if(o.g.d&&!stil){o.el.style.translate=`0 ${(o.p*H*o.g.d*(W<821&&o.n!='octopus'?-.35*Math.sign(o.g.d):1)).toFixed(1)}px`;o.el.style.scale=(1+o.p*.16).toFixed(3)};
   teken(o);if(o.p!=doel||o.sleep!=o.naar)bezig=true}
@@ -115,7 +113,7 @@ for(const o of plekken){kijk.observe(o.el);let px=0;
  o.el.addEventListener('pointerdown',e=>{if(o.vast)return;o.vast=e.pointerId||1;px=e.clientX;o.el.setPointerCapture(e.pointerId)});
  o.el.addEventListener('pointermove',e=>{if(o.vast!=(e.pointerId||1))return;o.naar=1.1*Math.tanh((e.clientX-px)/o.el.clientWidth*2);ga()});
  for(const n of['pointerup','pointercancel'])o.el.addEventListener(n,e=>{if(o.vast!=(e.pointerId||1))return;o.vast=0;o.naar=0;ga()})}
-addEventListener('scroll',ga,{passive:true});addEventListener('resize',ga);
+self.tekenBal=ga;addEventListener('scroll',ga,{passive:true});addEventListener('resize',ga);
 /* lamp.js geeft hier de gebakken lamp van de bezoeker door: hij komt naast de octopus te staan */
 self.heldLamp=L=>{const v=[],m=[],M=zet(0,-.1,0,0,.35,.86),b=basis,R=zet(0,0,0,0,.35),bij=(p,q,t,k)=>v.push(...M(p),...R(q),...t,...k);
  for(let i=0;i<L.p.length/3;i++){const u=L.uv[i*2];bij(L.p.slice(i*3,i*3+3),L.q.slice(i*3,i*3+3),u<0?WIT:[(454+u*412)/1024,(608+L.uv[i*2+1]*412)/1024],L.k.slice(i*3,i*3+3))}

@@ -96,7 +96,7 @@ NAAM = json.dumps([naamdata('JESSIE'), naamdata('VAN VUGT', 49)], separators=(',
 def make(out, title, head, end, speler='true'):
     h = (R / "template.html").read_text()
     if not LIJST: h = re.sub(r'<div class="luister".*?</a></div>|\{\n/\* De Spotify-speler.*?\n\}\n', '', h, flags=re.S)
-    for k, v in dict(LIJNEN, TITLE=title, HEAD=head, SCENE=(R / 'scene.js').read_text(), LAMP=(R / 'lamp.js').read_text(), LINKEDIN=li, NAAM=(R / 'naam.js').read_text(), NAAMDATA=NAAM, LIJST=LIJST, SPELER=speler, K1=kwast(3), SYMBOLS=(R / 'symbols.svg.txt').read_text(), K2=kwast(11), K3=kwast(8), CONTACT=contact, END=end).items():
+    for k, v in dict(LIJNEN, TITLE=title, HEAD=head, SCENE=(R / 'scene.js').read_text(), BAL=(R / 'bal.js').read_text(), LAMP=(R / 'lamp.js').read_text(), LINKEDIN=li, NAAM=(R / 'naam.js').read_text(), NAAMDATA=NAAM, LIJST=LIJST, SPELER=speler, K1=kwast(3), SYMBOLS=(R / 'symbols.svg.txt').read_text(), K2=kwast(11), K3=kwast(8), CONTACT=contact, END=end).items():
         h = h.replace(f'%%{k}%%', v)
     assert '%%' not in h
     h = re.sub(r'<a (?![^>]*target=)(?=[^>]*href="https?:)', '<a target="_blank" rel="noopener" ', h)   # links naar buiten: altijd een nieuw tabblad
