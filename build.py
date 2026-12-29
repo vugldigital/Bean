@@ -102,8 +102,17 @@ def make(out, title, head, end, speler='true'):
     h = re.sub(r'<a (?![^>]*target=)(?=[^>]*href="https?:)', '<a target="_blank" rel="noopener" ', h)   # links naar buiten: altijd een nieuw tabblad
     out.write_text(h)
 
+def slot(pad):
+    """Beveiliging: alleen onze eigen scripts en bestanden, plus de Spotify-speler, mogen draaien."""
+    import hashlib, base64
+    h = pad.read_text(); s = [x for a, x in re.findall(r'<script([^>]*)>(.*?)</script>', h, re.S) if 'ld+json' not in a]
+    som = ' '.join("'sha256-" + base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() + "'" for x in s)
+    regel = f"default-src 'none'; script-src {som}; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'"
+    pad.write_text(re.sub(r'(<meta charset[^>]*>)', lambda m: m[1] + f'<meta http-equiv="Content-Security-Policy" content="{regel}"><meta name="referrer" content="strict-origin-when-cross-origin">', h, count=1))
+
 S = R / "site"
 make(S / "index.html", SEO_TITLE, HEAD, '')
+slot(S / "index.html")
 make(R / "preview.html", "Jessie van Vugt", PRE, '', 'false')   # de voorvertoning laat geen Spotify-speler toe, daar is het een gewone link
 BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Claude-SearchBot", "Claude-User", "ClaudeBot", "Google-Extended"]
 (S / "robots.txt").write_text("User-agent: *\nAllow: /\n\n# AI-zoekmachines zijn welkom\n" + "".join(f"User-agent: {x}\n" for x in BOTS) + f"Allow: /\n\nSitemap: {DOMEIN}/sitemap.xml\n")
