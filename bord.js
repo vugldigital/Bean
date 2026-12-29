@@ -130,7 +130,7 @@ $('nieuw').addEventListener('click',()=>{b=vers();bewaar();cv.focus({preventScro
 
 /* de afbeelding: het bord op zwart, met een bijschrift */
 const plaatje=()=>new Promise((ok,nee)=>{Object.assign(nu,doel());const o=document.createElement('canvas');o.width=1080;o.height=1350;const k=o.getContext('2d');k.fillStyle='#0f0d0d';k.fillRect(0,0,1080,1350);k.save();k.translate(540,560);k.scale(1.04,1.04);bord(k);k.restore();
- k.fillStyle='#f4efe6';k.textAlign='center';k.font='96px "Zacht Tattoo",sans-serif';k.fillText('ALLES KOMT GOED',540,1220);k.font='600 32px Archivo,sans-serif';k.fillText('Voor Jessie van Vugt',540,1286);o.toBlob(x=>x?ok(x):nee(new Error('leeg')),'image/png')});
+ k.fillStyle='#f4efe6';k.textAlign='center';k.font='96px "Zacht Tattoo",sans-serif';k.fillText('ALLES KOMT GOED',540,1220);k.font='700 34px Averia,serif';k.fillText('Voor Jessie van Vugt',540,1286);o.toBlob(x=>x?ok(x):nee(new Error('leeg')),'image/png')});
 $('stuur').addEventListener('click',async()=>{const st=$('status');st.textContent='';
  /* de ClipboardItem krijgt een belofte, zodat het ook in Safari nog bij de klik hoort */
  const belofte=plaatje(),mobiel=matchMedia('(pointer:coarse)').matches;let tekst='';
