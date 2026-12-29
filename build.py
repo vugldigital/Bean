@@ -47,6 +47,26 @@ PRE = '<meta name="claude:search" content="Persoonlijk online visitekaartje in h
 li = LINKEDIN or "https://www.linkedin.com/search/results/people/?keywords=Jessie%20van%20Vugt"
 contact = (f'<a class="btn" href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else '') + f'<a class="btn" href="{li}" rel="me">Stuur me een bericht op LinkedIn</a>'
 
+def tattoolijn(lijn, vulling, b=300, h=100, r=34):
+    """Knoprand als een met de hand gezette tattoolijn: zacht, met wisselende dikte. Voor border-image."""
+    from math import sin, cos, pi, hypot
+    P = []; m = 9
+    def recht(a, c, n): P.extend((a[0]+(c[0]-a[0])*i/n, a[1]+(c[1]-a[1])*i/n) for i in range(n))
+    def hoek(x, y, a0, n=9): P.extend((x+r*cos(a0+pi/2*i/n), y+r*sin(a0+pi/2*i/n)) for i in range(n))
+    recht((m+r, m), (b-m-r, m), 14); hoek(b-m-r, m+r, -pi/2); recht((b-m, m+r), (b-m, h-m-r), 4); hoek(b-m-r, h-m-r, 0)
+    recht((b-m-r, h-m), (m+r, h-m), 14); hoek(m+r, h-m-r, pi/2); recht((m, h-m-r), (m, m+r), 4); hoek(m+r, m+r, pi)
+    n = len(P); W = []
+    for i, (x, y) in enumerate(P):
+        (x0, y0), (x1, y1) = P[i-1], P[(i+1) % n]; l = hypot(x1-x0, y1-y0) or 1; t = 2*pi*i/n
+        w = .9*sin(3*t+1)+.6*sin(7*t); d = 2.5+1.05*sin(2*t+.6)+.6*sin(5*t+2)
+        nx, ny = (y1-y0)/l, -(x1-x0)/l; W.append(((x+nx*(w+d), y+ny*(w+d)), (x+nx*(w-d), y+ny*(w-d)), (x+nx*w, y+ny*w)))
+    def pad(k, om=False):
+        q = [z[k] for z in W][::-1 if om else 1]; mid = lambda a, c: f'{(a[0]+c[0])/2:.1f} {(a[1]+c[1])/2:.1f}'
+        return 'M' + mid(q[-1], q[0]) + ''.join(f'Q{q[i][0]:.1f} {q[i][1]:.1f} {mid(q[i], q[(i+1) % n])}' for i in range(n)) + 'Z'
+    s = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {b} {h}" width="{b}" height="{h}">' + (f'<path d="{pad(2)}" fill="{vulling}"/>' if vulling else '') + f'<path d="{pad(0)}{pad(1, True)}" fill="{lijn}"/></svg>'
+    return 'url("data:image/svg+xml,' + s.replace('"', "'").replace('#', '%23').replace('<', '%3C').replace('>', '%3E') + '")'
+LIJNEN = dict(RAND_BOT_VOL=tattoolijn('#f4efe6', '#f4efe6'), RAND_BOT=tattoolijn('#f4efe6', ''), RAND_ZWART_VOL=tattoolijn('#0f0d0d', '#0f0d0d'), RAND_ZWART=tattoolijn('#0f0d0d', ''))
+
 def naamdata(regel, spatie=30):
     """Letteromtrekken van de naam als korte bochten, zodat ze soepel kunnen buigen (naam.js)."""
     import uharfbuzz as hb
@@ -76,7 +96,7 @@ NAAM = json.dumps([naamdata('JESSIE'), naamdata('VAN VUGT', 49)], separators=(',
 def make(out, title, head, end, speler='true'):
     h = (R / "template.html").read_text()
     if not LIJST: h = re.sub(r'<div class="luister".*?</a></div>|\{\n/\* De Spotify-speler.*?\n\}\n', '', h, flags=re.S)
-    for k, v in dict(TITLE=title, HEAD=head, SCENE=(R / 'scene.js').read_text(), BORD=(R / 'bord.js').read_text(), LINKEDIN=li, NAAM=(R / 'naam.js').read_text(), NAAMDATA=NAAM, LIJST=LIJST, SPELER=speler, K1=kwast(3), SYMBOLS=(R / 'symbols.svg.txt').read_text(), K2=kwast(11), K3=kwast(8), CONTACT=contact, END=end).items():
+    for k, v in dict(LIJNEN, TITLE=title, HEAD=head, SCENE=(R / 'scene.js').read_text(), BORD=(R / 'bord.js').read_text(), LINKEDIN=li, NAAM=(R / 'naam.js').read_text(), NAAMDATA=NAAM, LIJST=LIJST, SPELER=speler, K1=kwast(3), SYMBOLS=(R / 'symbols.svg.txt').read_text(), K2=kwast(11), K3=kwast(8), CONTACT=contact, END=end).items():
         h = h.replace(f'%%{k}%%', v)
     assert '%%' not in h
     out.write_text(h)
