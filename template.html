@@ -58,7 +58,8 @@ h1 span+span{font-size:.614em;line-height:.95}
 .octopus .kaartje-bij{right:calc(17vw + 26px);top:70%}.tegel .kaartje-bij{right:72%;top:56%}.controller .kaartje-bij{right:calc(2vw + 22px);top:78%;transform:rotate(3deg)}.lijst .kaartje-bij{left:22%;top:80%}.schaal .kaartje-bij{right:74%;top:58%;transform:rotate(2deg)}
 .octopus{right:-13vw;top:calc(50% - 2vw);width:min(82vw,1330px);transform:translateY(-50%)}
 .lamp{right:39vw;bottom:6.5vw;width:17vw;z-index:3}.lamp:not(.live){pointer-events:none}
-.bal{left:1vw;bottom:calc(100% + 1.2vw);width:clamp(54px,5.4vw,84px)}
+.bal canvas,.bal img{filter:drop-shadow(0 5px 7px #0f0d0d8c)}
+.bal{left:1vw;bottom:calc(100% + clamp(18px,3vw,44px));width:clamp(54px,5.4vw,84px)}
 .tegel{right:1vw;bottom:0;width:26vw}.tegel canvas,.tegel img{filter:drop-shadow(0 14px 12px #0f0d0d40)}
 .controller{right:-1vw;top:30%;width:25vw;z-index:3}
 .lijst{left:-1vw;bottom:3vw;width:21vw;z-index:3}
@@ -186,7 +187,7 @@ h1{font-size:clamp(76px,29.4vw,216px)}
 .octopus{position:relative;right:auto;top:auto;width:146vw;margin:-32vw 0 -24vw calc(-23vw - 20px);transform:none}
 .octopus .kaartje-bij{right:calc(29vw + 12px);top:66%}.tegel .kaartje-bij{right:80%;top:40%}.controller .kaartje-bij{right:78%;top:34%}.lijst .kaartje-bij{left:80%;top:44%}
 .lamp{right:auto;left:0;bottom:22vw;width:38vw}
-.bal{bottom:calc(100% + 2vw)}
+.bal{bottom:calc(100% + 3.4vw)}
 .over{padding-bottom:56vw}.tegel{right:-6vw;bottom:3vw;width:56vw}
 .band.set{padding-top:58vw;padding-bottom:58vw}.controller{right:-4vw;top:2vw;width:58vw}.lijst{left:-3vw;bottom:4vw;width:54vw}
 footer.band{padding-top:48vw}.schaal{right:1vw;top:-4vw;width:50vw}

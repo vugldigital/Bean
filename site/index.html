@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xR3XCaRyn427csa0dDuqeE1OIPlpG0i1MgOSJnTqhy4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3DvGnnRMqGxTV+NSpDkxutoAOsxer4lqkijPz041Rjk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jessie van Vugt | Marketing, communicatie en events regio Breda</title>
 <meta name="description" content="Jessie van Vugt zoekt vanaf 1 februari 2027 een baan in marketing, communicatie, projecten of events in de regio Breda, Oosterhout en Waalwijk.">
@@ -66,7 +66,8 @@ h1 span+span{font-size:.614em;line-height:.95}
 .octopus .kaartje-bij{right:calc(17vw + 26px);top:70%}.tegel .kaartje-bij{right:72%;top:56%}.controller .kaartje-bij{right:calc(2vw + 22px);top:78%;transform:rotate(3deg)}.lijst .kaartje-bij{left:22%;top:80%}.schaal .kaartje-bij{right:74%;top:58%;transform:rotate(2deg)}
 .octopus{right:-13vw;top:calc(50% - 2vw);width:min(82vw,1330px);transform:translateY(-50%)}
 .lamp{right:39vw;bottom:6.5vw;width:17vw;z-index:3}.lamp:not(.live){pointer-events:none}
-.bal{left:1vw;bottom:calc(100% + 1.2vw);width:clamp(54px,5.4vw,84px)}
+.bal canvas,.bal img{filter:drop-shadow(0 5px 7px #0f0d0d8c)}
+.bal{left:1vw;bottom:calc(100% + clamp(18px,3vw,44px));width:clamp(54px,5.4vw,84px)}
 .tegel{right:1vw;bottom:0;width:26vw}.tegel canvas,.tegel img{filter:drop-shadow(0 14px 12px #0f0d0d40)}
 .controller{right:-1vw;top:30%;width:25vw;z-index:3}
 .lijst{left:-1vw;bottom:3vw;width:21vw;z-index:3}
@@ -194,7 +195,7 @@ h1{font-size:clamp(76px,29.4vw,216px)}
 .octopus{position:relative;right:auto;top:auto;width:146vw;margin:-32vw 0 -24vw calc(-23vw - 20px);transform:none}
 .octopus .kaartje-bij{right:calc(29vw + 12px);top:66%}.tegel .kaartje-bij{right:80%;top:40%}.controller .kaartje-bij{right:78%;top:34%}.lijst .kaartje-bij{left:80%;top:44%}
 .lamp{right:auto;left:0;bottom:22vw;width:38vw}
-.bal{bottom:calc(100% + 2vw)}
+.bal{bottom:calc(100% + 3.4vw)}
 .over{padding-bottom:56vw}.tegel{right:-6vw;bottom:3vw;width:56vw}
 .band.set{padding-top:58vw;padding-bottom:58vw}.controller{right:-4vw;top:2vw;width:58vw}.lijst{left:-3vw;bottom:4vw;width:54vw}
 footer.band{padding-top:48vw}.schaal{right:1vw;top:-4vw;width:50vw}
@@ -442,19 +443,23 @@ const uR=gl.getUniformLocation(pr,'R'),ugr=gl.getUniformLocation(pr,'gr');
 /* wat elk stuk doet terwijl het langskomt: draaien, kantelen, rollen en hoeveel het voor- of achterloopt */
 const GANG={octopus:{y:1.1,x:.45,z:-.22,d:.26},tegel:{y:-1,z:.16,d:.16},controller:{y:1.1,x:.35,z:-.3,d:-.22},lijst:{y:1,z:-.14,d:.2},schaal:{y:-.5,z:2.6,d:-.14},bal:{},lamp:{y:.9}};
 const plekken=[...document.querySelectorAll('.stuk')].map(el=>{const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');el.append(c);return{el,c,k:c.getContext('2d'),n:el.dataset.stuk,g:GANG[el.dataset.stuk],p:0,sleep:0,naar:0,ziet:false,oud:''}});
-const teken=o=>{const D=Math.min(2,devicePixelRatio||1),S=Math.min(1400,Math.round(o.el.clientWidth*D)),delen=STUK[o.n];if(!S||!delen)return;
+const teken=o=>{if(dood||gl.isContextLost())return;const D=Math.min(2,devicePixelRatio||1),S=Math.min(1400,Math.round(o.el.clientWidth*D)),delen=STUK[o.n];if(!S||!delen)return;
  const {y=0,x=0,z=0}=o.g,a=o.p*y+o.sleep,b=.27+o.p*x,r=o.n=='bal'?o.rol||0:o.p*z,sl=[S,a.toFixed(4),b.toFixed(4),r.toFixed(4),o.n=='lamp'?lampNr:0].join();if(sl==o.oud)return;o.oud=sl;
  if(cv.width<S||cv.height<S)cv.width=cv.height=S;if(o.c.width!=S)o.c.width=o.c.height=S;
  const [ca,sa,cb,sb,cr,sr]=[Math.cos(a),Math.sin(a),Math.cos(b),Math.sin(b),Math.cos(r),Math.sin(r)],A=[ca,0,-sa,0,1,0,sa,0,ca],B=[1,0,0,0,cb,sb,0,-sb,cb],C=[cr,sr,0,-sr,cr,0,0,0,1],maal=(P,Q)=>Array.from({length:9},(_,i)=>{const k=i/3|0,j=i%3;return P[j]*Q[k*3]+P[3+j]*Q[k*3+1]+P[6+j]*Q[k*3+2]});
  gl.viewport(0,cv.height-S,S,S);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix3fv(uR,false,maal(C,maal(B,A)));gl.uniform2f(ugr,...(o.n=='octopus'?GROND:[-9,-8]));
  for(const [b,n] of delen)gl.drawElements(gl.TRIANGLES,n,gl.UNSIGNED_SHORT,b*2);
  o.k.clearRect(0,0,S,S);o.k.drawImage(cv,0,0,S,S,0,0,S,S);o.el.classList.add('live')};
-let loopt=false,vorig=0,lampNr=0;
+let loopt=false,vorig=0,lampNr=0,dood=false;
+/* de bal begint precies waar de foto hem laat zien en is aan de overkant als de rand bovenin beeld komt */
+const s0=o=>o.el.offsetHeight*1.4;
+/* pakt het toestel de 3D-kaart af, bijvoorbeeld na wisselen van app, dan komen de foto's terug in plaats van lege plekken */
+cv.addEventListener('webglcontextlost',()=>{dood=true;for(const o of plekken)o.el.classList.remove('live')});
 /* er wordt alleen getekend wat in beeld is en verandert */
 const lus=t=>{const dt=Math.max(1,Math.min(50,t-vorig));vorig=t;let bezig=false;const H=innerHeight,W=innerWidth;
- for(const o of plekken){if(!o.ziet)continue;const h=o.el.parentElement.getBoundingClientRect(),m=h.top+o.el.offsetTop+o.el.offsetHeight/2,doel=stil?0:o.n=='octopus'||o.n=='lamp'?scrollY/H:Math.max(-1.2,Math.min(1.2,(H/2-m)/H)),na=(v,w,ms)=>Math.abs(w-v)<.0015?w:v+(w-v)*(1-Math.exp(-dt/ms));
+ for(const o of plekken){if(!o.ziet)continue;const h=o.el.parentElement.getBoundingClientRect(),m=h.top+o.el.offsetTop+o.el.offsetHeight/2,doel=stil?0:o.n=='octopus'||o.n=='lamp'?scrollY/H:o.n=='bal'?Math.max(0,Math.min(1,scrollY/Math.max(1,scrollY+h.top-s0(o)))):Math.max(-1.2,Math.min(1.2,(H/2-m)/H)),na=(v,w,ms)=>Math.abs(w-v)<.0015?w:v+(w-v)*(1-Math.exp(-dt/ms));
   o.p=o.gezien?na(o.p,doel,90):doel;o.gezien=true;o.sleep=na(o.sleep,o.naar,o.vast?50:320);
-  if(o.n=='bal'){const s=o.el.offsetWidth,weg=stil?0:Math.max(0,Math.min(1,.5+o.p*.62))*(W-s*1.6);o.el.style.translate=`${weg.toFixed(1)}px`;o.rol=-weg/(s*.43)}
+  if(o.n=='bal'){const s=o.el.offsetWidth,weg=o.p*(W-s*1.6);o.el.style.translate=`${weg.toFixed(1)}px`;o.rol=-weg/(s*.43)}
   /* wat dichterbij hangt, komt groter en sneller voorbij; op een telefoon blijft het bij de tekst vandaan */
   else if(o.g.d&&!stil){o.el.style.translate=`0 ${(o.p*H*o.g.d*(W<821&&o.n!='octopus'?-.35*Math.sign(o.g.d):1)).toFixed(1)}px`;o.el.style.scale=(1+o.p*.16).toFixed(3)};
   teken(o);if(o.p!=doel||o.sleep!=o.naar)bezig=true}

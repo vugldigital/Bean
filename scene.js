@@ -88,19 +88,23 @@ const uR=gl.getUniformLocation(pr,'R'),ugr=gl.getUniformLocation(pr,'gr');
 /* wat elk stuk doet terwijl het langskomt: draaien, kantelen, rollen en hoeveel het voor- of achterloopt */
 const GANG={octopus:{y:1.1,x:.45,z:-.22,d:.26},tegel:{y:-1,z:.16,d:.16},controller:{y:1.1,x:.35,z:-.3,d:-.22},lijst:{y:1,z:-.14,d:.2},schaal:{y:-.5,z:2.6,d:-.14},bal:{},lamp:{y:.9}};
 const plekken=[...document.querySelectorAll('.stuk')].map(el=>{const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');el.append(c);return{el,c,k:c.getContext('2d'),n:el.dataset.stuk,g:GANG[el.dataset.stuk],p:0,sleep:0,naar:0,ziet:false,oud:''}});
-const teken=o=>{const D=Math.min(2,devicePixelRatio||1),S=Math.min(1400,Math.round(o.el.clientWidth*D)),delen=STUK[o.n];if(!S||!delen)return;
+const teken=o=>{if(dood||gl.isContextLost())return;const D=Math.min(2,devicePixelRatio||1),S=Math.min(1400,Math.round(o.el.clientWidth*D)),delen=STUK[o.n];if(!S||!delen)return;
  const {y=0,x=0,z=0}=o.g,a=o.p*y+o.sleep,b=.27+o.p*x,r=o.n=='bal'?o.rol||0:o.p*z,sl=[S,a.toFixed(4),b.toFixed(4),r.toFixed(4),o.n=='lamp'?lampNr:0].join();if(sl==o.oud)return;o.oud=sl;
  if(cv.width<S||cv.height<S)cv.width=cv.height=S;if(o.c.width!=S)o.c.width=o.c.height=S;
  const [ca,sa,cb,sb,cr,sr]=[Math.cos(a),Math.sin(a),Math.cos(b),Math.sin(b),Math.cos(r),Math.sin(r)],A=[ca,0,-sa,0,1,0,sa,0,ca],B=[1,0,0,0,cb,sb,0,-sb,cb],C=[cr,sr,0,-sr,cr,0,0,0,1],maal=(P,Q)=>Array.from({length:9},(_,i)=>{const k=i/3|0,j=i%3;return P[j]*Q[k*3]+P[3+j]*Q[k*3+1]+P[6+j]*Q[k*3+2]});
  gl.viewport(0,cv.height-S,S,S);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix3fv(uR,false,maal(C,maal(B,A)));gl.uniform2f(ugr,...(o.n=='octopus'?GROND:[-9,-8]));
  for(const [b,n] of delen)gl.drawElements(gl.TRIANGLES,n,gl.UNSIGNED_SHORT,b*2);
  o.k.clearRect(0,0,S,S);o.k.drawImage(cv,0,0,S,S,0,0,S,S);o.el.classList.add('live')};
-let loopt=false,vorig=0,lampNr=0;
+let loopt=false,vorig=0,lampNr=0,dood=false;
+/* de bal begint precies waar de foto hem laat zien en is aan de overkant als de rand bovenin beeld komt */
+const s0=o=>o.el.offsetHeight*1.4;
+/* pakt het toestel de 3D-kaart af, bijvoorbeeld na wisselen van app, dan komen de foto's terug in plaats van lege plekken */
+cv.addEventListener('webglcontextlost',()=>{dood=true;for(const o of plekken)o.el.classList.remove('live')});
 /* er wordt alleen getekend wat in beeld is en verandert */
 const lus=t=>{const dt=Math.max(1,Math.min(50,t-vorig));vorig=t;let bezig=false;const H=innerHeight,W=innerWidth;
- for(const o of plekken){if(!o.ziet)continue;const h=o.el.parentElement.getBoundingClientRect(),m=h.top+o.el.offsetTop+o.el.offsetHeight/2,doel=stil?0:o.n=='octopus'||o.n=='lamp'?scrollY/H:Math.max(-1.2,Math.min(1.2,(H/2-m)/H)),na=(v,w,ms)=>Math.abs(w-v)<.0015?w:v+(w-v)*(1-Math.exp(-dt/ms));
+ for(const o of plekken){if(!o.ziet)continue;const h=o.el.parentElement.getBoundingClientRect(),m=h.top+o.el.offsetTop+o.el.offsetHeight/2,doel=stil?0:o.n=='octopus'||o.n=='lamp'?scrollY/H:o.n=='bal'?Math.max(0,Math.min(1,scrollY/Math.max(1,scrollY+h.top-s0(o)))):Math.max(-1.2,Math.min(1.2,(H/2-m)/H)),na=(v,w,ms)=>Math.abs(w-v)<.0015?w:v+(w-v)*(1-Math.exp(-dt/ms));
   o.p=o.gezien?na(o.p,doel,90):doel;o.gezien=true;o.sleep=na(o.sleep,o.naar,o.vast?50:320);
-  if(o.n=='bal'){const s=o.el.offsetWidth,weg=stil?0:Math.max(0,Math.min(1,.5+o.p*.62))*(W-s*1.6);o.el.style.translate=`${weg.toFixed(1)}px`;o.rol=-weg/(s*.43)}
+  if(o.n=='bal'){const s=o.el.offsetWidth,weg=o.p*(W-s*1.6);o.el.style.translate=`${weg.toFixed(1)}px`;o.rol=-weg/(s*.43)}
   /* wat dichterbij hangt, komt groter en sneller voorbij; op een telefoon blijft het bij de tekst vandaan */
   else if(o.g.d&&!stil){o.el.style.translate=`0 ${(o.p*H*o.g.d*(W<821&&o.n!='octopus'?-.35*Math.sign(o.g.d):1)).toFixed(1)}px`;o.el.style.scale=(1+o.p*.16).toFixed(3)};
   teken(o);if(o.p!=doel||o.sleep!=o.naar)bezig=true}
