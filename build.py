@@ -3,7 +3,7 @@ import random, json, pathlib, shutil, re
 DOMEIN = "https://bean.vugldigital.nl"
 LINKEDIN = "https://www.linkedin.com/in/jessie-van-vugt-82183b34a"  # volledige profiel-URL
 EMAIL = ""
-LIJST = ""   # openbare Spotify-playlist voor de knop Luister en lees; leeg = geen knop. Een eigen Spotify-mix geeft anderen een 404
+LIJST = "https://open.spotify.com/track/6YV41nvBKsBGBkrl5U7QYm"   # nummer of openbare playlist achter Luister en lees; leeg = geen knop
 # -------------------------------------------
 R = pathlib.Path(__file__).parent
 
@@ -25,7 +25,7 @@ DESC = "Jessie van Vugt is vanaf 1 februari 2027 beschikbaar voor marketing, com
 DEEL = "Marketing, communicatie, projecten en events. Beschikbaar vanaf 1 februari 2027, regio Breda. Klei met mij."   # tekst bij delen op LinkedIn en WhatsApp
 person_ld = {"@type": "Person", "@id": DOMEIN + "/#jessie", "name": "Jessie van Vugt", "givenName": "Jessie", "familyName": "van Vugt", "url": DOMEIN + "/",
   "description": DESC, "knowsLanguage": "nl",
-  "image": DOMEIN + "/jessie-van-vugt.jpg", "jobTitle": "Marketing, communicatie, projecten en events",
+  "image": [DOMEIN + "/jessie-van-vugt.jpg", DOMEIN + "/jessie-op-de-brug.webp"], "jobTitle": "Marketing, communicatie, projecten en events",
   "knowsAbout": ["Marketing", "Communicatie", "Projectcoördinatie", "Evenementen organiseren", "Maatschappelijke impact", "Keramiek", "Schilderen"],
   "seeks": {"@type": "Demand", "name": "Baan in marketing, communicatie, projecten of events met maatschappelijke impact", "availabilityStarts": "2027-02-01",
     "areaServed": [{"@type": "City", "name": n} for n in ("Breda", "Oosterhout", "Waalwijk")]},
@@ -47,10 +47,36 @@ PRE = '<meta name="claude:search" content="Persoonlijk online visitekaartje in h
 li = LINKEDIN or "https://www.linkedin.com/search/results/people/?keywords=Jessie%20van%20Vugt"
 contact = (f'<a class="btn" href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else '') + f'<a class="btn" href="{li}" rel="me">Stuur me een bericht op LinkedIn</a>'
 
+def naamdata(regel, spatie=30):
+    """Letteromtrekken van de naam als korte bochten, zodat ze soepel kunnen buigen (naam.js)."""
+    import uharfbuzz as hb
+    from fontTools.ttLib import TTFont
+    from fontTools.pens.recordingPen import DecomposingRecordingPen
+    pad = R / 'font/zachttattoo.ttf'; f = TTFont(pad); gs = f.getGlyphSet(); orde = f.getGlyphOrder()
+    font = hb.Font(hb.Face(hb.Blob.from_file_path(str(pad)))); buf = hb.Buffer(); buf.add_str(regel); buf.guess_segment_properties(); hb.shape(font, buf)
+    x, uit = 0, []
+    for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
+        pen = DecomposingRecordingPen(gs); gs[orde[info.codepoint]].draw(pen); c = cur = start = None
+        def bocht(a, b, d):
+            n = max(1, round(((a[0]-d[0])**2 + (a[1]-d[1])**2) ** .5 / 130)); P = lambda t: tuple((1-t)**2*a[i] + 2*t*(1-t)*b[i] + t*t*d[i] for i in (0, 1))
+            for k in range(n):
+                p, q, m = P(k/n), P((k+1)/n), P((k+.5)/n); s = tuple(2*m[i] - (p[i]+q[i])/2 for i in (0, 1))
+                c.extend([round(s[0]+x), round(-s[1]), round(q[0]+x), round(-q[1])])
+        for op, a in pen.value:
+            if op == 'moveTo': cur = start = a[0]; c = [round(cur[0]+x), round(-cur[1])]; uit.append(c)
+            elif op == 'lineTo': bocht(cur, ((cur[0]+a[0][0])/2, (cur[1]+a[0][1])/2), a[0]); cur = a[0]
+            elif op == 'qCurveTo':
+                for i, b in enumerate(a[:-1]):
+                    d = a[-1] if i == len(a)-2 else tuple((b[k]+a[i+1][k])/2 for k in (0, 1)); bocht(cur, b, d); cur = d
+            elif op == 'closePath' and cur != start: bocht(cur, ((cur[0]+start[0])/2, (cur[1]+start[1])/2), start)
+        x += pos.x_advance + spatie
+    return dict(w=x, c=uit)
+NAAM = json.dumps([naamdata('JESSIE'), naamdata('VAN VUGT', 49)], separators=(',', ':'))   # nodig: pip install fonttools uharfbuzz
+
 def make(out, title, head, end, speler='true'):
     h = (R / "template.html").read_text()
     if not LIJST: h = re.sub(r'<div class="luister".*?</a></div>|\{\n/\* De Spotify-speler.*?\n\}\n', '', h, flags=re.S)
-    for k, v in dict(TITLE=title, HEAD=head, SCENE=(R / 'scene.js').read_text(), BORD=(R / 'bord.js').read_text(), LINKEDIN=li, LIJST=LIJST, SPELER=speler, K1=kwast(3), SYMBOLS=(R / 'symbols.svg.txt').read_text(), K2=kwast(11), K3=kwast(8), CONTACT=contact, END=end).items():
+    for k, v in dict(TITLE=title, HEAD=head, SCENE=(R / 'scene.js').read_text(), BORD=(R / 'bord.js').read_text(), LINKEDIN=li, NAAM=(R / 'naam.js').read_text(), NAAMDATA=NAAM, LIJST=LIJST, SPELER=speler, K1=kwast(3), SYMBOLS=(R / 'symbols.svg.txt').read_text(), K2=kwast(11), K3=kwast(8), CONTACT=contact, END=end).items():
         h = h.replace(f'%%{k}%%', v)
     assert '%%' not in h
     out.write_text(h)
@@ -60,6 +86,6 @@ make(S / "index.html", SEO_TITLE, HEAD, '')
 make(R / "preview.html", "Jessie van Vugt", PRE, '', 'false')   # de voorvertoning laat geen Spotify-speler toe, daar is het een gewone link
 BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Claude-SearchBot", "Claude-User", "ClaudeBot", "Google-Extended"]
 (S / "robots.txt").write_text("User-agent: *\nAllow: /\n\n# AI-zoekmachines zijn welkom\n" + "".join(f"User-agent: {x}\n" for x in BOTS) + f"Allow: /\n\nSitemap: {DOMEIN}/sitemap.xml\n")
-(S / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOMEIN}/</loc><lastmod>2026-12-29</lastmod></url></urlset>\n')
+(S / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url><loc>{DOMEIN}/</loc><lastmod>2026-12-29</lastmod>{"".join(f"<image:image><image:loc>{DOMEIN}/{b}</image:loc></image:image>" for b in ("jessie-van-vugt.jpg", "jessie-van-vugt-druk.webp", "jessie-op-de-brug.webp", "octopus.webp"))}</url></urlset>\n')
 (S / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0f0d0d"/><path d="M32 55C16 43 8 34 8 23c0-14 19-17 24-4 5-13 24-10 24 4 0 11-8 20-24 32z" fill="#f4efe6"/></svg>')
 print(len(SEO_TITLE), len(DESC), (S / "index.html").stat().st_size)

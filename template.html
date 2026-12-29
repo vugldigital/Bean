@@ -31,7 +31,10 @@ a{color:inherit;text-underline-offset:4px}
 .kaartje{position:relative;min-height:min(100svh,960px);background:var(--zwart);color:var(--bot);overflow:clip;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:0 max(5vw,20px)}
 .tekst{position:relative;z-index:3;padding:40px 0 calc(6vw + 40px)}
 h1{font-size:clamp(84px,13.4vw,206px);line-height:.86;margin:.14em 0 .2em -.02em}
-h1 span{display:block;white-space:nowrap}
+h1 span{display:block;position:relative;white-space:nowrap;width:max-content}
+h1 svg{position:absolute;left:0;top:-.13em;height:1.2em;overflow:visible;pointer-events:none}
+h1 span+span svg{top:-.085em}
+.huid{-webkit-text-fill-color:transparent;cursor:grab}
 h1 span+span{font-size:.614em;line-height:.95}
 .bij{font:400 clamp(24px,3.2vw,42px)/1.1 Marker,cursive;transform:rotate(-3deg);transform-origin:left;margin:-.3em 0 .7em;overflow-wrap:anywhere}
 .bij:empty{display:none}
@@ -213,8 +216,9 @@ if(b)document.getElementById('bij').textContent='voor '+b;
 /* De Spotify-speler laadt pas na een tik en speelt door tijdens het lezen */
 const a=document.getElementById('speel');
 if(%%SPELER%%)a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();const f=document.createElement('iframe'),p=document.createElement('p'),l=document.createElement('a');
-f.src=a.href.replace('.com/','.com/embed/');f.title='Playlist op Spotify';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';l.href=a.href;l.target='_blank';l.rel='noopener';l.textContent='Open in Spotify';p.append(l);a.replaceWith(f,p)});
+f.src=a.href.replace('.com/','.com/embed/');f.title='Muziek op Spotify';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';l.href=a.href;l.target='_blank';l.rel='noopener';l.textContent='Open in Spotify';p.append(l);a.replaceWith(f,p)});
 }
+%%NAAM%%
 %%SCENE%%
 %%BORD%%</script>
 %%END%%
