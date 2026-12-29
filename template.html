@@ -57,6 +57,8 @@ h1 span+span{font-size:.614em;line-height:.95}
 .controller{right:-1vw;top:30%;width:25vw;z-index:3}
 .lijst{left:-1vw;bottom:3vw;width:21vw;z-index:3}
 .schaal{right:5vw;top:-8vw;width:20vw}
+@media(min-width:821px) and (max-width:1280px){.lijst{left:auto;right:0;bottom:1vw}}
+@media(min-width:821px) and (max-width:1000px){.tegel{width:19vw}.controller{right:-9vw}}
 .over{z-index:3;overflow-x:clip;background:var(--bot)}
 .over .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px clamp(36px,6vw,88px);align-items:center}
 .over h2{font-size:clamp(50px,7.2vw,104px);margin-bottom:.36em}
@@ -125,6 +127,12 @@ figure::after{bottom:-10px;right:-9%;transform:rotate(-28deg)}
 .opslaan .btn{width:100%;min-height:64px;justify-content:center}
 .opslaan{margin-top:14px;padding-top:22px;border-top:4px solid var(--zwart)}
 .vraag{font:400 clamp(22px,2.5vw,31px)/1.2 Marker,cursive;margin-bottom:16px}
+/* de naam zet je op een getekende lijn, als een handtekening */
+.maker{margin-bottom:18px}.maker label{display:block;font-size:var(--t-label);margin-bottom:2px}
+.maker input{display:block;width:100%;min-height:56px;padding:4px 2px;border:0;border-bottom:4px solid currentColor;border-radius:0;background:none;color:inherit;font:400 30px/1.2 Marker,cursive}
+.maker input::placeholder{color:#a39a8f;opacity:1}
+.maker input:focus-visible{outline:0;border-bottom-width:8px;margin-bottom:-4px}
+#naamfout:not(:empty){margin-top:10px;font-weight:700}
 #status:not(:empty){margin:14px 0;font-weight:700}
 
 /* setlist */
@@ -140,14 +148,15 @@ figure::after{bottom:-10px;right:-9%;transform:rotate(-28deg)}
 .award{display:block;font-size:22.4cqw;line-height:.82;white-space:nowrap;letter-spacing:0;text-decoration:none}
 .award:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.1em}
 .blad ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,4cqw,44px) clamp(14px,3cqw,34px);border-top:4px solid var(--zwart);padding-top:clamp(20px,4cqw,40px)}
-.blad svg{height:clamp(84px,15cqw,150px);width:auto;display:block;margin-bottom:10px}
+.blad svg{height:clamp(84px,15cqw,150px);width:auto;display:block;margin-top:14px}
 .blad h3 a{text-decoration-thickness:2px}
 .blad h3{font-size:clamp(20px,3.6cqw,33px);line-height:1.1;margin:0 0 4px;hyphens:manual;overflow-wrap:break-word}
-.groot{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(16px,4cqw,44px);align-content:center}
-.groot svg{grid-row:1/3;height:clamp(120px,27cqw,260px);margin:0}
+.groot{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 clamp(16px,4cqw,44px);align-content:center}
+.groot svg{grid-area:1/2/3/3;height:clamp(120px,27cqw,260px);margin:0}
 .groot h3{align-self:end;font-size:clamp(31px,8.6cqw,80px);line-height:.98}
 .groot p{font-size:var(--t-intro)}
-@container(max-width:560px){.blad ul{grid-template-columns:minmax(0,1fr)}.blad li:not(.groot){display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 18px}.blad li:not(.groot) svg{grid-row:1/3;height:86px;margin:0}.blad li:not(.groot) h3{align-self:end;font-size:25px}}
+@container(min-width:561px){.blad li:not(.groot){display:flex;flex-direction:column}.blad li:not(.groot) svg{order:1;margin-top:auto;padding-top:14px;box-sizing:content-box;align-self:flex-start}}
+@container(max-width:560px){.blad ul{grid-template-columns:minmax(0,1fr)}.blad li:not(.groot){display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:0 18px}.blad li:not(.groot) svg{grid-area:1/2/3/3;height:86px;margin:0;justify-self:center}.blad li:not(.groot) h3{align-self:end;font-size:25px}}
 .eerder{margin-top:26px;padding-top:24px;border-top:4px solid var(--zwart);display:grid;gap:4px}
 .blad .eerder h3{margin-bottom:6px;font-size:clamp(21px,2.6vw,29px)}
 
@@ -256,7 +265,8 @@ figure{max-width:430px;margin:14px auto}
 <label class="maat" id="grootte" for="maat">Grootte<input type="range" id="maat" min="10" max="100" value="50"></label>
 <button class="btn vol" id="verder" type="button">Nu het glazuur</button>
 <div class="opslaan" id="opslaan" hidden><p class="vraag">Jouw lamp opslaan? Stuur me een DM.</p>
-<button class="btn vol" id="stuur" type="button">Stuur mijn lamp naar Jessie</button><div class="dm" id="dm" hidden><p id="status" role="status"></p><a class="btn vol" id="open" href="%%LINKEDIN%%" target="_blank" rel="noopener">Stuur Jessie een DM</a><button class="later" id="later" type="button">Verder kleien</button></div>
+<div class="maker"><label for="naam">Gemaakt door</label><input id="naam" type="text" maxlength="24" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Jouw naam" aria-describedby="naamfout"><p id="naamfout" role="alert"></p></div>
+<button class="btn vol" id="stuur" type="button">Deel mijn lamp</button><div class="dm" id="dm" hidden><p id="status" role="status"></p><a class="btn vol" id="open" href="%%LINKEDIN%%" target="_blank" rel="noopener">Stuur Jessie een DM</a><button class="later" id="later" type="button">Verder kleien</button></div>
 <p class="pop">Zelf klei ik bij <a href="https://tantepop.com/">Tante Pop</a>.</p></div>
 <div class="klein"><button id="terug" type="button" disabled>Stap terug</button><button id="nieuw" type="button">Opnieuw</button></div></div></div></section>
 </main>

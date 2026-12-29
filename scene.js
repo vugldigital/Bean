@@ -101,8 +101,8 @@ const lus=t=>{const dt=Math.max(1,Math.min(50,t-vorig));vorig=t;let bezig=false;
  for(const o of plekken){if(!o.ziet)continue;const h=o.el.parentElement.getBoundingClientRect(),m=h.top+o.el.offsetTop+o.el.offsetHeight/2,doel=stil?0:o.n=='octopus'||o.n=='lamp'?scrollY/H:Math.max(-1.2,Math.min(1.2,(H/2-m)/H)),na=(v,w,ms)=>Math.abs(w-v)<.0015?w:v+(w-v)*(1-Math.exp(-dt/ms));
   o.p=o.gezien?na(o.p,doel,90):doel;o.gezien=true;o.sleep=na(o.sleep,o.naar,o.vast?50:320);
   if(o.n=='bal'){const s=o.el.offsetWidth,weg=stil?0:Math.max(0,Math.min(1,.5+o.p*.62))*(W-s*1.6);o.el.style.translate=`${weg.toFixed(1)}px`;o.rol=-weg/(s*.43)}
-  /* wat dichterbij hangt, komt groter en sneller voorbij */
-  else if(o.g.d&&!stil){o.el.style.translate=`0 ${(o.p*H*o.g.d).toFixed(1)}px`;o.el.style.scale=(1+o.p*.16).toFixed(3)};
+  /* wat dichterbij hangt, komt groter en sneller voorbij; op een telefoon blijft het bij de tekst vandaan */
+  else if(o.g.d&&!stil){o.el.style.translate=`0 ${(o.p*H*o.g.d*(W<821&&o.n!='octopus'?-.35*Math.sign(o.g.d):1)).toFixed(1)}px`;o.el.style.scale=(1+o.p*.16).toFixed(3)};
   teken(o);if(o.p!=doel||o.sleep!=o.naar)bezig=true}
  if(bezig)requestAnimationFrame(lus);else loopt=false};
 const ga=()=>{if(!loopt){loopt=true;vorig=performance.now();requestAnimationFrame(lus)}};

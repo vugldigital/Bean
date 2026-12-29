@@ -188,19 +188,33 @@ $('terug').addEventListener('click',()=>{vingers.clear();terug.pop()?.();bewaar(
 const leegmaken=()=>{verseVorm();stukken=[];terug=[];stromen=[];glaz.clearRect(0,0,T,T);gat.fillStyle='#000';gat.globalCompositeOperation='source-over';gat.fillRect(0,0,T,T);vies=texVies=true};
 $('nieuw').addEventListener('click',()=>{vingers.clear();leegmaken();geraakt=false;stap=0;gebakken=false;bak=0;aan=false;deel.classList.remove('aan');bewaar()});
 
-/* de afbeelding: de lamp brandt op zwart, met een bijschrift */
-const plaatje=()=>new Promise((ok,nee)=>{aan=true;licht=1;draai=wilDraai;deel.classList.add('aan');teken();const o=document.createElement('canvas');o.width=1080;o.height=1350;const k=o.getContext('2d');k.fillStyle='#0f0d0d';k.fillRect(0,0,1080,1350);const r=k.createRadialGradient(540,300,20,540,340,620);r.addColorStop(0,'#ffc97a88');r.addColorStop(.35,'#ffb45a2e');r.addColorStop(1,'#0f0d0d00');k.fillStyle=r;k.fillRect(0,0,1080,1350);k.drawImage(cv,20,20,1040,1040);
- k.fillStyle='#f4efe6';k.textAlign='center';k.font='96px "Zacht Tattoo",sans-serif';k.fillText('ALLES KOMT GOED',540,1200);k.font='700 34px Averia,serif';k.fillText('Voor Jessie van Vugt',540,1268);o.toBlob(x=>x?ok(x):nee(new Error('leeg')),'image/png')});
+/* de naam onder de lamp: alleen iets wat op een naam lijkt. De woorden staan in geheimschrift, zodat ze niet leesbaar in de pagina staan */
+const geheim=s=>s.replace(/[a-z]/g,c=>String.fromCharCode((c.charCodeAt(0)-84)%26+97)).split(' '),HEEL=new Set(geheim('ubre ubrera fyrg fyrggra xhg xhgwr xhggra yhy yhyyra cvx arhx arhxra arhxg ubzb syvxxre grevat glshf glsrf anmv anmvf uvgyre fuvg frk frxf cbea nahf nanny phag juber fyhg encr encvfg qvyqb phz pbpx pbpxf avttn xxx tiq cvrzry gvrg gvrgra xbag errg cbrc cvrf fgebag fcrezn cravf intvan nffubyr nefrubyr onfgneq jnaxre gjng snttbg snt ergneq shx spx shp xrpu xruon xnuon pnfvab ivnten pelcgb ovgpbva tengvf xbegvat grfg grfggrfg nfqs djregl nqzva annz nabavrz ahyy haqrsvarq')),DEEL=geheim('xnaxre xybbgmnx artre avxxre avttre zbatbby qrovry ubreraw ubreram xhgjvws xhgxbc shpx ovgpu cbeab uvgyre crqbsvry irexenpug mryszbbeq zbrqrearhx zbgures wbqrau xbyrer tbqire');
+const naam=()=>{const n=$('naam').value.normalize('NFC').replace(/[\u2018\u2019`]/g,"'").replace(/\s+/g,' ').trim();if(!n)return'';
+ const kaal=n.toLowerCase().normalize('NFD').replace(/\p{M}/gu,''),leet=kaal.replace(/[013457@$!]/g,c=>({0:'o',1:'i',3:'e',4:'a',5:'s',7:'t','@':'a',$:'s','!':'i'})[c]),dun=s=>s.replace(/(.)\1+/g,'$1'),los=leet.split(/[^a-z]+/).filter(Boolean),plak=los.join('');
+ if(!/^\p{L}[\p{L}\p{M}' .-]*$/u.test(n)||!/\p{L}.*\p{L}/u.test(n)||n.length>24||n.split(' ').length>4)return null;
+ if(/(.)\1\1/u.test(kaal)||/\p{L}\.\p{L}{2,}/u.test(kaal)||/^www|https?/.test(kaal))return null;
+ if(los.some(w=>HEEL.has(w)||HEEL.has(dun(w)))||(los.length>1&&los.every(w=>w.length<3)&&HEEL.has(plak))||DEEL.some(w=>plak.includes(w)||dun(plak).includes(dun(w))))return null;
+ /* wie alles in hoofdletters of kleine letters typt, krijgt een nette naam */
+ return n==n.toUpperCase()||n==n.toLowerCase()?n.toLowerCase().replace(/(^|[ .'-])\p{L}/gu,x=>x.toUpperCase()).replace(/ (Van|De|Der|Den|Het|Ten|Ter)(?= )/g,x=>x.toLowerCase()):n};
+const keur=()=>{const n=naam(),fout=n===null;$('naam').setAttribute('aria-invalid',fout);$('naamfout').textContent=fout?'Vul je eigen naam in, alleen met letters.':'';return n};
+$('naam').addEventListener('change',keur);$('naam').addEventListener('input',()=>{if($('naamfout').textContent)keur()});
+$('naam').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();e.target.blur()}});
+/* de afbeelding: de lamp brandt op zwart, met de naam van de maker als handtekening */
+const plaatje=wie=>new Promise((ok,nee)=>{aan=true;licht=1;draai=wilDraai;deel.classList.add('aan');teken();const o=document.createElement('canvas');o.width=1080;o.height=1350;const k=o.getContext('2d');k.fillStyle='#0f0d0d';k.fillRect(0,0,1080,1350);const r=k.createRadialGradient(540,300,20,540,340,620);r.addColorStop(0,'#ffc97a88');r.addColorStop(.35,'#ffb45a2e');r.addColorStop(1,'#0f0d0d00');k.fillStyle=r;k.fillRect(0,0,1080,1350);k.drawImage(cv,20,20,1040,1040);
+ k.fillStyle='#f4efe6';k.textAlign='center';k.font='96px "Zacht Tattoo",sans-serif';k.fillText('ALLES KOMT GOED',540,wie?1150:1195);
+ if(wie){let m=62;do k.font=`${m}px Marker,cursive`;while(k.measureText('door '+wie).width>940&&(m-=3)>24);k.save();k.translate(540,1238);k.rotate(-.03);k.fillText('door '+wie,0,0);k.restore()}
+ k.fillStyle='#bdb4a8';k.font='400 28px Averia,serif';k.fillText('bean.vugldigital.nl',540,1312);o.toBlob(x=>x?ok(x):nee(new Error('leeg')),'image/png')});
 $('later').addEventListener('click',()=>{$('dm').hidden=true});
-$('stuur').addEventListener('click',async()=>{const st=$('status');st.textContent='';
+$('stuur').addEventListener('click',async()=>{const st=$('status'),wie=keur();st.textContent='';if(wie===null){$('naam').focus();return}
  /* de ClipboardItem krijgt een belofte, zodat het ook in Safari nog bij de klik hoort */
- const belofte=plaatje(),mobiel=matchMedia('(pointer:coarse)').matches;let tekst='';
+ const belofte=plaatje(wie),bestand='lamp'+(wie?('-van-'+wie.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()).replace(/[^a-z]+/g,'-').replace(/-$/,''):'')+'.png',mobiel=matchMedia('(pointer:coarse)').matches;let tekst='';
  try{
-  if(mobiel&&navigator.canShare){const f=new File([await belofte],'mijn-lamp.png',{type:'image/png'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});tekst='Bewaard? Stuur je lamp dan mee in je DM.'}}
+  if(mobiel&&navigator.canShare){const f=new File([await belofte],bestand,{type:'image/png'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});tekst='Gelukt! Stuur je lamp ook mee in een DM.'}}
   if(!tekst&&self.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({'image/png':belofte})]);tekst='Je lamp is gekopieerd. Plak hem in je DM.'}
  }catch(e){if(e.name=='AbortError')return}
- if(!tekst){try{const u=URL.createObjectURL(await belofte),a=document.createElement('a');a.href=u;a.download='mijn-lamp.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),9e3);tekst='Je lamp staat bij je downloads. Lukt dat niet? Maak dan een screenshot.'}catch{tekst='Maak een screenshot van je lamp en stuur die mee.'}}
- st.textContent=tekst;$('dm').hidden=false;$('stuur').textContent='Nog een keer opslaan';$('open').focus({preventScroll:true})});
+ if(!tekst){try{const u=URL.createObjectURL(await belofte),a=document.createElement('a');a.href=u;a.download=bestand;a.click();setTimeout(()=>URL.revokeObjectURL(u),9e3);tekst='Je lamp staat bij je downloads. Lukt dat niet? Maak dan een screenshot.'}catch{tekst='Maak een screenshot van je lamp en stuur die mee.'}}
+ st.textContent=tekst;$('dm').hidden=false;$('stuur').textContent='Nog een keer delen';$('open').focus({preventScroll:true})});
 leegmaken();toon();
 /* pas opbouwen als dit deel bijna in beeld komt */
 const kijk=new IntersectionObserver(async e=>{if(!e.some(x=>x.isIntersecting))return;kijk.disconnect();if(!start()){$('leeg').textContent='Kleien werkt niet in deze browser';return}await herstel();toon();ga();if(gebakken){self.lampKlaar=model();self.heldLamp?.(self.lampKlaar)};new ResizeObserver(ga).observe(cv)},{rootMargin:'600px'});kijk.observe(cv);
