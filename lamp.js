@@ -81,13 +81,13 @@ const stand=s=>{const [t,a,b]=s.op,k=[drie[t],drie[t+1],drie[t+2]],g=[1-a-b,a,b]
 const I3=[1,0,0,0,1,0,0,0,1],hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 const teken=()=>{const D=Math.min(2,devicePixelRatio||1),w=Math.round(Math.min(1080,cv.clientWidth*D))||600;if(cv.width!=w){cv.width=cv.height=w}
  if(vies){normaal();gl.bindBuffer(gl.ARRAY_BUFFER,delen.lamp.p);gl.bufferSubData(gl.ARRAY_BUFFER,0,pos);gl.bindBuffer(gl.ARRAY_BUFFER,delen.lamp.n);gl.bufferSubData(gl.ARRAY_BUFFER,0,nor);vies=false}
- if(texVies){gl.activeTexture(gl.TEXTURE0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,glaz.canvas);gl.activeTexture(gl.TEXTURE1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,gat.canvas);texVies=false}
+ if(texVies){gl.activeTexture(gl.TEXTURE0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,samen());gl.activeTexture(gl.TEXTURE1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,gat.canvas);texVies=false}
  gl.viewport(0,0,w,w);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  gl.uniform1f(mat.a,draai);gl.uniform1f(mat.bak,bak);gl.uniform1f(mat.aan,licht);gl.uniform1f(mat.vuur,vuur);
  const zet=(d,M,o,s,m,k)=>{delen.bind(d);gl.uniformMatrix3fv(mat.M,false,M);gl.uniform3fv(mat.o,o);gl.uniform1f(mat.s,s);gl.uniform1f(mat.m,m);gl.uniform4fv(mat.k,k);gl.drawElements(gl.TRIANGLES,d.c,gl.UNSIGNED_SHORT,0)};
  if(stap<2)zet(delen.schijf,I3,[0,0,0],4,1,[0,0,0,0]);
  zet(delen.lamp,I3,[0,0,0],0,1,[0,0,0,0]);const h=top();zet(delen.fitting,I3,h,3,1,[.16,.15,.15,1]);zet(delen.peer,I3,h,7,1,[1,1,1,1]);
- for(const s of stukken){const {P,M}=stand(s),k=s.k?hex(s.k):STANDAARD[s.id]||0;zet(delen[s.id],M,P,s.id=='oog'?1:2,s.m,k?[...k,1]:[0,0,0,0])}};
+ for(const s of stukken){const {P,M}=stand(s),v=s.k||(s.id=='oog'?'':basisBij(s)),k=v?hex(v):STANDAARD[s.id]||0;zet(delen[s.id],M,P,s.id=='oog'?1:2,s.m,k?[...k,1]:[0,0,0,0])}};
 /* de fitting volgt de hals */
 const top=()=>{const o=[0,0,0];for(let i=0;i<A;i++)for(let c=0;c<3;c++)o[c]+=pos[(B*W+i)*3+c]/A;o[1]-=.455;return o};
 
@@ -95,6 +95,7 @@ let loopt=false,vorig=0,wilBak=0,vuurT=0;
 const lus=t=>{const dt=tussen(0,40,t-vorig);vorig=t;let bezet=false;const naar=(x,y,ms)=>{if(stil||Math.abs(y-x)<.003)return y;bezet=true;return x+(y-x)*(1-Math.exp(-dt/ms))};
  draai=naar(draai,wilDraai,traag);licht=naar(licht,aan?1:0,aan?170:90);
  if(vuurT>0){vuurT-=stil?1e9:dt;const x=1-Math.max(0,vuurT)/1900;vuur=vuurT>0?Math.sin(Math.PI*Math.min(1,x))**.7:0;if(x>.45)bak=1;bezet=true;if(vuurT<=0){vuur=0;bak=1;gebakken=true;aan=true;deel.classList.add('aan');toon();bewaar()}}
+ if(dip<1){dip=Math.min(1,dip+dt/750);texVies=true;if(dip<1)bezet=true;else{onder=basis;bewaar()}}
  if(stromen.length){bezet=true;druip(dt)}
  teken();if(bezet)requestAnimationFrame(lus);else loopt=false};
 const ga=()=>{if(gl&&!loopt){loopt=true;vorig=performance.now();requestAnimationFrame(lus)}};
@@ -122,29 +123,41 @@ const giet=(u,v,g)=>{const N=5+Math.round(g*3),ru=rek(u,v)[0];for(let i=0;i<N;i+
 const druip=dt=>{for(const s of stromen){const [,rv]=rek(s.u,s.v);let d=stil?s.l:Math.min(s.l,s.s*dt*(.35+s.l*1.6));s.l-=d;while(d>0){const e=Math.min(d,.012);d-=e;s.v-=e/rv;if(s.v<.04){s.l=0;break}vlek(glaz,s.u,s.v,s.r*(s.l<.03?1.25:1),s.f)}}const n=stromen.length;stromen=stromen.filter(s=>s.l>.001);if(n&&!stromen.length)bewaar()};
 const spat=(u,v,g)=>{const [ru,rv]=rek(u,v);for(let i=0;i<16;i++){const h=Math.random()*TAU,a=Math.random()**.7*.34*g;vlek(glaz,((u+Math.cos(h)*a/ru)%1+1)%1,tussen(.03,.98,v+Math.sin(h)*a/rv),(.008+.03*Math.random()**2)*g,kleur)}};
 
+/* de basis: de hele lamp in een keer in het glazuur, als een laag onder alles wat je erop schildert */
+let basis='',onder='',dip=1;
+const mengsel=doek(),basisBij=s=>(((s.op[0]/6|0)/A|0)/B<dip?basis:onder);
+const samen=()=>{if(!basis&&!onder)return glaz.canvas;const y=Math.round(dip*T);mengsel.clearRect(0,0,T,T);if(onder&&y<T){mengsel.fillStyle=onder;mengsel.fillRect(0,y,T,T-y)}if(basis){mengsel.fillStyle=basis;mengsel.fillRect(0,0,T,y)}mengsel.drawImage(glaz.canvas,0,0);return mengsel.canvas};
+const dompel=()=>{if(!gl||stap!=1||basis==kleur)return;merk('basis');onder=basis;basis=kleur;dip=stil?1:0;geraakt=true;texVies=true;toon();if(dip==1){onder=basis;bewaar()}else ga()};
+$('dompel').addEventListener('click',dompel);
+
 const maat=()=>+$('maat').value/100;
 /* terug: bewaar alleen wat er verandert */
-const merk=wat=>{const o=wat=='vorm'?pos.slice():wat=='stuk'?JSON.stringify(stukken):[glaz.getImageData(0,0,T,T),gat.getImageData(0,0,T,T),JSON.stringify(stukken)];terug.push(()=>{if(wat=='vorm'){pos.set(o);vies=true}else if(wat=='stuk')stukken=JSON.parse(o);else{stromen=[];glaz.putImageData(o[0],0,0);gat.putImageData(o[1],0,0);stukken=JSON.parse(o[2]);texVies=true}});if(terug.length>14)terug.shift()};
+const merk=wat=>{const b=basis,o=wat=='basis'?0:wat=='vorm'?pos.slice():wat=='stuk'?JSON.stringify(stukken):[glaz.getImageData(0,0,T,T),gat.getImageData(0,0,T,T),JSON.stringify(stukken)];terug.push(()=>{if(wat=='basis'){basis=onder=b;dip=1;texVies=true}else if(wat=='vorm'){pos.set(o);vies=true}else if(wat=='stuk')stukken=JSON.parse(o);else{stromen=[];glaz.putImageData(o[0],0,0);gat.putImageData(o[1],0,0);stukken=JSON.parse(o[2]);texVies=true}});if(terug.length>14)terug.shift()};
 
 const TIP=['Trek aan de klei, of plak er iets op.','Kies een kleur en tik op je lamp.','Tik op je lamp voor het licht.'];
 const STUK=['oog','hoorn','oor','zuignap','bol'];
-const toon=()=>{[...$('stappen').children].forEach((x,i)=>{const k=x.firstChild;x.classList.toggle('af',i<stap);i==stap?k.setAttribute('aria-current','step'):k.removeAttribute('aria-current')});
+const toon=()=>{$('lampje').setAttribute('aria-pressed',aan);[...$('stappen').children].forEach((x,i)=>{const k=x.firstChild;x.classList.toggle('af',i<stap);i==stap?k.setAttribute('aria-current','step'):k.removeAttribute('aria-current')});
  const tip=stap==2&&!gebakken?'Je lamp staat in de oven.':TIP[stap];if($('tip').textContent!=tip)$('tip').textContent=tip;$('leeg').classList.toggle('weg',gedraaid||stap==2);
  $('vormen').hidden=stap!=0;$('glazuren').hidden=stap!=1;$('grootte').hidden=stap==2;$('verder').hidden=stap==2;$('verder').textContent=stap?'Bak je lamp':'Nu het glazuur';$('opslaan').hidden=!(stap==2&&gebakken);
- $('terug').hidden=stap==2;$('terug').disabled=!terug.length;
+ $('dompel').style.setProperty('--k',kleur);$('terug').hidden=stap==2;$('terug').disabled=!terug.length;
  for(const x of $('vormen').children)x.setAttribute('aria-pressed',x.dataset.id==gereed);for(const x of $('kleurtjes').children)x.setAttribute('aria-pressed',x.dataset.k==kleur);for(const x of $('wijze').children)x.setAttribute('aria-pressed',x.dataset.id==wijze);
  cv.setAttribute('aria-label',['Een lamp van klei. Pijltjes draaien hem, Enter gebruikt het gekozen gereedschap','Jouw lamp. Pijltjes draaien hem, Enter brengt glazuur aan','Jouw gebakken lamp. Enter doet het licht aan of uit'][stap])};
 const b64=a=>{let s='';const b=new Uint8Array(a.buffer);for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
-const bewaar=()=>{toon();ga();$('status').textContent='';$('dm').hidden=true;$('stuur').textContent=STUUR;try{sessionStorage.setItem(KEY,JSON.stringify({stap,stukken,gebakken,geraakt,p:b64(Int16Array.from(pos,x=>x*16384)),g:glaz.canvas.toDataURL('image/webp',.9),h:gat.canvas.toDataURL('image/webp',.9)}))}catch{}
+const bewaar=()=>{toon();ga();$('status').textContent='';$('dm').hidden=true;$('stuur').textContent=STUUR;try{sessionStorage.setItem(KEY,JSON.stringify({stap,basis,stukken,gebakken,geraakt,p:b64(Int16Array.from(pos,x=>x*16384)),g:glaz.canvas.toDataURL('image/webp',.9),h:gat.canvas.toDataURL('image/webp',.9)}))}catch{}
  if(gebakken){self.lampKlaar=model();self.heldLamp?.(self.lampKlaar)}};
-const herstel=async()=>{try{const w=JSON.parse(sessionStorage.getItem(KEY));if(!w)return;const p=new Int16Array(Uint8Array.from(atob(w.p),c=>c.charCodeAt(0)).buffer);if(p.length!=pos.length)return;pos.set(Array.from(p,x=>x/16384));stukken=w.stukken.filter(s=>STUK.includes(s.id));for(const [k,u] of[[glaz,w.g],[gat,w.h]]){const i=new Image();i.src=u;await i.decode();k.drawImage(i,0,0)}stap=w.stap;gebakken=w.gebakken;geraakt=w.geraakt;if(gebakken){bak=1;aan=stap==2;deel.classList.toggle('aan',aan)}vies=texVies=true}catch{}};
+const herstel=async()=>{try{const w=JSON.parse(sessionStorage.getItem(KEY));if(!w)return;const p=new Int16Array(Uint8Array.from(atob(w.p),c=>c.charCodeAt(0)).buffer);if(p.length!=pos.length)return;pos.set(Array.from(p,x=>x/16384));stukken=w.stukken.filter(s=>STUK.includes(s.id));for(const [k,u] of[[glaz,w.g],[gat,w.h]]){const i=new Image();i.src=u;await i.decode();k.drawImage(i,0,0)}basis=onder=/^#[\da-f]{6}$/.test(w.basis)?w.basis:'';stap=w.stap;gebakken=w.gebakken;geraakt=w.geraakt;if(gebakken){bak=1;aan=stap==2;deel.classList.toggle('aan',aan)}vies=texVies=true}catch{}};
 /* de lamp voor bovenaan: dezelfde vorm, met glazuur als tekening */
 const model=()=>{normaal();const p=[...pos],q=[...nor],uv=[],k=[],i=[...drie];for(let j=0;j<=B;j++)for(let a=0;a<=A;a++){uv.push(a/A,j/B);k.push(1,1,1)}
- for(const s of stukken){const {P,M}=stand(s),m=SOORT[s.id].mesh,b=p.length/3,c=s.k?hex(s.k):STANDAARD[s.id]||[.86,.8,.72];for(let v=0;v<m.p.length;v+=3){for(let r=0;r<3;r++)p.push(P[r]+s.m*(M[r]*m.p[v]+M[3+r]*m.p[v+1]+M[6+r]*m.p[v+2]));for(let r=0;r<3;r++)q.push(M[r]*m.n[v]+M[3+r]*m.n[v+1]+M[6+r]*m.n[v+2]);uv.push(-1,-1);const o=s.id=='oog'&&m.p[v+2]>.04&&Math.hypot(m.p[v],m.p[v+1])<.07;k.push(...(o?[.05,.05,.05]:c))}for(const x of m.i)i.push(b+x)}
- const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#d8ccba';g.fillRect(0,0,512,512);g.drawImage(glaz.canvas,0,0,512,512);const h=doek();h.drawImage(gat.canvas,0,0);const d=h.getImageData(0,0,T,T);for(let i=0;i<d.data.length;i+=4){const a=d.data[i];d.data[i]=255;d.data[i+1]=214;d.data[i+2]=140;d.data[i+3]=a>140?255:0}h.putImageData(d,0,0);g.drawImage(h.canvas,0,0,512,512);return{p,q,uv,k,i,c,top:top()}};
+ for(const s of stukken){const {P,M}=stand(s),m=SOORT[s.id].mesh,b=p.length/3,e=s.k||(s.id=='oog'?'':basis),c=e?hex(e):STANDAARD[s.id]||[.86,.8,.72];for(let v=0;v<m.p.length;v+=3){for(let r=0;r<3;r++)p.push(P[r]+s.m*(M[r]*m.p[v]+M[3+r]*m.p[v+1]+M[6+r]*m.p[v+2]));for(let r=0;r<3;r++)q.push(M[r]*m.n[v]+M[3+r]*m.n[v+1]+M[6+r]*m.n[v+2]);uv.push(-1,-1);const o=s.id=='oog'&&m.p[v+2]>.04&&Math.hypot(m.p[v],m.p[v+1])<.07;k.push(...(o?[.05,.05,.05]:c))}for(const x of m.i)i.push(b+x)}
+ const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#d8ccba';g.fillRect(0,0,512,512);g.drawImage(samen(),0,0,512,512);const h=doek();h.drawImage(gat.canvas,0,0);const d=h.getImageData(0,0,T,T);for(let i=0;i<d.data.length;i+=4){const a=d.data[i];d.data[i]=255;d.data[i+1]=214;d.data[i+2]=140;d.data[i+3]=a>140?255:0}h.putImageData(d,0,0);g.drawImage(h.canvas,0,0,512,512);return{p,q,uv,k,i,c,top:top()}};
 
 /* vinger of muis: op de klei werken, ernaast draaien of de pagina scrollen */
 const vingers=new Map();
+/* op het lampje tikken doet het licht aan of uit, in elke stap */
+const opLampje=(x,y,ruim)=>{const t=top(),[a,b]=scherm(t[0],t[1]+.8,t[2]),r=ruim?Math.max(.25,30/(cv.clientWidth||350)*2*RUIM):.17;return Math.hypot(x-a,y-b)<r||(ruim&&Math.abs(x-a)<.13&&y<b&&y>b-.38)};
+const schakel=()=>{if(vuurT>0)return;aan=!aan;deel.classList.toggle('aan',aan);$('lampje').setAttribute('aria-pressed',aan);ga()};
+$('lampje').addEventListener('click',schakel);
+cv.addEventListener('pointermove',e=>{if(!vingers.size&&gl&&e.pointerType=='mouse'){const [x,y]=punt(e);cv.style.cursor=opLampje(x,y)?'pointer':''}});
 /* elke vinger heeft een eigen beweging, dus je kunt met twee handen kleien */
 const bezig=g=>g.soort!='draai'&&g.soort!='niets';
 const vast=()=>[...vingers.values()].some(bezig);
@@ -153,6 +166,7 @@ cv.addEventListener('touchmove',e=>{if(e.cancelable&&(vast()||e.touches.length>1
 /* iPhone: niet de hele pagina inzoomen als er twee vingers op de lamp staan */
 for(const t of['gesturestart','gesturechange'])cv.addEventListener(t,e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{if(e.button||!gl||vuurT>0||vingers.size>3)return;try{cv.setPointerCapture(e.pointerId)}catch{}const [x,y]=punt(e),s=raakStuk(x,y),h=raak(x,y);const g={x,y,x0:x,y0:y,weg:0,h,s,soort:[...vingers.values()].some(v=>v.soort=='draai')?'niets':'draai'},al=vast(),nieuw=w=>al||merk(w);vingers.set(e.pointerId,g);if(g.soort=='draai'){g.t=e.timeStamp;g.v=0;traag=90;wilDraai=draai}
+ if(stap<2&&(opLampje(x,y)||(!h&&s<0&&opLampje(x,y,true)))){g.lampje=true;return}
  if(stap==2||(!h&&s<0))return;
  /* een tweede vinger kneedt en verft mee, maar plakt en giet niets per ongeluk bij */
  if(al&&(stap?s>=0||wijze=='giet':s>=0||!['trek','wiel'].includes(gereed))){g.soort='niets';return}
@@ -175,24 +189,24 @@ cv.addEventListener('pointermove',e=>{const g=vingers.get(e.pointerId);if(!g)ret
 for(const t of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(t,e=>{const o=vingers.get(e.pointerId);if(!o)return;vingers.delete(e.pointerId);
  /* een zwieper geven: de schijf draait nog even door */
  if(o.soort=='draai'&&!stil&&e.timeStamp-o.t<60&&Math.abs(o.v)>.0006){wilDraai=draai+tussen(-7,7,o.v*620);traag=420}if(o.soort=='trek'||o.soort=='wiel'){if(o.weg<.02&&t=='pointerup'&&o.soort=='trek'){const i=drie[o.h.op[0]]*3;trekAan(o.h.P,[nor[i]*.11,nor[i+1]*.11,nor[i+2]*.11],.1+.2*maat())}if(!vast())glad()}
- if(stap==2&&o.weg<.03&&t=='pointerup'&&gebakken&&!vingers.size){aan=!aan;deel.classList.toggle('aan',aan)}
+ if(t=='pointerup'&&(o.lampje?o.weg<.05:stap==2&&o.weg<.03&&gebakken&&!vingers.size)){traag=90;wilDraai=draai;schakel()}
  if(vast())return ga();
  if(!stromen.length&&(o.soort!='draai'||stap==2))bewaar();else{toon();ga()}});
 /* wie aan de pijl zelf trekt, draait ook */
 $('leeg').addEventListener('pointerdown',e=>cv.dispatchEvent(new PointerEvent('pointerdown',e)));
 cv.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.preventDefault();traag=90;gedraaid=true;wilDraai+=e.key=='ArrowLeft'?-.35:.35;toon();return ga()}if(e.key!='Enter'&&e.key!=' ')return;e.preventDefault();
- if(stap==2){if(gebakken){aan=!aan;deel.classList.toggle('aan',aan);ga()}return}
+ if(stap==2){if(gebakken)schakel();return}
  const h=raak((Math.random()-.5)*.6,Math.random()*.8-.55);if(!h)return;geraakt=true;if(stap){merk('glazuur');({giet:()=>giet(...h.uv,.5+maat()),kwast:()=>vlek(glaz,...h.uv,.05+.1*maat(),kleur),spetter:()=>spat(...h.uv,.6+maat())})[wijze]()}
  else if(STUK.includes(gereed)){merk('stuk');stukken.push({id:gereed,op:h.op,m:+(.55+maat()*.9).toFixed(2)})}else if(gereed=='gat'){merk('glazuur');vlek(gat,...h.uv,.055+.11*maat(),0,1)}else{merk('vorm');const i=drie[h.op[0]]*3,q=Math.random()<.7?.18:-.12;if(gereed=='wiel')draaiVorm(h.P[1],q*.7,.2);else trekAan(h.P,[nor[i]*q,nor[i+1]*q,nor[i+2]*q],.14+.3*maat());glad()}bewaar()});
 
-const naarStap=s=>{if(vuurT>0)return;vingers.clear();if(s==2){stap=2;stromen=[];if(gebakken){aan=true;deel.classList.add('aan')}else{vuurT=1900}toon();ga();return}stap=s;gebakken=false;bak=0;aan=false;deel.classList.remove('aan');bewaar()};
+const naarStap=s=>{if(vuurT>0)return;vingers.clear();if(dip<1){dip=1;onder=basis;texVies=true}if(s==2){stap=2;stromen=[];if(gebakken){aan=true;deel.classList.add('aan')}else{vuurT=1900}toon();ga();return}stap=s;if(gebakken){aan=false;deel.classList.remove('aan')}gebakken=false;bak=0;bewaar()};
 $('verder').addEventListener('click',()=>naarStap(stap+1));
 [...$('stappen').children].forEach((x,i)=>x.firstChild.addEventListener('click',()=>{if(i!=stap)naarStap(i)}));
 $('vormen').addEventListener('click',e=>{const k=e.target.closest('button');if(k){gereed=k.dataset.id;toon()}});
 $('kleurtjes').addEventListener('click',e=>{const k=e.target.closest('button');if(k){kleur=k.dataset.k;toon()}});
 $('wijze').addEventListener('click',e=>{const k=e.target.closest('button');if(k){wijze=k.dataset.id;toon()}});
 $('terug').addEventListener('click',()=>{vingers.clear();terug.pop()?.();bewaar()});
-const leegmaken=()=>{verseVorm();stukken=[];terug=[];stromen=[];glaz.clearRect(0,0,T,T);gat.fillStyle='#000';gat.globalCompositeOperation='source-over';gat.fillRect(0,0,T,T);vies=texVies=true};
+const leegmaken=()=>{verseVorm();stukken=[];terug=[];stromen=[];basis=onder='';dip=1;glaz.clearRect(0,0,T,T);gat.fillStyle='#000';gat.globalCompositeOperation='source-over';gat.fillRect(0,0,T,T);vies=texVies=true};
 $('nieuw').addEventListener('click',()=>{vingers.clear();leegmaken();geraakt=false;stap=0;gebakken=false;bak=0;aan=false;deel.classList.remove('aan');bewaar()});
 
 /* de naam onder de lamp: alleen iets wat op een naam lijkt. De woorden staan in geheimschrift, zodat ze niet leesbaar in de pagina staan */
