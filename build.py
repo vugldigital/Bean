@@ -113,11 +113,24 @@ def slot(pad):
 S = R / "site"
 make(S / "index.html", SEO_TITLE, HEAD, '')
 slot(S / "index.html")
+def les():
+    """De inschrijfpagina voor de keramiekles, in de stijl van de onepager: /keramiekles"""
+    t = (R / "template.html").read_text(); js = (R / 'lamp.js').read_text(); h = (R / "les.html").read_text()
+    basis = t[t.index('@font-face'):t.index('.btn.lijn{')]
+    for k, v in LIJNEN.items(): basis = basis.replace(f'%%{k}%%', v)
+    titel, zin, adres = "Keramiekles met Jessie van Vugt", "Samen met Jessie iets van klei maken? Zet je naam in de klei en schrijf je in.", DOMEIN + "/keramiekles"
+    head = f'<meta name="description" content="{zin}">\n<link rel="canonical" href="{adres}">\n<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<meta name="theme-color" content="#0f0d0d">\n<meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:title" content="{titel}"><meta property="og:description" content="{zin}"><meta property="og:url" content="{adres}"><meta property="og:image" content="{DOMEIN}/og-les.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Een plak klei met Keramiekles Jessie erin gedrukt"><meta name="twitter:card" content="summary_large_image">'
+    keuzes = ''.join(f'<label><input type="radio" name="maak" value="{w}"{" checked" if w == "verras" else ""}><span>{n}</span></label>' for w, n in dict(kopje='Kopje', bord='Bord', lamp='Lamp', octopus='Octopus', verras='Weet ik nog niet').items())
+    for k, v in dict(TITLE=titel, HEAD=head, BASIS=basis, KEUZES=keuzes, K3=kwast(8), LINKEDIN=li, LES=(R / 'les.js').read_text().replace('%%FILTER%%', js[js.index('const geheim='):js.index('const keur=')])).items(): h = h.replace(f'%%{k}%%', v)
+    assert '%%' not in h
+    (S / "keramiekles.html").write_text(re.sub(r'<a (?![^>]*target=)(?=[^>]*href="https?:)', '<a target="_blank" rel="noopener" ', h))
+    slot(S / "keramiekles.html")
+les()
 import base64
 b64 = lambda n: base64.b64encode((S / n).read_bytes()).decode()
 make(R / "preview.html", "Jessie van Vugt", PRE + f'<script>self.KERAMIEK="{b64("keramiek.bin")}";self.GLAZUUR="data:image/webp;base64,{b64("keramiek.webp")}"</script>', '', 'false')   # de voorvertoning laat geen Spotify-speler toe, daar is het een gewone link
 BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Claude-SearchBot", "Claude-User", "ClaudeBot", "Google-Extended"]
 (S / "robots.txt").write_text("User-agent: *\nAllow: /\n\n# AI-zoekmachines zijn welkom\n" + "".join(f"User-agent: {x}\n" for x in BOTS) + f"Allow: /\n\nSitemap: {DOMEIN}/sitemap.xml\n")
-(S / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url><loc>{DOMEIN}/</loc><lastmod>2026-12-29</lastmod>{"".join(f"<image:image><image:loc>{DOMEIN}/{b}</image:loc></image:image>" for b in ("jessie-van-vugt.jpg", "jessie-van-vugt-druk.webp", "jessie-polaroid.webp", "keramiek-octopus.webp", "keramiek-tegel.webp", "keramiek-controller.webp", "keramiek-lijst.webp", "keramiek-schaal.webp"))}</url></urlset>\n')
+(S / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url><loc>{DOMEIN}/</loc><lastmod>2026-12-29</lastmod>{"".join(f"<image:image><image:loc>{DOMEIN}/{b}</image:loc></image:image>" for b in ("jessie-van-vugt.jpg", "jessie-van-vugt-druk.webp", "jessie-polaroid.webp", "keramiek-octopus.webp", "keramiek-tegel.webp", "keramiek-controller.webp", "keramiek-lijst.webp", "keramiek-schaal.webp"))}</url><url><loc>{DOMEIN}/keramiekles</loc><lastmod>2026-12-29</lastmod></url></urlset>\n')
 (S / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0f0d0d"/><path d="M32 55C16 43 8 34 8 23c0-14 19-17 24-4 5-13 24-10 24 4 0 11-8 20-24 32z" fill="#f4efe6"/></svg>')
 print(len(SEO_TITLE), len(DESC), (S / "index.html").stat().st_size)
