@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+# AI-zoekmachines zijn welkom
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://jessievanvugt.nl/sitemap.xml
