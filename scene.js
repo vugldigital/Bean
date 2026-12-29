@@ -69,9 +69,10 @@ gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.usePr
 /* textuur: boven de kop, linksonder het bord, rechtsonder kopjes en armen */
 await document.fonts.load('800 60px Grenze').catch(()=>{});
 const tx=document.createElement('canvas');tx.width=tx.height=2048;const c=tx.getContext('2d',{willReadFrequently:true}),cache={};
+/* zonder tekst in het hart: de spreuk staat al groot op het bord */
 const teken1=async(id,x,y,w,hh)=>{
  if(!cache[id]){const s=document.getElementById(id),vb=s.getAttribute('viewBox'),v=vb.split(' '),im=new Image();
-  im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${v[2]*3}" height="${v[3]*3}" viewBox="${vb}">${s.innerHTML}</svg>`);await im.decode();cache[id]=im}
+  im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${v[2]*3}" height="${v[3]*3}" viewBox="${vb}">${s.innerHTML.replace(/<text.*?<\/text>/g,'')}</svg>`);await im.decode();cache[id]=im}
  c.drawImage(cache[id],x-w/2,y-hh/2,w,hh)};
 try{
  await teken1('lotus',1024,400,262,350);
