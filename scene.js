@@ -118,6 +118,9 @@ const maat=new ResizeObserver(ga);maat.observe(cv);
 cv.addEventListener('pointerdown',e=>{sleept=true;px=e.clientX;cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!sleept)return;naar=.62*Math.tanh((e.clientX-px)/Math.min(cv.clientWidth,cv.clientHeight)*3);ga()});
 for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{sleept=false;naar=0;ga()});
+/* bord.js geeft hier het bord van de bezoeker door */
+self.octopusBord=o=>{c.clearRect(0,1024,1024,1024);c.drawImage(o,0,1024,1024,1024);const d=c.getImageData(0,1024,1024,1024),a=d.data;for(let i=0;i<a.length;i+=4)a[i+3]*=1-a[i]/255;c.putImageData(d,0,1024);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tx);gl.generateMipmap(gl.TEXTURE_2D);ga()};
 knop.addEventListener('click',()=>{wil=1-wil;box.classList.toggle('uit',!wil);knop.textContent=wil?'Licht uit':'Licht aan';ga()});
 ga();
 }

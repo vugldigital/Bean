@@ -34,7 +34,8 @@ h1{font-size:clamp(84px,12.2vw,190px);line-height:.74;margin:.12em 0 .26em -.03e
 .bij{font:400 clamp(24px,3.2vw,42px)/1.1 Marker,cursive;transform:rotate(-3deg);transform-origin:left;margin:-.3em 0 .7em;overflow-wrap:anywhere}
 .bij:empty{display:none}
 .rol{font-size:clamp(19px,1.9vw,23px);line-height:1.38;max-width:29ch}
-.tekst .btn{margin-top:26px}
+.rij{display:flex;flex-wrap:wrap;gap:12px}
+.tekst .rij{margin-top:26px}
 .klei{position:absolute;z-index:2;right:0;top:0;bottom:0;width:54%;container-type:size}
 .gloed{position:absolute;left:calc(50% + 29cqmin);top:calc(50% - 31cqmin);width:110cqmin;height:110cqmin;margin:-55cqmin;background:radial-gradient(closest-side,#ffd59a66,#ffc27d1f 38%,#0f0d0d00);transition:opacity .4s}
 .uit .gloed{opacity:0}
@@ -56,6 +57,29 @@ figure::after{bottom:-10px;right:-9%;transform:rotate(-28deg)}
 .over p+p{margin-top:1em}
 .over p{font-size:20px}
 
+.maak{z-index:5;background:var(--bot)}
+.maak .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px clamp(32px,6vw,84px);align-items:center}
+.maak h2{margin-bottom:.28em}
+.maak .btn{background:none;color:var(--zwart);border-color:var(--zwart)}
+.maak .btn:hover,.maak .btn.vol{background:var(--zwart);color:var(--bot)}
+.maak .btn.vol:hover{background:none;color:var(--zwart)}
+.maak .btn:disabled{opacity:.35;pointer-events:none}
+[hidden]{display:none!important}
+.plank{position:relative}
+.plank canvas{display:block;width:100%;height:auto;aspect-ratio:1;cursor:copy;touch-action:pan-y;border-radius:50%}
+.plank canvas.kwasten{touch-action:none;cursor:crosshair}
+#leeg{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(24px,3vw,36px)/1.1 Marker,cursive;pointer-events:none;transform:rotate(-4deg);max-width:none}
+.doos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.doos button{padding:8px;border:2px solid transparent;background:#fff;cursor:pointer}
+.doos button:hover{border-color:#8a837b}
+.doos button[aria-pressed=true]{border-color:var(--zwart);box-shadow:inset 0 0 0 2px var(--zwart)}
+.doos svg{display:block;width:100%;height:clamp(64px,7vw,92px)}
+.maat{display:flex;align-items:center;gap:16px;margin:18px 0;font-weight:700}
+.maat input{flex:1;height:44px;accent-color:var(--zwart)}
+.opslaan{margin-top:26px;padding-top:22px;border-top:4px solid var(--zwart)}
+.vraag{font:400 clamp(22px,2.5vw,31px)/1.2 Marker,cursive;margin-bottom:16px}
+#status:not(:empty){margin:14px 0;font-weight:600}
+
 /* setlist */
 .set{z-index:4;overflow-x:clip;background:var(--zwart);padding-top:clamp(70px,9vw,130px)}
 .blad{position:relative;max-width:980px;margin:auto;background:var(--bot);padding:clamp(44px,6vw,76px) clamp(20px,6vw,80px) clamp(36px,5vw,64px);transform:rotate(-1.1deg)}
@@ -74,7 +98,7 @@ figure::after{bottom:-10px;right:-9%;transform:rotate(-28deg)}
 
 .kort{font-size:clamp(20px,2.2vw,26px);line-height:1.4}
 footer{background:var(--zwart);color:var(--bot)}
-footer.band{padding-top:clamp(20px,3vw,40px)}
+footer.band{z-index:6}
 footer .in{position:relative}
 .slot{position:absolute;right:0;bottom:0;width:clamp(150px,18vw,240px);height:auto;padding:14px;background:var(--bot);transform:rotate(4deg)}
 footer .datum{font-size:16px;font-weight:600;margin:34px 0 0}
@@ -88,7 +112,8 @@ footer .btn{margin:0 12px 12px 0}
 h1{font-size:clamp(76px,25.5vw,190px)}
 .klei{position:relative;width:auto;margin:-6px -20px 0;height:min(104vw,620px)}
 .draai{position:relative;right:auto;bottom:auto;display:flex;margin:0 auto calc(6vw + 44px)}
-.over .in{grid-template-columns:minmax(0,1fr)}
+.over .in,.maak .in{grid-template-columns:minmax(0,1fr)}
+.plank{order:0;margin:0 -6px}
 .slot{position:static;display:block;width:190px;margin:34px 0 0}
 figure{max-width:430px;margin:14px auto}
 }
@@ -104,7 +129,7 @@ figure{max-width:430px;margin:14px auto}
 <h1>Jessie van&nbsp;Vugt</h1>
 <p class="bij" id="bij"></p>
 <p class="rol">Marketing, communicatie, projecten en events met maatschappelijke impact.</p>
-<a class="btn" href="#contact">Kennismaken</a>
+<div class="rij"><a class="btn" href="#contact">Kennismaken</a><a class="btn lijn" href="#maak">Maak een bord</a></div>
 </div>
 <div class="klei" id="klei"><i class="gloed"></i><img src="octopus.webp" width="1000" height="1000" alt="Witte keramieken octopus met zwarte tattoos en dichte ogen. De armen houden een bord met de tekst Alles komt goed, twee kopjes en een brandende lamp vast" fetchpriority="high"><canvas id="beeld" aria-hidden="true"></canvas></div>
 <button class="btn lijn draai" id="licht" type="button">Licht uit</button>
@@ -129,9 +154,18 @@ figure{max-width:430px;margin:14px auto}
 <div class="eerder"><h3>Eerder bij</h3><p><a href="https://x-ingredient.nl/"><b>X-Ingredient</b></a>, projectmanager</p><p><a href="https://www.werkenbijeg.com/"><b>EG Group</b></a>, marketingcoördinator</p><p><b>ETG-Bliek</b>, marketing en communicatie</p><p><a href="https://www.013.nl/"><b>Poppodium 013</b></a>, boxoffice</p></div>
 </div></section>
 
+<section class="band maak" id="maak"><svg class="kwast" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true"><path fill="#f4efe6" d="%%K1%%"/></svg><div class="in">
+<div class="plank"><canvas id="bord" width="1080" height="1080" tabindex="0" role="img" aria-label="Jouw bord. Kies een tattoo en tik op het bord"></canvas><p id="leeg">Tik op het bord</p></div>
+<div><h2>Maak een bord</h2>
+<div class="doos" id="doos" role="group" aria-label="Kies een tattoo of de kwast"><button type="button" data-id="pioen" aria-pressed="true" aria-label="Pioenroos"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#pioen"/></svg></button><button type="button" data-id="lotus" aria-pressed="false" aria-label="Lotus"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#lotus"/></svg></button><button type="button" data-id="vogel" aria-pressed="false" aria-label="Vogelschedel"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#vogel"/></svg></button><button type="button" data-id="veer" aria-pressed="false" aria-label="Bladeren"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#veer"/></svg></button><button type="button" data-id="schedel" aria-pressed="false" aria-label="Schedel"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#schedel"/></svg></button><button type="button" data-id="boom" aria-pressed="false" aria-label="Boom"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#boom"/></svg></button><button type="button" data-id="vaasje" aria-pressed="false" aria-label="Vaasje"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#vaasje"/></svg></button><button type="button" data-id="kwast" aria-pressed="false" aria-label="Kwast"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M150 12c16-8 30 6 22 22l-62 100-30-22z" fill="#111"/><path d="M74 118l32 24-8 14-36-26z" fill="#fff" stroke="#111" stroke-width="7"/><path d="M58 136l36 26c-4 34-34 60-74 62 14-22 10-66 38-88z" fill="#111"/></svg></button></div>
+<label class="maat" for="maat">Grootte<input type="range" id="maat" min="30" max="130" value="80"></label>
+<div class="rij"><button class="btn" id="terug" type="button" disabled>Stap terug</button><button class="btn" id="nieuw" type="button" disabled>Opnieuw</button></div>
+<div class="opslaan"><p class="vraag">Jouw kunstwerk opslaan? Stuur me een DM.</p>
+<button class="btn vol" id="stuur" type="button" hidden>Neem mijn bord mee</button><p id="status" role="status"></p><a class="btn vol" id="open" href="%%LINKEDIN%%" target="_blank" rel="noopener" hidden>Open LinkedIn</a></div></div>
+</div></section>
 </main>
 
-<footer class="band" id="contact"><div class="in">
+<footer class="band" id="contact"><svg class="kwast" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true"><path fill="#0f0d0d" d="%%K3%%"/></svg><div class="in">
 <h2>Zullen we kennis&shy;maken?</h2>
 <p class="kort">Jessie van Vugt uit Geertruidenberg heeft ruim vijf jaar ervaring in marketing, communicatie, projecten en events, en studeerde aan Fontys Academy for the Creative Economy. Beschikbaar vanaf 1 februari 2027 in de regio Breda, Oosterhout en Waalwijk.</p>
 <div>%%CONTACT%%</div>
@@ -145,7 +179,8 @@ figure{max-width:430px;margin:14px auto}
 const b=(new URLSearchParams(location.search).get('bij')||'').trim().slice(0,40);
 if(b)document.getElementById('bij').textContent='voor '+b;
 }
-%%SCENE%%</script>
+%%SCENE%%
+%%BORD%%</script>
 %%END%%
 </body>
 </html>

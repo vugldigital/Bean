@@ -41,13 +41,13 @@ HEAD = f'''<meta name="description" content="{DESC}">
 <meta property="og:url" content="{DOMEIN}/"><meta property="og:image" content="{DOMEIN}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'''
-PRE = '<meta name="claude:search" content="Persoonlijk online visitekaartje in het Nederlands van Jessie van Vugt. Zwarte pagina met een getatoeëerde keramieken octopus die een bord, kopjes en een lamp vasthoudt, met het thema Alles komt goed, werk met links, beschikbaarheid en contact. Ook wel: portfolio, online cv, sollicitatiepagina.">'
+PRE = '<meta name="claude:search" content="Persoonlijk online visitekaartje in het Nederlands van Jessie van Vugt. Zwarte pagina met een getatoeëerde keramieken octopus die een bord, kopjes en een lamp vasthoudt, met het thema Alles komt goed, een bord dat bezoekers zelf beschilderen, werk met links, beschikbaarheid en contact. Ook wel: portfolio, online cv, sollicitatiepagina.">'
 li = LINKEDIN or "https://www.linkedin.com/search/results/people/?keywords=Jessie%20van%20Vugt"
 contact = (f'<a class="btn" href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else '') + f'<a class="btn" href="{li}" rel="me">Stuur me een bericht op LinkedIn</a>'
 
 def make(out, title, head, end):
     h = (R / "template.html").read_text()
-    for k, v in dict(TITLE=title, HEAD=head, SCENE=(R / 'scene.js').read_text(), SYMBOLS=(R / 'symbols.svg.txt').read_text(), K2=kwast(11), K3=kwast(8), CONTACT=contact, END=end).items():
+    for k, v in dict(TITLE=title, HEAD=head, SCENE=(R / 'scene.js').read_text(), BORD=(R / 'bord.js').read_text(), LINKEDIN=li, K1=kwast(3), SYMBOLS=(R / 'symbols.svg.txt').read_text(), K2=kwast(11), K3=kwast(8), CONTACT=contact, END=end).items():
         h = h.replace(f'%%{k}%%', v)
     assert '%%' not in h
     out.write_text(h)
