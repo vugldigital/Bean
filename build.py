@@ -40,10 +40,10 @@ HEAD = f'''<meta name="description" content="{DESC}">
 <meta name="theme-color" content="#0f0d0d">
 <meta property="og:type" content="profile"><meta property="og:locale" content="nl_NL">
 <meta property="og:title" content="Jessie van Vugt: alles komt goed"><meta property="og:description" content="{DEEL}"><meta property="og:site_name" content="Jessie van Vugt">
-<meta property="og:url" content="{DOMEIN}/"><meta property="og:image" content="{DOMEIN}/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Jessie van Vugt, met een getatoeëerde keramieken octopus die een bord met Alles komt goed vasthoudt">
+<meta property="og:url" content="{DOMEIN}/"><meta property="og:image" content="{DOMEIN}/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Portret van Jessie van Vugt op een polaroid, met haar groene keramieken octopus ervoor">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Jessie van Vugt: alles komt goed"><meta name="twitter:description" content="{DEEL}"><meta name="twitter:image" content="{DOMEIN}/og.jpg">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'''
-PRE = '<meta name="claude:search" content="Persoonlijk online visitekaartje in het Nederlands van Jessie van Vugt. Zwarte pagina met een getatoeëerde keramieken octopus die een bord, kopjes en een lamp vasthoudt, met het thema Alles komt goed, een bord dat bezoekers zelf kleien en beschilderen, werk met links, beschikbaarheid en contact. Ook wel: portfolio, online cv, sollicitatiepagina.">'
+PRE = '<meta name="claude:search" content="Persoonlijk online visitekaartje in het Nederlands van Jessie van Vugt. Zwarte pagina met haar eigen keramiek in 3D, het thema Alles komt goed, een lamp die bezoekers zelf kleien en glazuren, werk met links, beschikbaarheid en contact. Ook wel: portfolio, online cv, sollicitatiepagina.">'
 li = LINKEDIN or "https://www.linkedin.com/search/results/people/?keywords=Jessie%20van%20Vugt"
 contact = (f'<a class="btn" href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else '') + f'<a class="btn" href="{li}" rel="me">Stuur me een bericht op LinkedIn</a>'
 
@@ -96,7 +96,7 @@ NAAM = json.dumps([naamdata('JESSIE'), naamdata('VAN VUGT', 49)], separators=(',
 def make(out, title, head, end, speler='true'):
     h = (R / "template.html").read_text()
     if not LIJST: h = re.sub(r'<div class="luister".*?</a></div>|\{\n/\* De Spotify-speler.*?\n\}\n', '', h, flags=re.S)
-    for k, v in dict(LIJNEN, TITLE=title, HEAD=head, SCENE=(R / 'scene.js').read_text(), BORD=(R / 'bord.js').read_text(), LINKEDIN=li, NAAM=(R / 'naam.js').read_text(), NAAMDATA=NAAM, LIJST=LIJST, SPELER=speler, K1=kwast(3), SYMBOLS=(R / 'symbols.svg.txt').read_text(), K2=kwast(11), K3=kwast(8), CONTACT=contact, END=end).items():
+    for k, v in dict(LIJNEN, TITLE=title, HEAD=head, SCENE=(R / 'scene.js').read_text(), LAMP=(R / 'lamp.js').read_text(), LINKEDIN=li, NAAM=(R / 'naam.js').read_text(), NAAMDATA=NAAM, LIJST=LIJST, SPELER=speler, K1=kwast(3), SYMBOLS=(R / 'symbols.svg.txt').read_text(), K2=kwast(11), K3=kwast(8), CONTACT=contact, END=end).items():
         h = h.replace(f'%%{k}%%', v)
     assert '%%' not in h
     h = re.sub(r'<a (?![^>]*target=)(?=[^>]*href="https?:)', '<a target="_blank" rel="noopener" ', h)   # links naar buiten: altijd een nieuw tabblad
@@ -113,9 +113,11 @@ def slot(pad):
 S = R / "site"
 make(S / "index.html", SEO_TITLE, HEAD, '')
 slot(S / "index.html")
-make(R / "preview.html", "Jessie van Vugt", PRE, '', 'false')   # de voorvertoning laat geen Spotify-speler toe, daar is het een gewone link
+import base64
+b64 = lambda n: base64.b64encode((S / n).read_bytes()).decode()
+make(R / "preview.html", "Jessie van Vugt", PRE + f'<script>self.KERAMIEK="{b64("keramiek.bin")}";self.GLAZUUR="data:image/webp;base64,{b64("keramiek.webp")}"</script>', '', 'false')   # de voorvertoning laat geen Spotify-speler toe, daar is het een gewone link
 BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Claude-SearchBot", "Claude-User", "ClaudeBot", "Google-Extended"]
 (S / "robots.txt").write_text("User-agent: *\nAllow: /\n\n# AI-zoekmachines zijn welkom\n" + "".join(f"User-agent: {x}\n" for x in BOTS) + f"Allow: /\n\nSitemap: {DOMEIN}/sitemap.xml\n")
-(S / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url><loc>{DOMEIN}/</loc><lastmod>2026-12-29</lastmod>{"".join(f"<image:image><image:loc>{DOMEIN}/{b}</image:loc></image:image>" for b in ("jessie-van-vugt.jpg", "jessie-van-vugt-druk.webp", "jessie-polaroid.webp", "octopus.webp"))}</url></urlset>\n')
+(S / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url><loc>{DOMEIN}/</loc><lastmod>2026-12-29</lastmod>{"".join(f"<image:image><image:loc>{DOMEIN}/{b}</image:loc></image:image>" for b in ("jessie-van-vugt.jpg", "jessie-van-vugt-druk.webp", "jessie-polaroid.webp", "keramiek-octopus.webp", "keramiek-tegel.webp", "keramiek-controller.webp", "keramiek-lijst.webp", "keramiek-schaal.webp"))}</url></urlset>\n')
 (S / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0f0d0d"/><path d="M32 55C16 43 8 34 8 23c0-14 19-17 24-4 5-13 24-10 24 4 0 11-8 20-24 32z" fill="#f4efe6"/></svg>')
 print(len(SEO_TITLE), len(DESC), (S / "index.html").stat().st_size)
