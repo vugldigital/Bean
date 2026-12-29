@@ -25,7 +25,7 @@ DESC = "Jessie van Vugt is vanaf 1 februari 2027 beschikbaar voor marketing, com
 DEEL = "Marketing, communicatie, projecten en events. Beschikbaar vanaf 1 februari 2027, regio Breda. Klei met mij."   # tekst bij delen op LinkedIn en WhatsApp
 person_ld = {"@type": "Person", "@id": DOMEIN + "/#jessie", "name": "Jessie van Vugt", "givenName": "Jessie", "familyName": "van Vugt", "url": DOMEIN + "/",
   "description": DESC, "knowsLanguage": "nl",
-  "image": [DOMEIN + "/jessie-van-vugt.jpg", DOMEIN + "/jessie-van-vugt-lacht.webp", DOMEIN + "/jessie-op-de-brug.webp"], "jobTitle": "Marketing, communicatie, projecten en events",
+  "image": [DOMEIN + "/jessie-van-vugt.jpg", DOMEIN + "/jessie-polaroid.webp", DOMEIN + "/jessie-op-de-brug.webp"], "jobTitle": "Marketing, communicatie, projecten en events",
   "knowsAbout": ["Marketing", "Communicatie", "Projectcoördinatie", "Evenementen organiseren", "Maatschappelijke impact", "Keramiek", "Schilderen"],
   "seeks": {"@type": "Demand", "name": "Baan in marketing, communicatie, projecten of events met maatschappelijke impact", "availabilityStarts": "2027-02-01",
     "areaServed": [{"@type": "City", "name": n} for n in ("Breda", "Oosterhout", "Waalwijk")]},
@@ -107,6 +107,6 @@ make(S / "index.html", SEO_TITLE, HEAD, '')
 make(R / "preview.html", "Jessie van Vugt", PRE, '', 'false')   # de voorvertoning laat geen Spotify-speler toe, daar is het een gewone link
 BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Claude-SearchBot", "Claude-User", "ClaudeBot", "Google-Extended"]
 (S / "robots.txt").write_text("User-agent: *\nAllow: /\n\n# AI-zoekmachines zijn welkom\n" + "".join(f"User-agent: {x}\n" for x in BOTS) + f"Allow: /\n\nSitemap: {DOMEIN}/sitemap.xml\n")
-(S / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url><loc>{DOMEIN}/</loc><lastmod>2026-12-29</lastmod>{"".join(f"<image:image><image:loc>{DOMEIN}/{b}</image:loc></image:image>" for b in ("jessie-van-vugt.jpg", "jessie-van-vugt-druk.webp", "jessie-van-vugt-lacht.webp", "jessie-op-de-brug.webp", "octopus.webp"))}</url></urlset>\n')
+(S / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url><loc>{DOMEIN}/</loc><lastmod>2026-12-29</lastmod>{"".join(f"<image:image><image:loc>{DOMEIN}/{b}</image:loc></image:image>" for b in ("jessie-van-vugt.jpg", "jessie-van-vugt-druk.webp", "jessie-polaroid.webp", "jessie-op-de-brug.webp", "octopus.webp"))}</url></urlset>\n')
 (S / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0f0d0d"/><path d="M32 55C16 43 8 34 8 23c0-14 19-17 24-4 5-13 24-10 24 4 0 11-8 20-24 32z" fill="#f4efe6"/></svg>')
 print(len(SEO_TITLE), len(DESC), (S / "index.html").stat().st_size)
