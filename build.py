@@ -21,13 +21,13 @@ def kwast(seed):
     return d + 'L1440 84z'
 
 SEO_TITLE = "Jessie van Vugt | Marketing, communicatie en events regio Breda"
-DESC = "Jessie van Vugt is vanaf 1 februari 2027 beschikbaar voor marketing, communicatie, projecten en events in de regio Breda, Oosterhout en Waalwijk."
+DESC = "Jessie van Vugt zoekt vanaf 1 februari 2027 een baan in marketing, communicatie, projecten of events in de regio Breda, Oosterhout en Waalwijk."
 DEEL = "Marketing, communicatie, projecten en events. Beschikbaar vanaf 1 februari 2027, regio Breda. Klei met mij."   # tekst bij delen op LinkedIn en WhatsApp
 person_ld = {"@type": "Person", "@id": DOMEIN + "/#jessie", "name": "Jessie van Vugt", "givenName": "Jessie", "familyName": "van Vugt", "url": DOMEIN + "/",
   "description": DESC, "knowsLanguage": "nl",
   "image": [DOMEIN + "/jessie-van-vugt.jpg", DOMEIN + "/jessie-polaroid.webp", DOMEIN + "/jessie-op-de-brug.webp"], "jobTitle": "Marketing, communicatie, projecten en events",
   "knowsAbout": ["Marketing", "Communicatie", "Projectcoördinatie", "Evenementen organiseren", "Maatschappelijke impact", "Keramiek", "Schilderen"],
-  "seeks": {"@type": "Demand", "name": "Baan in marketing, communicatie, projecten of events met maatschappelijke impact", "availabilityStarts": "2027-02-01",
+  "seeks": {"@type": "Demand", "name": "Op zoek naar een nieuwe baan in marketing, communicatie, projecten of events met maatschappelijke impact", "availabilityStarts": "2027-02-01",
     "areaServed": [{"@type": "City", "name": n} for n in ("Breda", "Oosterhout", "Waalwijk")]},
   "homeLocation": {"@type": "Place", "name": "Geertruidenberg, Noord-Brabant"},
   "alumniOf": {"@type": "CollegeOrUniversity", "name": "Fontys Academy for the Creative Economy"}}

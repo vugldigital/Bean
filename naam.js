@@ -8,11 +8,11 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  /* de huid: brede trage golven, plus een deuk waar iemand trekt */
  const teken=T=>{const t=T/1000;for(const l of lijnen){let d='';
   const q=(X,Y)=>{const x=X/1000*l.k,y=Y/1000*l.k+l.o,r=Math.exp(-((x-gx)**2+(y-gy)**2)*3.2),
-   u=.026*Math.sin(y*3.1+t*.95)+.015*Math.sin(x*2.2-t*.7+y*1.7)+dx*r,v=.026*Math.sin(x*2.5+t*.8)+.012*Math.sin(x*5.1-t*1.15+y*2)+dy*r;
+   u=.012*Math.sin(y*3.1+t*.6)+.007*Math.sin(x*2.2-t*.45+y*1.7)+dx*r,v=.012*Math.sin(x*2.5+t*.5)+.005*Math.sin(x*4.2-t*.7+y*2)+dy*r;
    return ((x+u)/l.k*1000).toFixed(1)+' '+((y+v-l.o)/l.k*1000).toFixed(1)};
   for(const c of l.c){d+='M'+q(c[0],c[1]);for(let i=2;i<c.length;i+=4)d+='Q'+q(c[i],c[i+1])+' '+q(c[i+2],c[i+3]);d+='Z'}l.p.setAttribute('d',d)}};
- const lus=T=>{if(!aan)return;const dt=Math.min(.033,(T-oud)/1000);oud=T;vx+=(-90*dx-7*vx)*dt;vy+=(-90*dy-7*vy)*dt;dx+=vx*dt;dy+=vy*dt;teken(T);requestAnimationFrame(lus)};
- const trek=e=>{const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/em,y=(e.clientY-r.top)/em-.77;if(lx!==null){const k=(a,b)=>Math.max(-.17,Math.min(.17,a+b*.55));gx+=(x-gx)*.4;gy+=(y-gy)*.4;dx=k(dx,x-lx);dy=k(dy,y-ly)}else{gx=x;gy=y}lx=x;ly=y};
+ const lus=T=>{if(!aan)return;const dt=Math.min(.033,(T-oud)/1000);oud=T;vx+=(-60*dx-16*vx)*dt;vy+=(-60*dy-16*vy)*dt;dx+=vx*dt;dy+=vy*dt;teken(T);requestAnimationFrame(lus)};
+ const trek=e=>{const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/em,y=(e.clientY-r.top)/em-.77;if(lx!==null){const k=(a,b)=>Math.max(-.035,Math.min(.035,a+b*.12));gx+=(x-gx)*.4;gy+=(y-gy)*.4;dx=k(dx,x-lx);dy=k(dy,y-ly)}else{gx=x;gy=y}lx=x;ly=y};
  const los=()=>{lx=ly=null};
  const begin=async()=>{await document.fonts.load('60px "Zacht Tattoo"').catch(()=>{});for(const l of lijnen)l.el.append(l.s);const maat=()=>{em=parseFloat(getComputedStyle(h.children[0]).fontSize)};maat();addEventListener('resize',maat);teken(performance.now());h.classList.add('huid');
   h.addEventListener('pointermove',trek);h.addEventListener('pointerleave',los);h.addEventListener('pointercancel',los);
