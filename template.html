@@ -98,7 +98,7 @@ figure::after{bottom:-10px;right:-9%;transform:rotate(-28deg)}
 .luister iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}
 .luister p{margin-top:8px;font-size:var(--t-label)}
 
-.maak{z-index:5;background:var(--bot)}
+.maak{overflow-anchor:none;z-index:5;background:var(--bot)}
 .maak .in{display:grid;grid-template:"p k" auto "p d" auto/minmax(0,1.15fr) minmax(0,1fr);gap:0 clamp(32px,6vw,84px)}
 .plank{grid-area:p;align-self:center}.kop{grid-area:k;align-self:end}.doen{grid-area:d}
 .maak h2{margin-bottom:.28em}
@@ -249,6 +249,12 @@ figure{max-width:430px;margin:14px auto}
 @media(prefers-reduced-motion:reduce){.dm{animation:none}}
 .maak:has(.dm:not([hidden])){z-index:30}
 @media(max-width:560px){.slag{display:block}.hole{width:100px;margin:14px auto 44px}.hole span{font-size:19px}}
+/* op een telefoon blijft de lamp in beeld terwijl je eronder kiest en scrolt */
+@media(max-width:820px){.stappen{scroll-margin-top:14px}
+.maak:not([data-stap="2"]) .plank{position:sticky;top:0;z-index:4;max-width:none;margin-inline:calc(-1*max(5vw,20px));padding-bottom:12px;background:var(--bot);transition:background-color .5s}.maak.aan:not([data-stap="2"]) .plank{background:var(--zwart)}
+.maak:not([data-stap="2"]) #lamp{width:min(100% - 40px,46svh);margin-inline:auto}
+.maak:not([data-stap="2"]) .doen :is(button,input){scroll-margin:calc(46svh + 80px) 0 16px}
+#leeg{margin-top:-14px;font-size:20px}#leeg svg{width:170px}}
 @media(max-width:820px){footer .btn{margin-right:0;padding-inline:16px;white-space:nowrap}}
 @media(min-width:560px) and (max-width:820px){.octopus .kaartje-bij{right:38vw}}
 </style>
