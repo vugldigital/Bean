@@ -239,6 +239,8 @@ $('stuur').addEventListener('click',async()=>{const st=$('status'),wie=keur();st
  if(!tekst){try{const u=URL.createObjectURL(await belofte),a=document.createElement('a');a.href=u;a.download=bestand;a.click();setTimeout(()=>URL.revokeObjectURL(u),9e3);tekst='Je lamp staat bij je downloads. Lukt dat niet? Maak dan een screenshot.'}catch{tekst='Maak een screenshot van je lamp en stuur die mee.'}}
  st.textContent=tekst;$('dm').hidden=false;$('stuur').textContent='Nog een keer delen';$('open').focus({preventScroll:true})});
 leegmaken();toon();
+/* schaduw onder de lamp zodra hij bovenaan blijft staan en de rest eronderdoor schuift */
+const plank=cv.parentElement;new IntersectionObserver(e=>{const x=e[e.length-1];plank.classList.toggle('zweeft',x.boundingClientRect.top<1&&x.boundingClientRect.bottom>0)},{rootMargin:'-1px 0px 0px',threshold:[0,.5,.9,1]}).observe(plank);
 /* pas opbouwen als dit deel bijna in beeld komt */
 const kijk=new IntersectionObserver(async e=>{if(!e.some(x=>x.isIntersecting))return;kijk.disconnect();if(!start()){$('leeg').textContent='Kleien werkt niet in deze browser';return}await herstel();toon();ga();if(gebakken){self.lampKlaar=model();self.heldLamp?.(self.lampKlaar)};new ResizeObserver(ga).observe(cv)},{rootMargin:'600px'});kijk.observe(cv);
 }
