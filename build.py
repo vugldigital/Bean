@@ -7,6 +7,12 @@ LIJST = "https://open.spotify.com/track/6YV41nvBKsBGBkrl5U7QYm"   # nummer of op
 # -------------------------------------------
 R = pathlib.Path(__file__).parent
 
+# de datum van de laatste update: vanzelf de dag waarop de site gebouwd wordt (tekst, sitemap en zoekmachinegegevens)
+from datetime import datetime
+from zoneinfo import ZoneInfo
+_nu = datetime.now(ZoneInfo("Europe/Amsterdam")); VANDAAG = _nu.strftime("%Y-%m-%d")
+VANDAAG_TEKST = f"{_nu.day} {'januari februari maart april mei juni juli augustus september oktober november december'.split()[_nu.month - 1]} {_nu.year}"
+
 def kwast(seed):
     """Droge kwaststreek: ongelijke haren langs de bovenrand."""
     r = random.Random(seed); x = 0.0; h = 34; doel = 30; d = 'M0 84'
@@ -96,7 +102,7 @@ NAAM = json.dumps([naamdata('JESSIE'), naamdata('VAN VUGT', 49)], separators=(',
 def make(out, title, head, end, speler='true'):
     h = (R / "template.html").read_text()
     if not LIJST: h = re.sub(r'<div class="luister".*?</a></div>|\{\n/\* De Spotify-speler.*?\n\}\n', '', h, flags=re.S)
-    for k, v in dict(LIJNEN, TITLE=title, HEAD=head, SCENE=(R / 'scene.js').read_text(), BAL=(R / 'bal.js').read_text(), LAMP=(R / 'lamp.js').read_text(), LINKEDIN=li, NAAM=(R / 'naam.js').read_text(), NAAMDATA=NAAM, LIJST=LIJST, SPELER=speler, K1=kwast(3), SYMBOLS=(R / 'symbols.svg.txt').read_text(), K2=kwast(11), K3=kwast(8), CONTACT=contact, END=end).items():
+    for k, v in dict(LIJNEN, TITLE=title, HEAD=head, SCENE=(R / 'scene.js').read_text(), BAL=(R / 'bal.js').read_text(), LAMP=(R / 'lamp.js').read_text(), LINKEDIN=li, NAAM=(R / 'naam.js').read_text(), NAAMDATA=NAAM, LIJST=LIJST, SPELER=speler, K1=kwast(3), SYMBOLS=(R / 'symbols.svg.txt').read_text(), K2=kwast(11), K3=kwast(8), VANDAAG=VANDAAG, VANDAAG_TEKST=VANDAAG_TEKST, CONTACT=contact, END=end).items():
         h = h.replace(f'%%{k}%%', v)
     assert '%%' not in h
     h = re.sub(r'<a (?![^>]*target=)(?=[^>]*href="https?:)', '<a target="_blank" rel="noopener" ', h)   # links naar buiten: altijd een nieuw tabblad
@@ -131,6 +137,6 @@ b64 = lambda n: base64.b64encode((S / n).read_bytes()).decode()
 make(R / "preview.html", "Jessie van Vugt", PRE + f'<script>self.KERAMIEK="{b64("keramiek.bin")}";self.GLAZUUR="data:image/webp;base64,{b64("keramiek.webp")}"</script>', '', 'false')   # de voorvertoning laat geen Spotify-speler toe, daar is het een gewone link
 BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Claude-SearchBot", "Claude-User", "ClaudeBot", "Google-Extended"]
 (S / "robots.txt").write_text("User-agent: *\nAllow: /\n\n# AI-zoekmachines zijn welkom\n" + "".join(f"User-agent: {x}\n" for x in BOTS) + f"Allow: /\n\nSitemap: {DOMEIN}/sitemap.xml\n")
-(S / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url><loc>{DOMEIN}/</loc><lastmod>2026-12-29</lastmod>{"".join(f"<image:image><image:loc>{DOMEIN}/{b}</image:loc></image:image>" for b in ("jessie-van-vugt.jpg", "jessie-van-vugt-druk.webp", "jessie-polaroid.webp", "keramiek-octopus.webp", "keramiek-tegel.webp", "keramiek-controller.webp", "keramiek-lijst.webp", "keramiek-schaal.webp"))}</url><url><loc>{DOMEIN}/keramiekles</loc><lastmod>2026-12-29</lastmod></url></urlset>\n')
+(S / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url><loc>{DOMEIN}/</loc><lastmod>{VANDAAG}</lastmod>{"".join(f"<image:image><image:loc>{DOMEIN}/{b}</image:loc></image:image>" for b in ("jessie-van-vugt.jpg", "jessie-van-vugt-druk.webp", "jessie-polaroid.webp", "keramiek-octopus.webp", "keramiek-tegel.webp", "keramiek-controller.webp", "keramiek-lijst.webp", "keramiek-schaal.webp"))}</url><url><loc>{DOMEIN}/keramiekles</loc><lastmod>{VANDAAG}</lastmod></url></urlset>\n')
 (S / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0f0d0d"/><path d="M32 55C16 43 8 34 8 23c0-14 19-17 24-4 5-13 24-10 24 4 0 11-8 20-24 32z" fill="#f4efe6"/></svg>')
 print(len(SEO_TITLE), len(DESC), (S / "index.html").stat().st_size)
