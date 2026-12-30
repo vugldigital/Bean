@@ -200,9 +200,13 @@ cv.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.
  else if(STUK.includes(gereed)){merk('stuk');stukken.push({id:gereed,op:h.op,m:+(.55+maat()*.9).toFixed(2)})}else if(gereed=='gat'){merk('glazuur');vlek(gat,...h.uv,.055+.11*maat(),0,1)}else{merk('vorm');const i=drie[h.op[0]]*3,q=Math.random()<.7?.18:-.12;if(gereed=='wiel')draaiVorm(h.P[1],q*.7,.2);else trekAan(h.P,[nor[i]*q,nor[i+1]*q,nor[i+2]*q],.14+.3*maat());glad()}bewaar()});
 
 /* na een stap staat de lamp altijd in beeld, ook op een telefoon waar de knop er ver onder zit */
-const inBeeld=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{const smal=matchMedia('(max-width:820px)').matches,x=smal?$('stappen'):cv,r=x.getBoundingClientRect();if(smal?r.top<0||cv.getBoundingClientRect().bottom>innerHeight:r.top<0||r.bottom>innerHeight)x.scrollIntoView({block:smal?'start':'center',behavior:stil?'auto':'smooth'})}));
+const blok=deel.querySelector('.in'),meet=()=>{deel.style.setProperty('--hoog',blok.offsetHeight+'px');deel.style.setProperty('--kop',Math.round(blok.getBoundingClientRect().top-$('stappen').getBoundingClientRect().top+10)+'px')};new ResizeObserver(meet).observe(blok);
+const inBeeld=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{meet();const gedrag=stil?'auto':'smooth',smal=matchMedia('(max-width:820px)').matches;
+ if(getComputedStyle(blok).position=='sticky'){const g=getComputedStyle(deel),a=deel.getBoundingClientRect().top+scrollY+parseFloat(g.paddingTop)-parseFloat(getComputedStyle(blok).top),b=a+innerHeight*.6;if(scrollY<a-2||scrollY>b)scrollTo({top:a+4,behavior:gedrag});return}
+ const x=smal?$('stappen'):cv,r=x.getBoundingClientRect();if(smal?r.top<0||cv.getBoundingClientRect().bottom>innerHeight:r.top<0||r.bottom>innerHeight)x.scrollIntoView({block:smal?'start':'center',behavior:gedrag})}));
 const naarStap=s=>{if(vuurT>0)return;deel.dataset.stap=s;vingers.clear();if(dip<1){dip=1;onder=basis;texVies=true}if(s==2){stap=2;stromen=[];if(gebakken){aan=true;deel.classList.add('aan')}else{vuurT=1900}toon();ga();inBeeld();return}if(s==1)gedraaid=false;stap=s;if(gebakken){aan=false;deel.classList.remove('aan')}gebakken=false;bak=0;bewaar();inBeeld()};
-$('verder').addEventListener('click',()=>naarStap(stap+1));
+/* een dubbele tik slaat geen stap over */
+let laatst=0;$('verder').addEventListener('click',e=>{if(e.timeStamp-laatst<600)return;laatst=e.timeStamp;naarStap(stap+1)});
 [...$('stappen').children].forEach((x,i)=>x.firstChild.addEventListener('click',()=>{if(i!=stap)naarStap(i)}));
 $('vormen').addEventListener('click',e=>{const k=e.target.closest('button');if(k){gereed=k.dataset.id;toon()}});
 $('kleurtjes').addEventListener('click',e=>{const k=e.target.closest('button');if(k){kleur=k.dataset.k;toon()}});
@@ -239,8 +243,6 @@ $('stuur').addEventListener('click',async()=>{const st=$('status'),wie=keur();st
  if(!tekst){try{const u=URL.createObjectURL(await belofte),a=document.createElement('a');a.href=u;a.download=bestand;a.click();setTimeout(()=>URL.revokeObjectURL(u),9e3);tekst='Je lamp staat bij je downloads. Lukt dat niet? Maak dan een screenshot.'}catch{tekst='Maak een screenshot van je lamp en stuur die mee.'}}
  st.textContent=tekst;$('dm').hidden=false;$('stuur').textContent='Nog een keer delen';$('open').focus({preventScroll:true})});
 leegmaken();toon();
-/* schaduw onder de lamp zodra hij bovenaan blijft staan en de rest eronderdoor schuift */
-const plank=cv.parentElement;new IntersectionObserver(e=>{const x=e[e.length-1];plank.classList.toggle('zweeft',x.boundingClientRect.top<1&&x.boundingClientRect.bottom>0)},{rootMargin:'-1px 0px 0px',threshold:[0,.5,.9,1]}).observe(plank);
 /* pas opbouwen als dit deel bijna in beeld komt */
 const kijk=new IntersectionObserver(async e=>{if(!e.some(x=>x.isIntersecting))return;kijk.disconnect();if(!start()){$('leeg').textContent='Kleien werkt niet in deze browser';return}await herstel();toon();ga();if(gebakken){self.lampKlaar=model();self.heldLamp?.(self.lampKlaar)};new ResizeObserver(ga).observe(cv)},{rootMargin:'600px'});kijk.observe(cv);
 }
