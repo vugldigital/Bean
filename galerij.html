@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%%TITLE%%</title>
+%%HEAD%%
+<link rel="preconnect" href="%%OPSLAG%%" crossorigin>
+<link rel="preload" href="fonts/zachttattoo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+%%BASIS%%
+body{background:var(--zwart);color:var(--bot)}
+main{padding:clamp(18px,2vw,30px) max(5vw,20px) clamp(70px,9vw,130px);max-width:1500px;margin:auto}
+.terug{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t-label)}
+.kop{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px;margin:clamp(12px,2vw,28px) 0 clamp(28px,4vw,60px)}
+h1{font-size:clamp(44px,8vw,120px)}
+.kop p{font-size:var(--t-intro);line-height:1.4;margin-top:14px;max-width:32ch}
+.btn.lijn{--r:var(--rb);color:var(--bot)}.btn.lijn:hover{--r:var(--rbv);color:var(--zwart)}
+#lampen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44%,250px),1fr));gap:clamp(26px,3.4vw,54px) clamp(10px,2vw,30px)}
+#lampen button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer;font:400 clamp(20px,1.9vw,27px)/1.2 Marker,cursive;-webkit-tap-highlight-color:transparent}
+#lampen button:focus-visible{outline:3px solid var(--bot);outline-offset:6px;border-radius:8px}
+.beeld{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:4px}
+.beeld i{position:absolute;inset:0;background-size:200% 100%;background-position:0 0}
+.beeld i+i{background-position:100% 0;opacity:0;transition:opacity .28s cubic-bezier(.16,1,.3,1)}
+[aria-pressed=true] .beeld i+i{opacity:1}
+.wie{display:block;margin-top:4px;overflow-wrap:anywhere;rotate:-2deg}
+li:nth-child(even) .wie{rotate:1.5deg}
+#stand{font-size:var(--t-intro);line-height:1.4;max-width:34ch}#stand:empty{display:none}
+.eind{display:flex;flex-wrap:wrap;gap:16px;margin-top:clamp(50px,7vw,100px)}
+.weg{margin-top:26px;font-size:var(--t-label);max-width:46ch}
+[hidden]{display:none!important}
+@media(max-width:560px){.eind .btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.beeld i+i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<a class="terug" href="./">Jessie van Vugt</a>
+<div class="kop"><div><h1>Jullie lampen</h1><p>Gemaakt door bezoekers van deze site. Tik op een lamp voor het licht.</p></div><button class="btn lijn" id="alles" type="button" aria-pressed="false" hidden>Alle lampen aan</button></div>
+<p id="stand" role="status">De lampen worden neergezet...</p>
+<ul id="lampen"></ul>
+<div class="eind"><a class="btn" href="%%LINKEDIN%%">Stuur Jessie een bericht</a><a class="btn lijn" href="./#maak">Maak zelf een lamp</a></div>
+<p class="weg">Staat jouw lamp hier en wil je hem weghalen? Stuur Jessie een bericht op LinkedIn.</p>
+<noscript><p class="weg">Voor deze galerij heb je JavaScript nodig.</p></noscript>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),OPSLAG='%%OPSLAG%%',rij=$('lampen'),knoppen=()=>[...rij.querySelectorAll('button')];
+const bij=()=>{const k=knoppen(),aan=k.length>0&&k.every(b=>b.getAttribute('aria-pressed')=='true');$('alles').setAttribute('aria-pressed',aan);$('alles').textContent=aan?'Alle lampen uit':'Alle lampen aan'};
+const maak=l=>{const li=document.createElement('li'),b=document.createElement('button'),v=document.createElement('span'),n=document.createElement('span');b.type='button';b.setAttribute('aria-pressed',false);b.setAttribute('aria-label',(l.naam||'Zonder naam')+', licht');v.className='beeld';v.dataset.id=l.id;v.append(document.createElement('i'),document.createElement('i'));n.className='wie';n.textContent=l.naam||'Zonder naam';b.append(v,n);li.append(b);b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true');bij()});return li};
+/* een afbeelding pas ophalen als de lamp bijna in beeld is */
+const kijk=new IntersectionObserver(r=>{for(const x of r)if(x.isIntersecting){kijk.unobserve(x.target);for(const i of x.target.children)i.style.backgroundImage=`url("${OPSLAG}/api/lamp?id=${x.target.dataset.id}")`}},{rootMargin:'500px'});
+$('alles').addEventListener('click',()=>{const aan=$('alles').getAttribute('aria-pressed')!='true';knoppen().forEach((b,i)=>setTimeout(()=>{b.setAttribute('aria-pressed',aan);bij()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:Math.min(i*70,1400)))});
+(async()=>{try{const r=await fetch(OPSLAG+'/api/lampen');if(!r.ok)throw 0;const lampen=(await r.json()).lampen.filter(l=>/^[0-9a-f]{32}$/.test(l.id));$('stand').textContent=lampen.length?'':'Hier staat nog niks. Maak jij de eerste lamp?';for(const l of lampen){const li=maak(l);rij.append(li);kijk.observe(li.querySelector('.beeld'))}$('alles').hidden=lampen.length<2}
+catch{$('stand').textContent='De lampen willen nu niet laden. Kom later nog eens kijken.'}})();
+}
+</script>
+</body>
+</html>

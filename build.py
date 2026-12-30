@@ -26,6 +26,9 @@ def kwast(seed):
         x += w
     return d + 'L1440 84z'
 
+# Waar de lampen van bezoekers bewaard worden (map opslag/, draait op Vercel). Leeg = geen knop, geen galerij, geen links ernaartoe.
+import os
+OPSLAG = os.environ.get('OPSLAG', '')
 SEO_TITLE = "Jessie van Vugt | Marketing, communicatie en events regio Breda"
 DESC = "Jessie van Vugt zoekt vanaf 1 februari 2027 een baan in marketing, communicatie, projecten of events in de regio Breda, Oosterhout en Waalwijk."
 DEEL = "Marketing, communicatie, projecten en events. Beschikbaar vanaf 1 februari 2027, regio Breda. Klei met mij."   # tekst bij delen op LinkedIn en WhatsApp
@@ -101,8 +104,11 @@ NAAM = json.dumps([naamdata('JESSIE'), naamdata('VAN VUGT', 49)], separators=(',
 
 def make(out, title, head, end, speler='true'):
     h = (R / "template.html").read_text()
+    lamp = (R / 'lamp.js').read_text(); mag = OPSLAG and speler == 'true'   # de voorvertoning mag niets versturen
+    if not mag: h = re.sub(r'<!--galerij-->.*?<!--/galerij-->', '', h, flags=re.S); h, lamp = (re.sub(r'/\*galerij.*?/\*einde galerij\*/\n?', '', x, flags=re.S) for x in (h, lamp))
+    h = re.sub('<!--/?galerij-->', '', h); lamp = lamp.replace('%%OPSLAG%%', OPSLAG)
     if not LIJST: h = re.sub(r'<div class="luister".*?</a></div>|\{\n/\* De Spotify-speler.*?\n\}\n', '', h, flags=re.S)
-    for k, v in dict(LIJNEN, TITLE=title, HEAD=head, SCENE=(R / 'scene.js').read_text(), BAL=(R / 'bal.js').read_text(), LAMP=(R / 'lamp.js').read_text(), LINKEDIN=li, NAAM=(R / 'naam.js').read_text(), NAAMDATA=NAAM, LIJST=LIJST, SPELER=speler, K1=kwast(3), SYMBOLS=(R / 'symbols.svg.txt').read_text(), K2=kwast(11), K3=kwast(8), VANDAAG=VANDAAG, VANDAAG_TEKST=VANDAAG_TEKST, CONTACT=contact, END=end).items():
+    for k, v in dict(LIJNEN, TITLE=title, HEAD=head, SCENE=(R / 'scene.js').read_text(), BAL=(R / 'bal.js').read_text(), LAMP=lamp, LINKEDIN=li, NAAM=(R / 'naam.js').read_text(), NAAMDATA=NAAM, LIJST=LIJST, SPELER=speler, K1=kwast(3), SYMBOLS=(R / 'symbols.svg.txt').read_text(), K2=kwast(11), K3=kwast(8), VANDAAG=VANDAAG, VANDAAG_TEKST=VANDAAG_TEKST, CONTACT=contact, END=end).items():
         h = h.replace(f'%%{k}%%', v)
     assert '%%' not in h
     h = re.sub(r'<a (?![^>]*target=)(?=[^>]*href="https?:)', '<a target="_blank" rel="noopener" ', h)   # links naar buiten: altijd een nieuw tabblad
@@ -113,7 +119,7 @@ def slot(pad):
     import hashlib, base64
     h = pad.read_text(); s = [x for a, x in re.findall(r'<script([^>]*)>(.*?)</script>', h, re.S) if 'ld+json' not in a]
     som = ' '.join("'sha256-" + base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() + "'" for x in s)
-    regel = f"default-src 'none'; script-src {som}; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'"
+    regel = f"default-src 'none'; script-src {som}; style-src 'unsafe-inline'; img-src 'self' data: blob:{' ' + OPSLAG if OPSLAG and pad.stem == 'galerij' else ''}; font-src 'self'; connect-src 'self'{' ' + OPSLAG if OPSLAG and pad.stem in ('index', 'galerij') else ''}; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'"
     pad.write_text(re.sub(r'(<meta charset[^>]*>)', lambda m: m[1] + f'<meta http-equiv="Content-Security-Policy" content="{regel}"><meta name="referrer" content="strict-origin-when-cross-origin">', h, count=1))
 
 S = R / "site"
@@ -132,11 +138,27 @@ def les():
     (S / "keramiekles.html").write_text(re.sub(r'<a (?![^>]*target=)(?=[^>]*href="https?:)', '<a target="_blank" rel="noopener" ', h))
     slot(S / "keramiekles.html")
 les()
+
+def galerij():
+    """De lampen van bezoekers: /galerij. De lijst komt uit de opslag, de pagina zelf is gewoon een bestand."""
+    js = (R / 'lamp.js').read_text(); f = js[js.index('const naam='):js.index('const keur=')]; doos = R / 'opslag'
+    # het naamfilter van de site geldt ook in de opslag, zodat niemand er omheen kan
+    (doos / 'lib/naam.js').write_text('/* gemaakt door build.py uit lamp.js, niet hier aanpassen */\n' + js[js.index('const geheim='):js.index('const naam=')] + 'export ' + f.replace("const naam=()=>{const n=$('naam').value.", "const naam=s=>{const n=s."))
+    uit = S / 'galerij.html'
+    if not OPSLAG: uit.unlink(missing_ok=True); return
+    t = (R / 'template.html').read_text(); h = (R / 'galerij.html').read_text(); basis = t[t.index('@font-face'):t.index('.btn.lijn{')]
+    for k, v in LIJNEN.items(): basis = basis.replace(f'%%{k}%%', v)
+    titel, zin, adres = 'Lampen gemaakt door bezoekers | Jessie van Vugt', 'Lampen die bezoekers op deze site kleiden, glazuurden en bakten. Tik er een aan en het licht gaat aan.', DOMEIN + '/galerij'
+    head = f'<meta name="description" content="{zin}">\n<link rel="canonical" href="{adres}">\n<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<meta name="theme-color" content="#0f0d0d">\n<meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:title" content="Lampen gemaakt door bezoekers"><meta property="og:description" content="{zin}"><meta property="og:url" content="{adres}"><meta property="og:image" content="{DOMEIN}/og.jpg"><meta name="twitter:card" content="summary_large_image">'
+    for k, v in dict(TITLE=titel, HEAD=head, BASIS=basis, LINKEDIN=li, OPSLAG=OPSLAG).items(): h = h.replace(f'%%{k}%%', v)
+    assert '%%' not in h
+    uit.write_text(re.sub(r'<a (?![^>]*target=)(?=[^>]*href="https?:)', '<a target="_blank" rel="noopener" ', h)); slot(uit)
+galerij()
 import base64
 b64 = lambda n: base64.b64encode((S / n).read_bytes()).decode()
 make(R / "preview.html", "Jessie van Vugt", PRE + f'<script>self.KERAMIEK="{b64("keramiek.bin")}";self.GLAZUUR="data:image/webp;base64,{b64("keramiek.webp")}"</script>', '', 'false')   # de voorvertoning laat geen Spotify-speler toe, daar is het een gewone link
 BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Claude-SearchBot", "Claude-User", "ClaudeBot", "Google-Extended"]
 (S / "robots.txt").write_text("User-agent: *\nAllow: /\n\n# AI-zoekmachines zijn welkom\n" + "".join(f"User-agent: {x}\n" for x in BOTS) + f"Allow: /\n\nSitemap: {DOMEIN}/sitemap.xml\n")
-(S / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url><loc>{DOMEIN}/</loc><lastmod>{VANDAAG}</lastmod>{"".join(f"<image:image><image:loc>{DOMEIN}/{b}</image:loc></image:image>" for b in ("jessie-van-vugt.jpg", "jessie-van-vugt-druk.webp", "jessie-polaroid.webp", "keramiek-octopus.webp", "keramiek-tegel.webp", "keramiek-controller.webp", "keramiek-lijst.webp", "keramiek-schaal.webp"))}</url><url><loc>{DOMEIN}/keramiekles</loc><lastmod>{VANDAAG}</lastmod></url></urlset>\n')
+(S / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url><loc>{DOMEIN}/</loc><lastmod>{VANDAAG}</lastmod>{"".join(f"<image:image><image:loc>{DOMEIN}/{b}</image:loc></image:image>" for b in ("jessie-van-vugt.jpg", "jessie-van-vugt-druk.webp", "jessie-polaroid.webp", "keramiek-octopus.webp", "keramiek-tegel.webp", "keramiek-controller.webp", "keramiek-lijst.webp", "keramiek-schaal.webp"))}</url><url><loc>{DOMEIN}/keramiekles</loc><lastmod>{VANDAAG}</lastmod></url>{f'<url><loc>{DOMEIN}/galerij</loc></url>' if OPSLAG else ''}</urlset>\n')
 (S / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0f0d0d"/><path d="M32 55C16 43 8 34 8 23c0-14 19-17 24-4 5-13 24-10 24 4 0 11-8 20-24 32z" fill="#f4efe6"/></svg>')
 print(len(SEO_TITLE), len(DESC), (S / "index.html").stat().st_size)

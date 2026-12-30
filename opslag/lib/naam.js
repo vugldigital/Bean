@@ -1,0 +1,9 @@
+/* gemaakt door build.py uit lamp.js, niet hier aanpassen */
+const geheim=s=>s.replace(/[a-z]/g,c=>String.fromCharCode((c.charCodeAt(0)-84)%26+97)).split(' '),HEEL=new Set(geheim('ubre ubrera fyrg fyrggra xhg xhgwr xhggra yhy yhyyra cvx arhx arhxra arhxg ubzb syvxxre grevat glshf glsrf anmv anmvf uvgyre fuvg frk frxf cbea nahf nanny phag juber fyhg encr encvfg qvyqb phz pbpx pbpxf avttn xxx tiq cvrzry gvrg gvrgra xbag errg cbrc cvrf fgebag fcrezn cravf intvan nffubyr nefrubyr onfgneq jnaxre gjng snttbg snt ergneq shx spx shp xrpu xruon xnuon pnfvab ivnten pelcgb ovgpbva tengvf xbegvat grfg grfggrfg nfqs djregl nqzva annz nabavrz ahyy haqrsvarq')),DEEL=geheim('xnaxre xybbgmnx artre avxxre avttre zbatbby qrovry ubreraw ubreram xhgjvws xhgxbc shpx ovgpu cbeab uvgyre crqbsvry irexenpug mryszbbeq zbrqrearhx zbgures wbqrau xbyrer tbqire');
+export const naam=s=>{const n=s.normalize('NFC').replace(/[\u2018\u2019`]/g,"'").replace(/\s+/g,' ').trim();if(!n)return'';
+ const kaal=n.toLowerCase().normalize('NFD').replace(/\p{M}/gu,''),leet=kaal.replace(/[013457@$!]/g,c=>({0:'o',1:'i',3:'e',4:'a',5:'s',7:'t','@':'a',$:'s','!':'i'})[c]),dun=s=>s.replace(/(.)\1+/g,'$1'),los=leet.split(/[^a-z]+/).filter(Boolean),plak=los.join('');
+ if(!/^\p{L}[\p{L}\p{M}' .-]*$/u.test(n)||!/\p{L}.*\p{L}/u.test(n)||n.length>24||n.split(' ').length>4)return null;
+ if(/(.)\1\1/u.test(kaal)||/\p{L}\.\p{L}{2,}/u.test(kaal)||/^www|https?/.test(kaal))return null;
+ if(los.some(w=>HEEL.has(w)||HEEL.has(dun(w)))||(los.length>1&&los.every(w=>w.length<3)&&HEEL.has(plak))||DEEL.some(w=>plak.includes(w)||dun(plak).includes(dun(w))))return null;
+ /* wie alles in hoofdletters of kleine letters typt, krijgt een nette naam */
+ return n==n.toUpperCase()||n==n.toLowerCase()?n.toLowerCase().replace(/(^|[ .'-])\p{L}/gu,x=>x.toUpperCase()).replace(/ (Van|De|Der|Den|Het|Ten|Ter)(?= )/g,x=>x.toLowerCase()):n};

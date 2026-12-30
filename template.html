@@ -240,6 +240,7 @@ figure{max-width:430px;margin:14px auto}
 #verder{width:100%;justify-content:center;margin-bottom:14px}
 /* na het opslaan is er één ding te doen: een DM sturen */
 .dm #open{width:100%;min-height:72px;justify-content:center;font-size:22px}
+/*galerij*/.plaats{margin-top:14px}.maak .plaats .btn{--r:var(--rz);color:var(--zwart);width:100%;justify-content:center}.maak.aan .plaats .btn{--r:var(--rb);color:var(--bot)}.plaats [aria-disabled=true]{cursor:default}.plaats p{margin-top:10px;font-size:16px;line-height:1.4}.plaats #zetstand{font-weight:700;font-size:var(--t-label)}.plaats #zetstand:empty{display:none}/*einde galerij*/
 .later{display:block;min-height:44px;margin:6px auto 0;padding:0 12px;border:0;background:none;color:inherit;font:400 var(--t-label)/1.2 var(--lees);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 @media(max-width:820px){
 .dm{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:26px 20px calc(16px + env(safe-area-inset-bottom));background:var(--zwart);color:var(--bot);box-shadow:0 -14px 50px #000a;animation:op .4s cubic-bezier(.16,1,.3,1)}
@@ -317,8 +318,8 @@ figure{max-width:430px;margin:14px auto}
 <button class="btn vol" id="verder" type="button">Nu het glazuur</button>
 <div class="opslaan" id="opslaan" hidden><p class="vraag">Jouw lamp opslaan? Stuur me een DM.</p>
 <div class="maker"><label for="naam">Gemaakt door</label><input id="naam" type="text" maxlength="24" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Jouw naam" aria-describedby="naamfout"><p id="naamfout" role="alert"></p></div>
-<button class="btn vol" id="stuur" type="button">Deel mijn lamp</button><div class="dm" id="dm" hidden><p id="status" role="status"></p><a class="btn vol" id="open" href="%%LINKEDIN%%" target="_blank" rel="noopener">Stuur Jessie een DM</a><button class="later" id="later" type="button">Verder kleien</button></div>
-<p class="pop">Zelf klei ik bij <a href="https://tantepop.com/">Tante Pop</a>.</p></div>
+<button class="btn vol" id="stuur" type="button">Deel mijn lamp</button><!--galerij--><div class="plaats"><button class="btn lijn" id="zetin" type="button" aria-describedby="zetuitleg">Zet mijn lamp in de galerij</button><p id="zetstand" role="status"></p><p id="zetuitleg">Je lamp en je naam zijn dan voor iedereen te zien in <a href="galerij">de galerij</a>. We bekijken hem eerst. Toch weghalen? Stuur een DM.</p></div><!--/galerij--><div class="dm" id="dm" hidden><p id="status" role="status"></p><a class="btn vol" id="open" href="%%LINKEDIN%%" target="_blank" rel="noopener">Stuur Jessie een DM</a><button class="later" id="later" type="button">Verder kleien</button></div>
+<p class="pop">Zelf klei ik bij <a href="https://tantepop.com/">Tante Pop</a>.</p><!--galerij--><p class="pop"><a href="galerij">Bekijk de lampen van anderen</a></p><!--/galerij--></div>
 <div class="klein"><button id="terug" type="button" disabled>Stap terug</button><button id="nieuw" type="button">Opnieuw</button></div></div></div></section>
 </main>
 
