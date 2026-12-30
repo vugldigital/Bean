@@ -28,7 +28,7 @@ def kwast(seed):
 
 # Waar de lampen van bezoekers bewaard worden (map opslag/, draait op Vercel). Leeg = geen knop, geen galerij, geen links ernaartoe.
 import os
-OPSLAG = os.environ.get('OPSLAG', '')
+OPSLAG = os.environ.get('OPSLAG', 'https://bean-galerij.vercel.app')
 SEO_TITLE = "Jessie van Vugt | Marketing, communicatie en events regio Breda"
 DESC = "Jessie van Vugt zoekt vanaf 1 februari 2027 een baan in marketing, communicatie, projecten of events in de regio Breda, Oosterhout en Waalwijk."
 DEEL = "Marketing, communicatie, projecten en events. Beschikbaar vanaf 1 februari 2027, regio Breda. Klei met mij."   # tekst bij delen op LinkedIn en WhatsApp
