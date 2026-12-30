@@ -39,7 +39,7 @@ person_ld = {"@type": "Person", "@id": DOMEIN + "/#jessie", "name": "Jessie van 
   "alumniOf": {"@type": "CollegeOrUniversity", "name": "Fontys Academy for the Creative Economy"}}
 if LINKEDIN: person_ld["sameAs"] = [LINKEDIN]
 ld = {"@context": "https://schema.org", "@type": "ProfilePage", "url": DOMEIN + "/", "name": SEO_TITLE, "inLanguage": "nl",
-  "dateCreated": "2026-12-29T18:00:00+01:00", "dateModified": "2026-12-29T18:00:00+01:00", "mainEntity": person_ld}
+  "dateCreated": "2026-12-29T18:00:00+01:00", "dateModified": _nu.isoformat(timespec="minutes"), "mainEntity": person_ld}
 HEAD = f'''<meta name="description" content="{DESC}">
 <link rel="canonical" href="{DOMEIN}/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
