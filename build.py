@@ -117,9 +117,13 @@ def make(out, title, head, end, speler='true'):
 def slot(pad):
     """Beveiliging: alleen onze eigen scripts en bestanden, plus de Spotify-speler, mogen draaien."""
     import hashlib, base64
-    h = pad.read_text(); s = [x for a, x in re.findall(r'<script([^>]*)>(.*?)</script>', h, re.S) if 'ld+json' not in a]
+    h = pad.read_text()
+    if OPSLAG:   # de bezoekersteller, op elke pagina hetzelfde
+        naam = dict(index='voorpagina').get(pad.stem, pad.stem)
+        h = h.replace('</body>', '<script>' + (R / 'tel.js').read_text().replace('%%OPSLAG%%', OPSLAG).replace('%%PAGINA%%', naam) + '</script>\n</body>', 1)
+    s = [x for a, x in re.findall(r'<script([^>]*)>(.*?)</script>', h, re.S) if 'ld+json' not in a]
     som = ' '.join("'sha256-" + base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() + "'" for x in s)
-    regel = f"default-src 'none'; script-src {som}; style-src 'unsafe-inline'; img-src 'self' data: blob:{' ' + OPSLAG if OPSLAG and pad.stem == 'galerij' else ''}; font-src 'self'; connect-src 'self'{' ' + OPSLAG if OPSLAG and pad.stem in ('index', 'galerij') else ''}; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'"
+    regel = f"default-src 'none'; script-src {som}; style-src 'unsafe-inline'; img-src 'self' data: blob:{' ' + OPSLAG if OPSLAG and pad.stem == 'galerij' else ''}; font-src 'self'; connect-src 'self'{' ' + OPSLAG if OPSLAG else ''}; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'"
     pad.write_text(re.sub(r'(<meta charset[^>]*>)', lambda m: m[1] + f'<meta http-equiv="Content-Security-Policy" content="{regel}"><meta name="referrer" content="strict-origin-when-cross-origin">', h, count=1))
 
 S = R / "site"

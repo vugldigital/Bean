@@ -1,7 +1,11 @@
 <!DOCTYPE html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Lampen goedkeuren</title><link rel="stylesheet" href="beheer.css"></head>
-<body><main><h1>Lampen goedkeuren</h1>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Bean, achter de schermen</title><link rel="stylesheet" href="beheer.css"></head>
+<body><main><h1>Achter de schermen</h1>
 <form id="in"><input type="text" name="username" value="galerij" autocomplete="username" hidden><label for="ww">Wachtwoord</label><input id="ww" type="password" autocomplete="current-password" required><button class="vol">Openen</button></form>
 <p id="stand" role="status"></p>
-<div id="alles" hidden><section><h2>Nieuw</h2><p id="niets" hidden>Geen nieuwe lampen.</p><ul id="wacht"></ul></section><section><h2>In de galerij</h2><p id="leeg" hidden>Nog geen lampen.</p><ul id="lampen"></ul></section></div>
+<div id="alles" hidden><section><h2>Nieuwe lampen</h2><p id="niets" hidden>Geen nieuwe lampen.</p><ul id="wacht"></ul></section><section id="bezoek"><h2>Bezoek</h2><p id="geenteller" hidden></p><div id="cijfers" hidden>
+<dl><div><dt>Vandaag</dt><dd id="c1"></dd></div><div><dt>Laatste 7 dagen</dt><dd id="c7"></dd></div><div><dt>Laatste 30 dagen</dt><dd id="c30"></dd></div></dl>
+<p id="dagtekst" role="status"></p><div id="grafiek" role="group" aria-label="Bezoeken per dag, laatste 30 dagen"></div><p id="as"><span></span><span>vandaag</span></p>
+<div class="twee"><table id="bronnen"><caption>Waar bezoek vandaan komt</caption><tbody></tbody></table><table id="paginas"><caption>Bekeken pagina's</caption><tbody></tbody></table></div>
+<p class="uitleg">Herkomst en pagina's gaan over de laatste 30 dagen. Kom je na een tijdje terug, dan tel je opnieuw als bezoek. Dit zijn dus bezoeken en geen unieke mensen.</p></div></section><section><h2>In de galerij</h2><p id="leeg" hidden>Nog geen lampen.</p><ul id="lampen"></ul></section></div>
 </main><script src="beheer.js"></script></body></html>
