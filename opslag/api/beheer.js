@@ -1,7 +1,6 @@
 /* Voor de goedkeurpagina. Alles hier vraagt het wachtwoord. */
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { ID, json, lees, wachtend, schrijf, weg, bytes, pasAan, galerij, vergeet } from '../lib/kast.js';
-import { gekoppeld, overzicht } from '../lib/tel.js';
 
 const som = s => createHash('sha256').update(String(s)).digest();
 let mis = [];
@@ -14,7 +13,6 @@ export async function POST(vraag) {
   if (!w || !timingSafeEqual(som(w.wachtwoord), som(echt))) { mis.push(nu); await new Promise(k => setTimeout(k, 700)); return json({ fout: 'wachtwoord' }, 401); }
   try {
     if (w.actie === 'lijst') return json({ wacht: await wachtend(), lampen: await galerij(true) });
-    if (w.actie === 'bezoek') return json(gekoppeld() ? { dagen: await overzicht() } : { dagen: null });
     if (!ID.test(w.id || '')) return json({ fout: 'vorm' }, 400);
     const bak = `wacht/${w.id}.json`, lamp = `lamp/${w.id}.jpg`;
     if (w.actie === 'bekijk') { const l = await lees(bak); return l ? json({ naam: l.w.naam, dag: l.w.dag, beeld: l.w.beeld }) : json({ fout: 'weg' }, 404); }
